@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>QISCP pricing · Plans</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="QISCP plans: Community, Professional, Team, Business and Enterprise. What works today in each plan, and what each plan will cost. Nothing is on sale yet.">
+<meta name="description" content="QISCP plans: Community, Professional, Team, Business and Enterprise. What is available, experimental and upcoming in each plan, and what each plan will cost. Nothing is on sale yet.">
 <link rel="icon" href="/brand/mark-white.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,8 +13,8 @@
 <link rel="stylesheet" href="/brand/site.css">
 <style>
 /* Pricing (GOAL-0013 ladder, Ammar, 6 Dec 2026, APR-000509; prices from qis/platform/billing.py). Same black chapter as
-   qiscp.com: obsidian, white, silver; red only where a person acts. Each plan lists only what works today.
-   Nothing is on sale or downloadable yet: every button joins the waitlist. */
+   qiscp.com: obsidian, white, silver; red only where a person acts. Each plan marks every feature
+   Available, Experimental or Upcoming, by text label and marker shape, never colour alone. Nothing is on sale or downloadable yet: every button joins the waitlist. */
 :root { --bg: #000; --ink: #f5f5f5; --mute: #9c9fa5; --silver: #b9bcc2; --line: #2a2b30; --panel: #0e0f11; --red: #ff3b5c; color-scheme: dark; }
 section { min-height: 0; padding-block: clamp(80px, 12vh, 140px); }
 .hero { min-height: 92svh; align-items: flex-end; background:
@@ -60,7 +60,23 @@ section { min-height: 0; padding-block: clamp(80px, 12vh, 140px); }
 .faq p { color: var(--mute); font-size: 16px; }
 .note-bar { border: 1px solid var(--line); padding: 16px 20px; color: var(--mute); font-size: 15px; width: 100%; }
 .note-bar b { color: var(--ink); }
+/* Three capability states: a text label plus a marker shape and border style, never colour alone. */
+.grp { display: grid; gap: 6px; padding-left: 12px; border-left: 2px solid var(--ink); }
+.grp.exp { border-left-style: dashed; border-left-color: var(--silver); }
+.grp.up { border-left: 2px dotted var(--mute); }
+.grp h4, .legend dt { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; font: 600 12px Archivo, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+.mk { flex: none; width: 10px; height: 10px; background: var(--ink); }
+.exp .mk { background: transparent; border: 2px dashed var(--silver); }
+.up .mk { background: transparent; border: 2px solid var(--mute); border-radius: 50%; }
+.grp .list li { font-size: 15px; }
+.grp.up .list li { color: var(--mute); }
+.grp.up .list li::before { background: transparent; border: 1.5px solid var(--mute); border-radius: 50%; width: 7px; height: 7px; top: 15px; }
+.grp.exp .list li::before { background: transparent; border-top: 2px dashed var(--silver); height: 0; }
+.grp .none { font-size: 14px; color: var(--mute); }
+.legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; width: 100%; }
+.legend dd { margin: 4px 0 0; color: var(--mute); font-size: 15px; }
 @media (max-width: 900px) {
+  .legend { grid-template-columns: minmax(0, 1fr); }
   .beats, .path, .faq, .others { grid-template-columns: minmax(0, 1fr); }
   .plans { grid-template-columns: minmax(0, 1fr); }
 }
@@ -91,7 +107,7 @@ section { min-height: 0; padding-block: clamp(80px, 12vh, 140px); }
       <div class="col wide"><p class="eyebrow">Why it exists</p><h2>Most AI forgets you the moment you close it.</h2></div>
       <div class="beats">
         <div class="beat"><span class="n">Today</span><h3>You ask. It answers. It forgets.</h3>
-          <p>Every conversation starts from nothing. Nothing keeps working once you close the window, and nothing checks whether
+          <p>Every conversation starts from nothing. Nothing carries on once you close the window, and nothing checks whether
           the answer was right.</p></div>
         <div class="beat now"><span class="n">With QISCP</span><h3>You set an objective. It plans with you.</h3>
           <p>Objectives become projects and tasks with a schedule. Plans come back re-checked against the rules it can check.
@@ -121,15 +137,22 @@ section { min-height: 0; padding-block: clamp(80px, 12vh, 140px); }
   <section id="plans">
     <div class="stack">
       <div class="col wide"><p class="eyebrow">Plans</p><h2>One ladder, from free to quoted.</h2>
-        <p class="lede">Each plan lists only what works today. More joins a plan when it works. These prices are our plan for launch and may change after pilots.</p></div>
+        <p class="lede">Each plan shows what is available, experimental and upcoming. These prices are our plan for launch and may
+        change after pilots.</p></div>
+      <dl class="legend" aria-label="What each state means">
+        <div class="grp avail"><dt><span class="mk" aria-hidden="true"></span>Available</dt><dd>Works today in our build. Shown on our own machine; downloads are not open yet.</dd></div>
+        <div class="grp exp"><dt><span class="mk" aria-hidden="true"></span>Experimental</dt><dd>Works, but unproven or shown only in demos. No plan has an experimental feature yet.</dd></div>
+        <div class="grp up"><dt><span class="mk" aria-hidden="true"></span>Upcoming</dt><dd>Planned and not built yet. It joins a plan when it works.</dd></div>
+      </dl>
       <div class="plans">
         <article class="plan" aria-labelledby="p-community">
           <span class="st">Waitlist</span>
           <h3 id="p-community">QISCP Community</h3>
           <div class="amt"><span aria-hidden="true">$0<small>/month</small></span><span class="sr">Free, 0 US dollars a month.</span></div>
           <p>For learning, local examples and evaluation. Meant for local use on your own computer only.</p>
-          <h4>Works today</h4>
-          <ul class="list"><li>Local intelligence on your own computer</li><li>Guided QISC Optimize examples with verified answers</li></ul>
+          <div class="grp avail"><h4><span class="mk" aria-hidden="true"></span>Available</h4><ul class="list"><li>Local intelligence on your own computer</li><li>Guided QISC Optimize examples with verified answers</li></ul></div>
+          <div class="grp exp"><h4><span class="mk" aria-hidden="true"></span>Experimental</h4><p class="none">None in this plan.</p></div>
+          <div class="grp up"><h4><span class="mk" aria-hidden="true"></span>Upcoming</h4><ul class="list"><li>Your own empty workspace</li></ul></div>
           <a class="btn ghost small" href="mailto:team@qiscp.com?subject=QISCP%20Community%20waitlist">Join the waitlist<span class="sr"> for QISCP Community</span><i class="arr" aria-hidden="true"></i></a>
         </article>
         <article class="plan" aria-labelledby="p-professional">
@@ -137,8 +160,9 @@ section { min-height: 0; padding-block: clamp(80px, 12vh, 140px); }
           <h3 id="p-professional">QISCP Professional</h3>
           <div class="amt"><span aria-hidden="true">$49<small>/month</small></span><span class="sr">49 US dollars a month.</span></div>
           <p>For developers, creators and individual professionals.</p>
-          <h4>Works today</h4>
-          <ul class="list"><li>Approvals, permissions and usage budgets</li><li>Authorized external models within your budget</li></ul>
+          <div class="grp avail"><h4><span class="mk" aria-hidden="true"></span>Available</h4><ul class="list"><li>Approvals, permissions and usage budgets</li><li>Authorized external models within your budget</li></ul></div>
+          <div class="grp exp"><h4><span class="mk" aria-hidden="true"></span>Experimental</h4><p class="none">None in this plan.</p></div>
+          <div class="grp up"><h4><span class="mk" aria-hidden="true"></span>Upcoming</h4><ul class="list"><li>Your own HQ and agents, created without code</li><li>QISC Optimize on your own projects</li><li>Personal data center</li></ul></div>
           <a class="btn ghost small" href="mailto:team@qiscp.com?subject=QISCP%20Professional%20waitlist">Join the waitlist<span class="sr"> for QISCP Professional</span><i class="arr" aria-hidden="true"></i></a>
         </article>
         <article class="plan" aria-labelledby="p-team">
@@ -146,8 +170,9 @@ section { min-height: 0; padding-block: clamp(80px, 12vh, 140px); }
           <h3 id="p-team">QISCP Team</h3>
           <div class="amt"><span aria-hidden="true">$249<small>/month</small></span><span class="sr">249 US dollars a month.</span></div>
           <p>For small teams running shared workflows.</p>
-          <h4>Works today</h4>
-          <p class="waits">Nothing specific to Team works yet; join the waitlist to hear when it does.</p>
+          <div class="grp avail"><h4><span class="mk" aria-hidden="true"></span>Available</h4><p class="none">Nothing specific to Team works yet; join the waitlist to hear when it does.</p></div>
+          <div class="grp exp"><h4><span class="mk" aria-hidden="true"></span>Experimental</h4><p class="none">None in this plan.</p></div>
+          <div class="grp up"><h4><span class="mk" aria-hidden="true"></span>Upcoming</h4><ul class="list"><li>Shared workspace and roles</li><li>Departments and workflows</li><li>Integrations</li><li>Weekly team report</li></ul></div>
           <a class="btn ghost small" href="mailto:team@qiscp.com?subject=QISCP%20Team%20waitlist">Join the waitlist<span class="sr"> for QISCP Team</span><i class="arr" aria-hidden="true"></i></a>
         </article>
         <article class="plan lead" aria-labelledby="p-business">
@@ -155,21 +180,25 @@ section { min-height: 0; padding-block: clamp(80px, 12vh, 140px); }
           <h3 id="p-business">QISCP Business</h3>
           <div class="amt"><span aria-hidden="true">$750<small>/month</small></span><span class="sr">750 US dollars a month.</span></div>
           <p>For businesses deploying operational intelligence and managed HQ workflows.</p>
-          <h4>Works today</h4>
-          <ul class="list"><li>Computational budgets, permissions and approvals</li></ul>
+          <div class="grp avail"><h4><span class="mk" aria-hidden="true"></span>Available</h4><ul class="list"><li>Computational budgets, permissions and approvals</li></ul></div>
+          <div class="grp exp"><h4><span class="mk" aria-hidden="true"></span>Experimental</h4><p class="none">None in this plan.</p></div>
+          <div class="grp up"><h4><span class="mk" aria-hidden="true"></span>Upcoming</h4><ul class="list"><li>Private company intelligence system</li><li>Customizable autonomous departments</li><li>Continuous project and workforce optimization</li><li>Local and authorized external computing</li><li>Persistent organizational memory</li><li>Business integrations and automated workflows</li><li>Verified deliverables and performance reporting</li><li>Dedicated onboarding and business support</li></ul></div>
           <a class="btn ghost small" href="mailto:team@qiscp.com?subject=QISCP%20Business%20waitlist">Join the waitlist<span class="sr"> for QISCP Business</span><i class="arr" aria-hidden="true"></i></a>
         </article>
         <article class="plan" aria-labelledby="p-enterprise">
           <span class="st">Quoted</span>
           <h3 id="p-enterprise">QISCP Enterprise</h3>
           <div class="amt"><span aria-hidden="true"><small>quoted</small></span><span class="sr">Price quoted per organization.</span></div>
-          <p>For larger organizations requiring dedicated deployment and additional support.</p>
-          <p class="req">Limits by contract. Write to <span>team@qiscp.com</span></p>
+          <p>For larger organizations requiring dedicated deployment and additional support. Scope, deployment and support are agreed by contract; nothing here is available yet.</p>
+          <div class="grp avail"><h4><span class="mk" aria-hidden="true"></span>Available</h4><p class="none">Nothing specific to Enterprise works yet; talk to us about what you need.</p></div>
+          <div class="grp exp"><h4><span class="mk" aria-hidden="true"></span>Experimental</h4><p class="none">None in this plan.</p></div>
+          <div class="grp up"><h4><span class="mk" aria-hidden="true"></span>Upcoming</h4><ul class="list"><li>Dedicated deployment</li><li>Custom limits and support</li><li>Security review on request</li></ul></div>
+          <p class="req">Write to <span>team@qiscp.com</span></p>
           <a class="btn ghost small" href="mailto:team@qiscp.com?subject=QISCP%20Enterprise">Talk to us<span class="sr"> about QISCP Enterprise</span><i class="arr" aria-hidden="true"></i></a>
         </article>
       </div>
       <p class="note-bar"><b>Nothing is on sale yet.</b> Every button writes to team@qiscp.com; you are not charged, and you hear
-        first when a plan opens. Work on your own computer is never billed. External model and cloud use is metered,
+        first when a plan opens. We don't meter work on your own computer. External model and cloud use is metered,
         never unlimited, and jobs over budget wait for your approval.</p>
     </div>
   </section>
@@ -179,13 +208,13 @@ section { min-height: 0; padding-block: clamp(80px, 12vh, 140px); }
       <div class="col wide"><p class="eyebrow">Also from QISCP</p><h2>For developers and for businesses.</h2></div>
       <div class="others">
         <article class="plan" aria-labelledby="o-api"><span class="st">Coming</span><h3 id="o-api">QISCP API</h3>
-          <div class="amt"><span aria-hidden="true">from $29<small>/month</small></span><span class="sr">From 29 US dollars a month.</span></div>
+          <div class="amt"><span aria-hidden="true">planned from $29<small>/month</small></span><span class="sr">Planned, from 29 US dollars a month.</span></div>
           <p>Send a problem from your own software and get back a checked answer with its record.</p>
           <p class="waits">Opens when: a hosted API with keys, rate limits and metering.</p>
           <a class="btn ghost small" href="mailto:team@qiscp.com?subject=QISCP%20API%20waitlist">Join the waitlist<span class="sr"> for QISCP API</span><i class="arr" aria-hidden="true"></i></a></article>
         <article class="plan" aria-labelledby="o-solutions"><span class="st">By conversation</span><h3 id="o-solutions">QISCP Solutions</h3>
           <div class="amt"><span aria-hidden="true">from $750<small>/month</small></span><span class="sr">From 750 US dollars a month.</span></div>
-          <p>We study your operations, deploy the workforce and measure what improves.</p>
+          <p>We study your operations, then agree in writing what to try and how it will be measured.</p>
           <p class="waits">Every engagement starts with a free conversation; nothing is charged until the scope is agreed in writing.</p>
           <a class="btn ghost small" href="mailto:team@qiscp.com?subject=QISCP%20Solutions%20conversation">Book a conversation<span class="sr"> about QISCP Solutions</span><i class="arr" aria-hidden="true"></i></a></article>
         <article class="plan" aria-labelledby="o-core"><span class="st">Coming</span><h3 id="o-core">QISCP CORE</h3>
@@ -211,8 +240,7 @@ section { min-height: 0; padding-block: clamp(80px, 12vh, 140px); }
           usage records live in a database there, and we do not receive them. AI providers you connect are used as you set them
           up, and nothing metered or paid runs without your approval. The QISCP API, once it opens, is different: there you send
           problems to us.</p></div>
-        <div><h3>What computer do I need?</h3><p>Windows 11, 16 GB RAM recommended, 2 GB free disk. An NVIDIA GPU and Ollama are
-          optional, for local models.</p></div>
+        <div><h3>What computer do I need?</h3><p>Windows 11. An NVIDIA GPU and Ollama are optional, for local models.</p></div>
         <div><h3>Who builds it?</h3><p>QISCP is a QISCT company. QISCT researches the computing behind it, and tests it first on
           its own companies, LetsNavi and NAVAURIC.</p></div>
       </div>

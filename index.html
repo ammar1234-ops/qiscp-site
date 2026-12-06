@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>QISCP · Your own intelligence infrastructure.</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="QISCP brings autonomous workforces, advanced computation and quantum technology together in one platform you control.">
+<meta name="description" content="QISCP is your own intelligence infrastructure: planning and checked computation in one platform you control, with autonomous workforces in development and quantum technology in research.">
 <link rel="icon" href="/brand/mark.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
 <link rel="icon" href="/brand/mark-white.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,7 +38,10 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
   transform: rotateX(var(--rx, 24deg)) scale(var(--sc, 0.9)); transform-origin: 50% 0; box-shadow: 0 60px 160px rgba(185, 188, 194, 0.08); }
 .cc-bar { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid #26272b; color: var(--mute); font-size: 14px; }
 .cc-bar b { color: var(--ink); font: 700 15px "Chakra Petch", sans-serif; }
-.cc-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); margin-left: auto; box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.08); }
+.ill { display: inline-block; border: 1px solid var(--mute); padding: 2px 8px; font: 600 11px Archivo, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+.cc-bar .ill { margin-left: auto; }
+.gantt .ill, #chart .ill { justify-self: start; margin-bottom: 4px; }
+.cc-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); margin-left: 10px; box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.08); }
 .cc-body { display: grid; grid-template-columns: 180px minmax(0, 1fr); min-height: 380px; }
 .cc-nav { border-right: 1px solid #26272b; padding: 12px 8px; display: grid; align-content: start; gap: 2px; }
 .cc-nav button { text-align: left; background: none; border: 0; color: var(--mute); font: 500 15px Archivo, sans-serif; padding: 10px 12px; cursor: pointer; }
@@ -177,7 +180,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
     </div>
     <div class="cc-scene">
       <div class="cc" id="cc" role="group" aria-label="QISCP Command Center, an illustrative product concept">
-        <div class="cc-bar"><b>QISCP</b> Command Center<i title="Working"></i></div>
+        <div class="cc-bar"><b>QISCP</b> Command Center<span class="ill">Illustration</span><i title="Working"></i></div>
         <div class="cc-body">
           <div class="cc-nav" role="tablist" aria-label="Command Center views"></div>
           <div class="cc-main" id="cc-main" aria-live="polite"></div>
@@ -192,7 +195,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
       <h2>Stop asking intelligence to work. Give it something to work toward.</h2>
       <div class="versus">
         <div class="them"><small>Traditional AI</small><b>Ask a question.</b><span>Receive an answer. Start again.</span></div>
-        <div class="us"><small>The QISCP vision</small><b>Establish an objective.</b><span>Deploy intelligence that keeps working toward it.</span></div>
+        <div class="us"><small>The QISCP vision</small><b>Establish an objective.</b><span>Intelligence that plans toward it and checks its plans. Work that continues on its own in the background is upcoming.</span></div>
       </div>
     </div>
   </section>
@@ -279,7 +282,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
       <h2 class="xl">Imagine what you could accomplish if intelligence never stopped working for you.</h2>
       <p class="lede">The next generation of computing is being built for everyone.</p>
       <div class="acts"><a class="btn" href="/pricing#plans">Join a waitlist<i class="arr" aria-hidden="true"></i></a><a class="btn ghost" href="/pricing#today">Where it stands today</a></div>
-      <p class="fine">Community is free; Professional is $49 a month. Nothing is on sale or downloadable yet; each plan lists only what works today.</p>
+      <p class="fine">Community is free; Professional is $49 a month. Nothing is on sale or downloadable yet; each plan marks what is available, experimental and upcoming.</p>
     </div>
   </section>
 </main>
@@ -316,7 +319,7 @@ const CC = {
   Workforce: `<h3>Sixteen agents, five departments.</h3><div class="rows"><div>Operations: route planner<em>Working</em></div><div>Finance: budget analyst<em>Checking</em></div><div>Marketing: campaign writer<em>Drafting</em></div><div>Verification: reviewer<em>Reviewing 3 results</em></div></div>`,
   Compute: `<h3>The right machine for each job.</h3><div class="rows"><div>Route plan, exact solver<em>CPU</em></div><div>Demand forecast, in parallel<em>GPU</em></div><div>Portfolio test, quantum method<em>QPU, only if it wins</em></div><div>Every answer<em>Verified before you see it</em></div></div>`,
   Projects: `<h3>Objectives, broken into work.</h3><div class="rows"><div>Spring catalogue<em>12 of 18 tasks</em></div><div>Warehouse move<em>Scheduled</em></div><div>Quarterly report<em>Draft ready</em></div></div>`,
-  Research: `<h3>Questions it keeps working on.</h3><div class="rows"><div>Which supplier mix costs least?<em>Testing 4 options</em></div><div>Best delivery windows<em>Learning weekly</em></div></div>`,
+  Research: `<h3>Questions to work on.</h3><div class="rows"><div>Which supplier mix costs least?<em>Testing 4 options</em></div><div>Best delivery windows<em>Learning weekly</em></div></div>`,
 };
 const ccNav = document.querySelector(".cc-nav"), ccMain = document.getElementById("cc-main"), cc = document.getElementById("cc");
 ccNav.innerHTML = Object.keys(CC).map((k, i) => `<button role="tab" aria-selected="${i === 0}">${k}</button>`).join("");
@@ -373,7 +376,7 @@ function draw() {
     d[2].forEach((seat, j) => { const sx = x + (j ? 1 : -1) * Math.min(cw / 4, 60); s += `<path d="M${x} 204 V222 H${sx} V245" fill="none" stroke="#3a3b40"/>` + box(sx, 262, Math.min(cw / 2 - 8, 110), seat, false); });
     s += box(x, 187, Math.min(cw - 16, 170), d[0], false);
   });
-  chart.innerHTML = list.length ? s + box(450, 23, 130, "You", true) + box(450, 100, 240, "QISC plans and verifies", true) + "</svg>" : `<p class="fine">Choose at least one department.</p>`;
+  chart.innerHTML = `<p class="ill">Illustration</p>` + (list.length ? s + box(450, 23, 130, "You", true) + box(450, 100, 240, "QISC plans and verifies", true) + "</svg>" : `<p class="fine">Choose at least one department.</p>`);
   assemble.href = `mailto:team@qiscp.com?subject=${encodeURIComponent("Assemble my workforce (early access)")}&body=${encodeURIComponent(`Departments I'd like: ${list.map((d) => d[0]).join(", ")}`)}`;
 }
 deptsEl.addEventListener("click", (e) => {
@@ -398,7 +401,7 @@ function plan() {
 }
 function render() {
   const out = plan();
-  gantt.innerHTML = PEOPLE.map((p) => `<div class="row"><span>${p}${people.includes(p) ? "" : ", out"}</span><div class="lane">${out.filter((o) => o.who === p).map((o) =>
+  gantt.innerHTML = `<p class="ill">Illustration</p>` + PEOPLE.map((p) => `<div class="row"><span>${p}${people.includes(p) ? "" : ", out"}</span><div class="lane">${out.filter((o) => o.who === p).map((o) =>
     `<div class="bar ${o.start + o.len > o.due ? "late" : ""}" style="left:${o.start * 20}%;width:calc(${o.len * 20}% - 3px)" title="${o.n}, due day ${o.due}">${o.n}</div>`).join("")}</div></div>`).join("")
     + `<div class="axis"><span></span>${["Mon", "Tue", "Wed", "Thu", "Fri"].map((d) => `<span>${d}</span>`).join("")}</div>`;
   const late = out.filter((o) => o.start + o.len > o.due).map((o) => o.n);
@@ -419,7 +422,7 @@ EV.reset(); render();
 // Intelligence for everyone: the section adapts to who you are.
 const AUD = {
   Individuals: ["More than a personal assistant.", "Optimize your schedule, manage your projects and keep a workforce working on your ambitions.", "Build your personal intelligence"],
-  Businesses: ["Your operations, always improving.", "Set the objectives that matter. A workforce plans, acts and replans while you run the company.", "Connect your organization"],
+  Businesses: ["Your operations, planned with you.", "Set the objectives that matter. A workforce plans and re-checks its plans while you run the company; work that continues on its own is in development.", "Connect your organization"],
   Developers: ["Give your software intelligence.", "Call the QISCP API from your own products: send a problem, get back a checked answer and its record.", "Give your software intelligence"],
   Researchers: ["Compute without the setup.", "Bring hard problems to your own computer: QISC plans the work, checks every answer and keeps a private record of how it was made.", "Set up my research workspace"],
 };

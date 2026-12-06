@@ -1,8 +1,8 @@
 {
  "schema": "qiscp-products/0.2",
  "updated": "2026-12-06",
- "source": "Ammar, 6 Dec 2026, APR-000509 (\"Yes update it to the new\"): the GOAL-0013 ladder from qis/platform/billing.py (APR-000483); API, Solutions and CORE unchanged",
- "rule": "Nothing is on sale or downloadable yet; every plan's button joins the waitlist. A plan lists only what works today. Prices are launch prices that may change after pilots.",
+ "source": "Ammar, 6 Dec 2026, APR-000509 (\"Yes update it to the new\"): the GOAL-0013 ladder from qis/platform/billing.py (APR-000483); API, Solutions and CORE unchanged; capability states per APR-000513 (available, experimental, upcoming)",
+ "rule": "Nothing is on sale or downloadable yet; every plan's button joins the waitlist. Each plan feature is available (works today in our build, shown on our own machine), experimental (works but unproven or demo-only; none yet) or upcoming (planned). Prices are launch prices that may change after pilots.",
  "products": [
   {
    "id": "community",
@@ -14,11 +14,15 @@
     "period": "month"
    },
    "for": "learning, local examples and evaluation",
-   "works_today": [
+   "local_only": true,
+   "available": [
     "local intelligence on your own computer",
     "guided QISC Optimize examples with verified answers"
    ],
-   "local_only": true,
+   "experimental": [],
+   "upcoming": [
+    "your own empty workspace"
+   ],
    "cta": "Join the waitlist"
   },
   {
@@ -31,9 +35,15 @@
     "period": "month"
    },
    "for": "developers, creators and individual professionals",
-   "works_today": [
+   "available": [
     "approvals, permissions and usage budgets",
     "authorized external models within your budget"
+   ],
+   "experimental": [],
+   "upcoming": [
+    "your own HQ and agents, created without code",
+    "QISC Optimize on your own projects",
+    "personal data center"
    ],
    "cta": "Join the waitlist"
   },
@@ -47,7 +57,14 @@
     "period": "month"
    },
    "for": "small teams running shared workflows",
-   "works_today": [],
+   "available": [],
+   "experimental": [],
+   "upcoming": [
+    "shared workspace and roles",
+    "departments and workflows",
+    "integrations",
+    "weekly team report"
+   ],
    "cta": "Join the waitlist"
   },
   {
@@ -60,8 +77,19 @@
     "period": "month"
    },
    "for": "businesses deploying operational intelligence and managed HQ workflows",
-   "works_today": [
+   "available": [
     "computational budgets, permissions and approvals"
+   ],
+   "experimental": [],
+   "upcoming": [
+    "private company intelligence system",
+    "customizable autonomous departments",
+    "continuous project and workforce optimization",
+    "local and authorized external computing",
+    "persistent organizational memory",
+    "business integrations and automated workflows",
+    "verified deliverables and performance reporting",
+    "dedicated onboarding and business support"
    ],
    "cta": "Join the waitlist"
   },
@@ -71,7 +99,13 @@
    "status": "quoted",
    "price": null,
    "for": "larger organizations requiring dedicated deployment and additional support",
-   "works_today": [],
+   "available": [],
+   "experimental": [],
+   "upcoming": [
+    "dedicated deployment",
+    "custom limits and support",
+    "security review on request"
+   ],
    "cta": "Talk to us"
   },
   {
@@ -102,7 +136,7 @@
     "from": true
    },
    "for": "Businesses that want it set up for them",
-   "line": "We study your operations, deploy the workforce and measure what improves.",
+   "line": "We study your operations, then agree in writing what to try and how it will be measured.",
    "note": "Every engagement starts with a free conversation; nothing is charged until the scope is agreed in writing.",
    "cta": "Book a conversation"
   },
