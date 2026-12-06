@@ -2,7 +2,7 @@
  "schema": "qiscp-products/0.2",
  "updated": "2026-12-06",
  "source": "Ammar, 6 Dec 2026, APR-000509 (\"Yes update it to the new\"): the GOAL-0013 ladder from qis/platform/billing.py (APR-000483); API, Solutions and CORE unchanged; capability states per APR-000513 (available, experimental, upcoming)",
- "rule": "Nothing is on sale or downloadable yet; every plan's button joins the waitlist. Each plan feature is available (works today in our build, shown on our own machine), experimental (works but unproven or demo-only; none yet) or upcoming (planned). Prices are launch prices that may change after pilots.",
+ "rule": "Nothing is on sale or downloadable yet; every plan's button joins the waitlist. Each plan feature is available (works in a build you can download and install; none yet, downloads are not open), experimental (works, but unproven or shown only on our own machine) or upcoming (planned). Prices are launch prices that may change after pilots.",
  "products": [
   {
    "id": "community",
@@ -15,11 +15,11 @@
    },
    "for": "learning, local examples and evaluation",
    "local_only": true,
-   "available": [
+   "available": [],
+   "experimental": [
     "local intelligence on your own computer",
     "guided QISC Optimize examples with verified answers"
    ],
-   "experimental": [],
    "upcoming": [
     "your own empty workspace"
    ],
@@ -35,11 +35,11 @@
     "period": "month"
    },
    "for": "developers, creators and individual professionals",
-   "available": [
+   "available": [],
+   "experimental": [
     "approvals, permissions and usage budgets",
     "authorized external models within your budget"
    ],
-   "experimental": [],
    "upcoming": [
     "your own HQ and agents, created without code",
     "QISC Optimize on your own projects",
@@ -77,10 +77,10 @@
     "period": "month"
    },
    "for": "businesses deploying operational intelligence and managed HQ workflows",
-   "available": [
+   "available": [],
+   "experimental": [
     "computational budgets, permissions and approvals"
    ],
-   "experimental": [],
    "upcoming": [
     "private company intelligence system",
     "customizable autonomous departments",
