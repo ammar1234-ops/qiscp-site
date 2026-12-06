@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Welcome to QISCP</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/brand/mark-white.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/brand/site.css">
+<style>
+:root { --bg: #000; --ink: #f5f5f5; --mute: #9c9fa5; --silver: #b9bcc2; --line: #2a2b30; --panel: #0e0f11; --red: #ff3b5c; color-scheme: dark; }
+section { min-height: 100svh; }
+.steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 0; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 48px 1fr; gap: 6px 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.steps li::before { content: counter(s); grid-row: span 2; font: 700 28px "Chakra Petch", sans-serif; color: var(--mute); }
+.steps b { font: 700 21px "Chakra Petch", sans-serif; }
+.steps span { color: var(--mute); font-size: 16px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="/" aria-label="QISCP home"><img src="/brand/qiscp-white.svg" alt="QISCP" width="120" height="36"></a>
+</header>
+<main>
+  <section>
+    <div class="col wide">
+      <p class="eyebrow">Founding Edition</p>
+      <h1 style="font-size: clamp(44px, 7vw, 108px)">Welcome. Your intelligence is ready to install.</h1>
+      <p class="lede">Thank you for being one of the first. Your receipt is on its way from our payment provider.</p>
+      <ol class="steps">
+        <li><b>Get the installer</b><span>Your personal download link arrives at the email you paid with, from team@qiscp.com, within one business day while we
+          finish automatic delivery. Reply to it with any question.</span></li>
+        <li><b>Install and open</b><span>Run the installer on Windows 11. QISCP opens at sign-in and measures your computer first.</span></li>
+        <li><b>Set your first objective</b><span>Open Objectives, describe what you want done, and watch the command center put it to work.</span></li>
+        <li><b>Optional: local models</b><span>Install Ollama to run AI models on your own computer at no inference cost. QISCP finds and scores them.</span></li>
+      </ol>
+      <p class="fine" style="margin-top:28px">Manage or cancel your subscription from the link in your receipt. <a href="/terms">Terms, refunds and privacy</a>.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

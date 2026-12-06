@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QISCP · Your own intelligence infrastructure.</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="QISCP brings autonomous workforces, advanced computation and quantum technology together in one platform you control.">
+<link rel="icon" href="/brand/mark.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/brand/mark-white.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/brand/site.css">
+<style>
+/* qiscp.com, chapter two, in black (Ammar, 3 Dec 2026, APR-000190 / IMP-0018): QISCP puts the future into people's hands.
+   Obsidian, white, metallic silver; red only where a person is needed. The metal is rendered in Blender: the lattice
+   that opens the page, and the four platform layers that separate as you scroll. */
+:root { --bg: #000000; --ink: #f5f5f5; --mute: #9c9fa5; --silver: #b9bcc2; --line: #2a2b30; --panel: #111214; --red: #ff3b5c; color-scheme: dark; }
+.eyebrow { text-transform: none; letter-spacing: 0.01em; font-size: 15px; color: var(--silver); }
+h2 { font-size: clamp(42px, 5.8vw, 92px); }
+
+/* 1. Opening: the Blender lattice, full bleed; the promise bottom-left. */
+.open { min-height: 100svh; align-items: flex-end; padding-bottom: clamp(56px, 9vh, 110px); overflow: hidden; }
+.open video, .open .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; z-index: 0; }
+.open video { opacity: 0; transition: opacity 0.6s ease; }
+.open video.playing { opacity: 1; }
+.open::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.72) 38%, rgba(0, 0, 0, 0) 70%); z-index: 0; }
+.open .col { position: relative; z-index: 1; width: min(720px, 100%); }
+.open h1 { font-size: clamp(40px, 8.4vw, 138px); }
+.open .lede { color: #c9cbd0; }
+.products-line { font: 600 16px Archivo, sans-serif; color: var(--silver); margin-bottom: 26px; }
+
+/* The command center, floating, then settling flat as you scroll to it. */
+.center-stage { flex-direction: column; align-items: stretch; gap: 40px; }
+.cc-scene { perspective: 1800px; }
+.cc { width: min(1040px, 100%); margin-inline: auto; background: var(--panel); border: 1px solid #2f3035; font-size: 15px;
+  transform: rotateX(var(--rx, 24deg)) scale(var(--sc, 0.9)); transform-origin: 50% 0; box-shadow: 0 60px 160px rgba(185, 188, 194, 0.08); }
+.cc-bar { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid #26272b; color: var(--mute); font-size: 14px; }
+.cc-bar b { color: var(--ink); font: 700 15px "Chakra Petch", sans-serif; }
+.cc-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); margin-left: auto; box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.08); }
+.cc-body { display: grid; grid-template-columns: 180px minmax(0, 1fr); min-height: 380px; }
+.cc-nav { border-right: 1px solid #26272b; padding: 12px 8px; display: grid; align-content: start; gap: 2px; }
+.cc-nav button { text-align: left; background: none; border: 0; color: var(--mute); font: 500 15px Archivo, sans-serif; padding: 10px 12px; cursor: pointer; }
+.cc-nav button:hover { color: var(--ink); }
+.cc-nav button[aria-selected="true"] { color: #000; background: var(--ink); }
+.cc-main { padding: 26px; display: grid; gap: 18px; align-content: start; }
+.cc-main h3 { font-size: clamp(24px, 2.4vw, 34px); letter-spacing: -0.01em; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.tiles div { border: 1px solid #2a2b30; padding: 14px; display: grid; gap: 2px; }
+.tiles b { font: 700 clamp(28px, 3vw, 40px) "Chakra Petch", sans-serif; }
+.tiles span { color: var(--mute); font-size: 13px; }
+.rows { display: grid; }
+.rows div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; border-bottom: 1px solid #1e1f22; padding: 10px 0; }
+.rows em { font-style: normal; color: var(--mute); }
+.rows em.ask { color: var(--red); font-weight: 600; }
+.concept { font-size: 13px; color: var(--mute); text-align: center; }
+
+/* 2. Asking versus operating. */
+.versus { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 56px; border-top: 1px solid var(--line); }
+.versus div { padding: 30px 30px 0 0; }
+.versus div + div { padding-left: 30px; border-left: 1px solid var(--line); }
+.versus small { font-size: 15px; color: var(--mute); }
+.versus b { display: block; font: 700 clamp(28px, 3vw, 44px)/1.05 "Chakra Petch", sans-serif; margin: 14px 0 12px; }
+.versus span { color: var(--mute); font-size: 18px; }
+.versus .us b { color: var(--ink); }
+.versus .them b { color: #5d5f64; }
+
+/* 3. Assemble your intelligence. */
+.depts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 40px; }
+.depts button { text-align: left; background: transparent; color: var(--ink); border: 1.5px solid var(--line); padding: 16px; cursor: pointer; display: grid; gap: 4px; transition: background 0.2s, border-color 0.2s; }
+.depts button:hover { border-color: var(--silver); }
+.depts button b { font: 700 19px "Chakra Petch", sans-serif; }
+.depts button span { color: var(--mute); font-size: 14px; }
+.depts button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #000; }
+.depts button[aria-pressed="true"] span { color: #4a4b50; }
+.chart { margin-top: 30px; overflow-x: auto; }
+.chart svg { display: block; width: 100%; min-width: 480px; height: auto; }
+
+/* 4. The power behind it: a sticky stage scrubbing the Blender layers. */
+.layers { display: block; min-height: 340vh; padding: 0; }
+.layers .stick { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 3vw;
+  padding: 80px max(5vw, 16px, env(safe-area-inset-right, 0px)) 40px max(5vw, 16px, env(safe-area-inset-left, 0px)); }
+.layers canvas { width: 100%; max-height: 82svh; aspect-ratio: 4 / 3; object-fit: contain; }
+.legend { list-style: none; padding: 0; margin: 34px 0 0; display: grid; gap: 4px; }
+.legend li { padding: 14px 0 14px 18px; border-left: 2px solid var(--line); opacity: 0.35; transition: opacity 0.4s, border-color 0.4s; }
+.legend li.on { opacity: 1; border-color: var(--ink); }
+.legend b { display: block; font: 700 21px/1.2 "Chakra Petch", sans-serif; }
+.legend span { color: var(--mute); font-size: 15px; }
+.legend li.goal b::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--red); margin-right: 10px; vertical-align: 2px; }
+
+/* 5. Four ways in. */
+.products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 56px; border-top: 1.5px solid var(--ink); width: 100%; }
+.products > div { padding: 28px 24px 0 0; display: grid; gap: 12px; align-content: start; }
+.products > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+.products h3 { font-size: clamp(24px, 2.2vw, 32px); }
+.products .lead { font-weight: 600; font-size: 18px; }
+.products p { color: var(--mute); font-size: 16px; }
+.products .btn { justify-self: start; margin-top: 10px; white-space: normal; text-align: left; min-height: 48px; padding: 10px 16px; font-size: 15px; }
+.dev { display: inline-block; font-size: 13px; color: var(--silver); border: 1px solid var(--line); padding: 4px 8px; justify-self: start; }
+
+/* Watch it replan. */
+.gantt { display: grid; gap: 8px; margin-top: 26px; }
+.gantt .row { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 12px; align-items: center; font-size: 15px; }
+.gantt .lane { position: relative; height: 30px; background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), var(--line) calc(20% - 1px) 20%); border-left: 1px solid var(--line); }
+.gantt .bar { position: absolute; top: 4px; bottom: 4px; background: var(--ink); color: #000; font-size: 12px; font-weight: 600; padding: 0 6px; display: flex; align-items: center; overflow: hidden; white-space: nowrap;
+  transition: left 0.7s cubic-bezier(.2, .7, .2, 1), width 0.7s cubic-bezier(.2, .7, .2, 1); }
+.gantt .bar.late { background: var(--red); color: #fff; }
+.gantt .axis { display: grid; grid-template-columns: 7.5em repeat(5, minmax(0, 1fr)); gap: 0 12px; color: var(--mute); font-size: 13px; }
+.events { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.events .btn { min-height: 46px; font-size: 15px; }
+.log { margin-top: 16px; color: var(--silver); min-height: 3em; font-size: 18px; }
+
+/* Intelligence for everyone. */
+.aud h3 { font-size: clamp(34px, 4vw, 60px); margin-top: 36px; }
+.aud p { color: var(--mute); margin-top: 16px; max-width: 34em; font-size: 20px; }
+
+@media (max-width: 1100px) {
+  .products { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  .products > div:nth-child(3) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 960px) {
+  .open::after { background: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0.75) 45%, rgba(0, 0, 0, 0.15) 100%); }
+  .open video, .open .poster { object-position: 78% 30%; }
+  .versus { grid-template-columns: minmax(0, 1fr); }
+  .versus div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 30px; }
+  .depts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .layers .stick { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 10px; }
+  .layers canvas { max-height: 44svh; order: -1; }
+  .legend { margin-top: 10px; }
+  .legend li { padding-block: 8px; }
+  .cc { transform: none; }
+}
+@media (max-width: 600px) {
+  .cc-body { grid-template-columns: minmax(0, 1fr); }
+  .cc-nav { display: flex; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid #26272b; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .depts, .products { grid-template-columns: minmax(0, 1fr); }
+  .products > div + div { padding-left: 0; border-left: 0; }
+  .legend b { font-size: 17px; }
+  .legend span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .layers { min-height: 0; }
+  .layers .stick { position: static; height: auto; }
+  .legend li { opacity: 1; }
+  .cc { transform: none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="#top" aria-label="QISCP home"><img src="/brand/qiscp-white.svg" alt="QISCP" width="120" height="36"></a>
+  <nav aria-label="Sections"><a href="#platform">Platform</a><a href="#hq">HQ</a><a href="/pricing">Pricing</a><a href="https://qisct.com">QISCT</a></nav>
+  <a class="btn small" href="/pricing">Start Founding Edition<i class="arr" aria-hidden="true"></i></a>
+</header>
+
+<main id="top">
+  <section class="open">
+    <img class="poster" src="/media/hero-poster.jpg" alt="" aria-hidden="true">
+    <video id="hero" muted playsinline preload="metadata" poster="/media/hero-poster.jpg" aria-hidden="true">
+      <source src="/media/hero.webm" type="video/webm">
+      <source src="/media/hero.mp4" type="video/mp4">
+    </video>
+    <div class="col">
+      <p class="products-line">QISCP · Platform · API · HQ</p>
+      <h1>Your own intelligence infrastructure.</h1>
+      <p class="lede">The power of autonomous workforces, advanced computation and quantum technology. Unified in one platform.</p>
+      <div class="acts"><a class="btn" href="/pricing">Start Founding Edition · $19/month<i class="arr" aria-hidden="true"></i></a><a class="btn ghost" href="#command">See it work</a></div>
+    </div>
+  </section>
+
+  <section class="center-stage" id="command">
+    <div class="col wide" style="margin-inline: auto; text-align: center">
+      <p class="eyebrow">The next generation of computing</p>
+      <h2>Your intelligence at work.</h2>
+    </div>
+    <div class="cc-scene">
+      <div class="cc" id="cc" role="group" aria-label="QISCP Command Center, an illustrative product concept">
+        <div class="cc-bar"><b>QISCP</b> Command Center<i title="Working"></i></div>
+        <div class="cc-body">
+          <div class="cc-nav" role="tablist" aria-label="Command Center views"></div>
+          <div class="cc-main" id="cc-main" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+    <p class="concept">Illustrative product concept, with sample figures. Choose a view to look around.</p>
+  </section>
+
+  <section id="asking">
+    <div class="col wide">
+      <h2>Stop asking intelligence to work. Give it something to work toward.</h2>
+      <div class="versus">
+        <div class="them"><small>Traditional AI</small><b>Ask a question.</b><span>Receive an answer. Start again.</span></div>
+        <div class="us"><small>The QISCP vision</small><b>Establish an objective.</b><span>Deploy intelligence that keeps working toward it.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hq">
+    <div class="col wide">
+      <p class="eyebrow">Build your autonomous workforce</p>
+      <h2>Assemble your intelligence.</h2>
+      <p class="lede">Choose the departments you want. Your organization draws itself below.</p>
+      <div class="depts" id="depts"></div>
+      <div class="chart" id="chart" aria-live="polite"></div>
+      <p class="fine">Concept demonstration of the proposed QISCP HQ experience.</p>
+      <div class="acts"><a class="btn" id="assemble" href="mailto:team@qiscp.com">Assemble your workforce<i class="arr" aria-hidden="true"></i></a></div>
+      <p class="fine">Emails your chosen departments to <span>team@qiscp.com</span> and joins early access.</p>
+    </div>
+  </section>
+
+  <section class="layers" id="power">
+    <div class="stick">
+      <div>
+        <p class="eyebrow">The power behind your intelligence</p>
+        <h2 style="font-size: clamp(36px, 4.2vw, 64px)">More than language models talking to each other.</h2>
+        <ol class="legend" id="legend">
+          <li class="goal"><b>Your objectives</b><span>Your projects, your data, your limits.</span></li>
+          <li><b>Your autonomous workforce</b><span>Plans, executes and collaborates.</span></li>
+          <li><b>QISC</b><span>Computes, optimizes and verifies every answer.</span></li>
+          <li><b>Computing resources</b><span>CPU for classical work, GPU for parallel work, QPU for quantum methods.</span></li>
+        </ol>
+      </div>
+      <canvas id="stack" width="1280" height="960" role="img" aria-label="The QISCP platform as four layers that separate: your objectives on top, your autonomous workforce, QISC, and computing resources (CPU, GPU and QPU) at the base"></canvas>
+    </div>
+  </section>
+
+  <section id="platform">
+    <div class="col wide" style="width: min(1240px, 100%)">
+      <p class="eyebrow">The product ecosystem</p>
+      <h2>Four ways in.</h2>
+      <div class="products">
+        <div><h3>QISCP Platform</h3><p class="lead">Your personal gateway to computational intelligence.</p>
+          <p>Manage objectives, projects, computing and your workforce from one desktop app.</p>
+          <a class="btn ghost" href="mailto:team@qiscp.com?subject=Enter%20my%20command%20center%20(early%20access)">Enter your command center<i class="arr" aria-hidden="true"></i></a></div>
+        <div><h3>QISCP API</h3><p class="lead">Bring computational intelligence into anything you build.</p>
+          <p>Send a problem from your own software. Get back a checked answer with the record of how it was made.</p>
+          <a class="btn ghost" href="mailto:team@qiscp.com?subject=Give%20my%20software%20intelligence%20(early%20access)">Give your software intelligence<i class="arr" aria-hidden="true"></i></a></div>
+        <div><h3>QISCP HQ</h3><p class="lead">An operational environment for human and autonomous workforces.</p>
+          <p>Coordinate teams, set objectives and keep the work improving.</p>
+          <a class="btn ghost" href="#hq">Assemble your organization<i class="arr" aria-hidden="true"></i></a></div>
+        <div><h3>QISCP CORE</h3><p class="lead">Your intelligence infrastructure. In physical form.</p>
+          <span class="dev">Hardware development initiative</span>
+          <p>A dedicated machine for persistent local computation and autonomous workforces.</p>
+          <a class="btn ghost" href="mailto:team@qiscp.com?subject=QISCP%20CORE%20(be%20part%20of%20what's%20next)">Be part of what's next<i class="arr" aria-hidden="true"></i></a></div>
+      </div>
+      <p class="fine">Each email button writes to <span>team@qiscp.com</span> and joins early access.</p>
+    </div>
+  </section>
+
+  <section id="adapt">
+    <div class="col wide">
+      <p class="eyebrow">Put intelligence to work</p>
+      <h2>Plans change. Watch it replan.</h2>
+      <p class="fine" style="font-size: 14px">Interactive illustration: a simple scheduler stands in for QISC.</p>
+      <div class="gantt" id="gantt"></div>
+      <div class="events">
+        <button class="btn ghost" data-ev="deadline">Move a deadline up</button>
+        <button class="btn ghost" data-ev="out">Take a teammate out</button>
+        <button class="btn ghost" data-ev="urgent">Add an urgent job</button>
+        <button class="btn ghost" data-ev="reset">Start over</button>
+      </div>
+      <p class="log" id="log" aria-live="polite">Five jobs, three people, one week. Change something.</p>
+    </div>
+  </section>
+
+  <section id="everyone">
+    <div class="col wide">
+      <p class="eyebrow">Intelligence for everyone</p>
+      <h2>Who are you building for?</h2>
+      <div class="seg" role="tablist" aria-label="Who you are"></div>
+      <div class="aud" id="aud" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="center" id="begin">
+    <div class="col wide">
+      <h2 class="xl">Imagine what you could accomplish if intelligence never stopped working for you.</h2>
+      <p class="lede">The next generation of computing is being built for everyone.</p>
+      <div class="acts"><a class="btn" href="/pricing">Start Founding Edition<i class="arr" aria-hidden="true"></i></a><a class="btn ghost" href="/pricing#today">See exactly what you get</a></div>
+      <p class="fine">$19 a month on Windows 11. Everything we sell works in the build you download; the rest is marked coming.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div>
+    <img src="/brand/qiscp-white.svg" alt="QISCP" width="200" height="60">
+    <p>Powered by QISC.</p>
+    <p class="fine">A QISCT company. © 2026 QISCP. <a href="/pricing">Pricing</a> · <a href="/terms">Terms</a></p>
+  </div>
+  <div>
+    <p class="eyebrow">Chapter one</p>
+    <a class="btn ghost" href="https://qisct.com">Discover the next era at QISCT<i class="arr" aria-hidden="true"></i></a>
+  </div>
+</footer>
+
+<script type="module">
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+// Opening: the lattice forms once (3 s), then its seamless 90-degree turn loops. Still poster under reduced motion.
+const hero = document.getElementById("hero");
+if (reduce) hero.remove();
+else {
+  hero.addEventListener("playing", () => hero.classList.add("playing"), { once: true }); // the poster shows until then
+  hero.addEventListener("ended", () => { hero.currentTime = 3; hero.play().catch(() => {}); });
+  hero.play().catch(() => {});
+}
+
+// Command Center (illustrative product concept, sample figures). It floats tilted and settles flat as you scroll to it.
+const CC = {
+  Overview: `<h3>Your intelligence at work.</h3><div class="tiles"><div><b>16</b><span>Active agents</span></div><div><b>08</b><span>Objectives</span></div><div><b>24</b><span>Workloads</span></div><div><b>Hybrid</b><span>Compute</span></div></div>
+    <div class="rows"><div>Cut delivery costs 10%<em>On track</em></div><div>Launch the spring catalogue<em>Replanned today</em></div><div>Switch fuel supplier<em class="ask">Needs your OK</em></div></div>`,
+  Workforce: `<h3>Sixteen agents, five departments.</h3><div class="rows"><div>Operations: route planner<em>Working</em></div><div>Finance: budget analyst<em>Checking</em></div><div>Marketing: campaign writer<em>Drafting</em></div><div>Verification: reviewer<em>Reviewing 3 results</em></div></div>`,
+  Compute: `<h3>The right machine for each job.</h3><div class="rows"><div>Route plan, exact solver<em>CPU</em></div><div>Demand forecast, in parallel<em>GPU</em></div><div>Portfolio test, quantum method<em>QPU, only if it wins</em></div><div>Every answer<em>Verified before you see it</em></div></div>`,
+  Projects: `<h3>Objectives, broken into work.</h3><div class="rows"><div>Spring catalogue<em>12 of 18 tasks</em></div><div>Warehouse move<em>Scheduled</em></div><div>Quarterly report<em>Draft ready</em></div></div>`,
+  Research: `<h3>Questions it keeps working on.</h3><div class="rows"><div>Which supplier mix costs least?<em>Testing 4 options</em></div><div>Best delivery windows<em>Learning weekly</em></div></div>`,
+};
+const ccNav = document.querySelector(".cc-nav"), ccMain = document.getElementById("cc-main"), cc = document.getElementById("cc");
+ccNav.innerHTML = Object.keys(CC).map((k, i) => `<button role="tab" aria-selected="${i === 0}">${k}</button>`).join("");
+ccMain.innerHTML = CC.Overview;
+ccNav.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  ccNav.querySelectorAll("button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+  ccMain.innerHTML = CC[b.textContent];
+});
+
+// The power behind it: scroll scrubs 72 Blender frames of the platform's layers separating; the legend lights in step.
+const stack = document.getElementById("stack"), ctx = stack.getContext("2d"), power = document.getElementById("power");
+const legend = [...document.querySelectorAll("#legend li")];
+const frames = [];
+let loaded = false, shown = -1;
+const frameUrl = (i) => `/media/layers/layers_${String(i + 1).padStart(2, "0")}.webp`;
+function loadFrames() {
+  if (loaded) return; loaded = true;
+  for (let i = 0; i < 72; i++) { const im = new Image(); im.decoding = "async"; im.src = frameUrl(i); im.onload = paint; frames[i] = im; }
+}
+function progress() {
+  const r = power.getBoundingClientRect();
+  return Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight)));
+}
+function paint() {
+  const p = reduce ? 1 : progress(), i = Math.round(p * 71);
+  const im = frames[i];
+  if (im && im.complete && im.naturalWidth) { ctx.clearRect(0, 0, 1280, 960); ctx.drawImage(im, 0, 0, 1280, 960); shown = i; }
+  legend.forEach((li, k) => li.classList.toggle("on", reduce || p >= k * 0.22));
+}
+new IntersectionObserver((e) => { if (e[0].isIntersecting) { loadFrames(); paint(); } }, { rootMargin: "120% 0px" }).observe(power);
+addEventListener("scroll", () => {
+  paint();
+  if (!reduce && innerWidth > 960) {
+    const r = cc.getBoundingClientRect(), t = Math.max(0, Math.min(1, 1 - (r.top - innerHeight * 0.18) / (innerHeight * 0.7)));
+    cc.style.setProperty("--rx", `${24 * (1 - t)}deg`); cc.style.setProperty("--sc", `${0.9 + 0.1 * t}`);
+  }
+}, { passive: true });
+
+// Assemble your intelligence: chosen departments draw an organization; the button carries them to an email.
+const DEPTS = [["Engineering", "Development and testing", ["Builder", "Tester"]], ["Operations", "Planning and scheduling", ["Planner", "Scheduler"]],
+  ["Finance", "Budgets and analysis", ["Analyst", "Controller"]], ["Research", "Scientific investigation", ["Scout", "Experimenter"]],
+  ["Marketing", "Content and campaigns", ["Writer", "Designer"]], ["Verification", "Quality and validation", ["Reviewer", "Auditor"]]];
+const on = new Set([1, 5]);
+const deptsEl = document.getElementById("depts"), chart = document.getElementById("chart"), assemble = document.getElementById("assemble");
+deptsEl.innerHTML = DEPTS.map(([n, d], i) => `<button aria-pressed="${on.has(i)}" data-i="${i}"><b>${n}</b><span>${d}</span></button>`).join("");
+function draw() {
+  const list = [...on].sort().map((i) => DEPTS[i]), W = 900, cw = W / Math.max(list.length, 1);
+  const box = (x, y, w, t, fill) => `<rect x="${x - w / 2}" y="${y - 17}" width="${w}" height="34" fill="${fill ? "#f5f5f5" : "#000"}" stroke="${fill ? "#f5f5f5" : "#b9bcc2"}"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-family="Archivo, sans-serif" font-size="14" font-weight="600" fill="${fill ? "#000" : "#f5f5f5"}">${esc(t)}</text>`;
+  let s = `<svg viewBox="0 0 ${W} 300" role="img" aria-label="Your organization: you, QISC and ${list.length} departments"><line x1="450" y1="40" x2="450" y2="83" stroke="#6b6d72"/>`;
+  list.forEach((d, i) => {
+    const x = cw * i + cw / 2;
+    s += `<path d="M450 117 V140 H${x} V170" fill="none" stroke="#6b6d72"/>`;
+    d[2].forEach((seat, j) => { const sx = x + (j ? 1 : -1) * Math.min(cw / 4, 60); s += `<path d="M${x} 204 V222 H${sx} V245" fill="none" stroke="#3a3b40"/>` + box(sx, 262, Math.min(cw / 2 - 8, 110), seat, false); });
+    s += box(x, 187, Math.min(cw - 16, 170), d[0], false);
+  });
+  chart.innerHTML = list.length ? s + box(450, 23, 130, "You", true) + box(450, 100, 240, "QISC plans and verifies", true) + "</svg>" : `<p class="fine">Choose at least one department.</p>`;
+  assemble.href = `mailto:team@qiscp.com?subject=${encodeURIComponent("Assemble my workforce (early access)")}&body=${encodeURIComponent(`Departments I'd like: ${list.map((d) => d[0]).join(", ")}`)}`;
+}
+deptsEl.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const i = Number(b.dataset.i); on.has(i) ? on.delete(i) : on.add(i);
+  b.setAttribute("aria-pressed", String(on.has(i))); draw();
+});
+draw();
+
+// Plans change: a real, deliberately simple earliest-deadline-first scheduler replans five jobs for three people.
+const BASE = [{ n: "Quote", len: 1, due: 2 }, { n: "Design", len: 2, due: 4 }, { n: "Build", len: 2, due: 5 }, { n: "Review", len: 1, due: 5 }, { n: "Invoice", len: 1, due: 3 }];
+const PEOPLE = ["Ana", "Ben", "Chen"];
+let jobs, people;
+const logEl = document.getElementById("log"), gantt = document.getElementById("gantt");
+function plan() {
+  const free = Object.fromEntries(people.map((p) => [p, 0])), out = [];
+  [...jobs].sort((a, b) => a.due - b.due || b.len - a.len).forEach((j) => {
+    const p = people.reduce((a, b) => (free[b] < free[a] ? b : a));
+    out.push({ ...j, who: p, start: free[p] }); free[p] += j.len;
+  });
+  return out;
+}
+function render() {
+  const out = plan();
+  gantt.innerHTML = PEOPLE.map((p) => `<div class="row"><span>${p}${people.includes(p) ? "" : ", out"}</span><div class="lane">${out.filter((o) => o.who === p).map((o) =>
+    `<div class="bar ${o.start + o.len > o.due ? "late" : ""}" style="left:${o.start * 20}%;width:calc(${o.len * 20}% - 3px)" title="${o.n}, due day ${o.due}">${o.n}</div>`).join("")}</div></div>`).join("")
+    + `<div class="axis"><span></span>${["Mon", "Tue", "Wed", "Thu", "Fri"].map((d) => `<span>${d}</span>`).join("")}</div>`;
+  const late = out.filter((o) => o.start + o.len > o.due).map((o) => o.n);
+  return late.length ? ` ${late.join(" and ")} would run late, so the plan flags it in red for you.` : " Every job still meets its deadline.";
+}
+const EV = {
+  reset: () => { jobs = BASE.map((j) => ({ ...j })); people = [...PEOPLE]; return "Five jobs, three people, one week."; },
+  deadline: () => { jobs.find((j) => j.n === "Build").due = 3; return "Build is now due Wednesday. The plan moves it forward."; },
+  out: () => { people = people.filter((p) => p !== "Ben"); return "Ben is out this week. His work moves to Ana and Chen."; },
+  urgent: () => { if (!jobs.some((j) => j.n === "Rush")) jobs.push({ n: "Rush", len: 1, due: 1 }); return "A rush job arrives, due Monday. It goes first."; },
+};
+document.querySelector(".events").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  logEl.textContent = EV[b.dataset.ev]() + render();
+});
+EV.reset(); render();
+
+// Intelligence for everyone: the section adapts to who you are.
+const AUD = {
+  Individuals: ["More than a personal assistant.", "Optimize your schedule, manage your projects and keep a workforce working on your ambitions.", "Build your personal intelligence"],
+  Businesses: ["Your operations, always improving.", "Set the objectives that matter. A workforce plans, acts and replans while you run the company.", "Connect your organization"],
+  Developers: ["Give your software intelligence.", "Call the QISCP API from your own products: send a problem, get back a checked answer and its record.", "Give your software intelligence"],
+  Researchers: ["Compute without the setup.", "Bring hard problems to your own computer: QISC plans the work, checks every answer and keeps a private record of how it was made.", "Set up my research workspace"],
+};
+const seg = document.querySelector(".seg"), aud = document.getElementById("aud");
+seg.innerHTML = Object.keys(AUD).map((k, i) => `<button role="tab" aria-selected="${i === 0}">${k}</button>`).join("");
+const showAud = (k) => {
+  const [h, p, cta] = AUD[k];
+  aud.innerHTML = `<h3>${h}</h3><p>${p}</p><div class="acts"><a class="btn" href="mailto:team@qiscp.com?subject=${encodeURIComponent(`${cta} (early access)`)}">${cta}<i class="arr" aria-hidden="true"></i></a></div><p class="fine">Emails <span>team@qiscp.com</span> and joins early access.</p>`;
+};
+seg.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  seg.querySelectorAll("button").forEach((x) => x.setAttribute("aria-selected", String(x === b))); showAud(b.textContent);
+});
+showAud("Individuals");
+</script>
+</body>
+</html>

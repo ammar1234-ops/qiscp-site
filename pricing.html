@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QISCP pricing · Founding Edition</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="QISCP Founding Edition: your own intelligence infrastructure on your Windows computer. What it does today, what is coming, and what it costs.">
+<link rel="icon" href="/brand/mark-white.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/brand/site.css">
+<style>
+/* Pricing and the buyer's path (Ammar, 4 Dec 2026, APR-000324). Same black chapter as qiscp.com: obsidian, white,
+   silver; red only where a person acts. Everything sold here works in the build you download; the rest says "coming". */
+:root { --bg: #000; --ink: #f5f5f5; --mute: #9c9fa5; --silver: #b9bcc2; --line: #2a2b30; --panel: #0e0f11; --red: #ff3b5c; color-scheme: dark; }
+section { min-height: 0; padding-block: clamp(80px, 12vh, 140px); }
+.hero { min-height: 92svh; align-items: flex-end; background:
+  radial-gradient(ellipse 60% 70% at 78% 40%, rgba(185, 188, 194, 0.10), transparent 60%), #000; }
+.hero .col { width: min(860px, 100%); }
+.hero h1 { font-size: clamp(46px, 7.6vw, 120px); }
+.price-tag { display: flex; align-items: baseline; gap: 14px; margin-top: 30px; font: 700 clamp(28px, 3vw, 40px) "Chakra Petch", sans-serif; }
+.price-tag small { font: 500 16px Archivo, sans-serif; color: var(--mute); }
+.beats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); width: 100%; }
+.beat { background: #000; padding: clamp(24px, 3vw, 44px); display: grid; gap: 14px; align-content: start; }
+.beat .n { font: 600 13px Archivo, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
+.beat h3 { font-size: clamp(26px, 2.6vw, 40px); }
+.beat p { color: var(--mute); }
+.beat.now h3 { color: var(--ink); }
+.stack { display: grid; gap: 48px; width: 100%; }
+.path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; counter-reset: step; }
+.path li { border-top: 1.5px solid var(--ink); padding-top: 18px; display: grid; gap: 8px; counter-increment: step; }
+.path li::before { content: counter(step); font: 700 15px "Chakra Petch", sans-serif; color: var(--mute); }
+.path b { font: 700 22px/1.15 "Chakra Petch", sans-serif; }
+.path span { color: var(--mute); font-size: 16px; }
+.twocol { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(24px, 4vw, 64px); width: 100%; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.list li { padding: 14px 0 14px 30px; border-bottom: 1px solid var(--line); position: relative; font-size: 17px; }
+.list li::before { content: ""; position: absolute; left: 0; top: 22px; width: 12px; height: 2px; background: var(--ink); }
+.list.not li { color: var(--mute); }
+.list.not li::before { background: var(--mute); width: 8px; }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); width: 100%; }
+.plan { background: #000; padding: 30px 28px; display: grid; gap: 12px; align-content: start; }
+.plan.lead { background: var(--panel); grid-row: span 2; padding: 38px 34px; }
+.plan .st { font: 600 12px Archivo, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
+.plan.lead .st { color: var(--red); }
+.plan h3 { font-size: 30px; }
+.plan .amt { font: 700 34px "Chakra Petch", sans-serif; }
+.plan .amt small { font: 500 15px Archivo, sans-serif; color: var(--mute); margin-left: 6px; }
+.plan p { color: var(--mute); font-size: 16px; }
+.plan .btn { margin-top: 10px; justify-self: start; }
+.plan .req { font-size: 13px; color: var(--mute); }
+.waits { font-size: 13px; color: var(--mute); }
+.faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 56px; width: 100%; }
+.faq h3 { font-size: 22px; margin-bottom: 8px; letter-spacing: -0.01em; }
+.faq p { color: var(--mute); font-size: 16px; }
+.note-bar { border: 1px solid var(--line); padding: 16px 20px; color: var(--mute); font-size: 15px; width: 100%; }
+.note-bar b { color: var(--ink); }
+@media (max-width: 900px) {
+  .beats, .path, .twocol, .faq { grid-template-columns: minmax(0, 1fr); }
+  .plans { grid-template-columns: minmax(0, 1fr); }
+  .plan.lead { grid-row: auto; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="/" aria-label="QISCP home"><img src="/brand/qiscp-white.svg" alt="QISCP" width="120" height="36"></a>
+  <nav aria-label="Sections"><a href="/">Platform</a><a href="#today">What it does</a><a href="#plans">Plans</a><a href="https://qisct.com">QISCT</a></nav>
+  <a class="btn small" href="#plans">Start Founding Edition<i class="arr" aria-hidden="true"></i></a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="col">
+      <p class="eyebrow">QISCP Founding Edition</p>
+      <h1>Intelligence that keeps working. On your own computer.</h1>
+      <p class="lede">Set an objective once. QISCP plans it, works on it in the background, remembers what it learns with the source of
+        every fact, checks its answers, and asks you before anything that matters.</p>
+      <div class="price-tag">$19<small>per month · Windows 11 · cancel any time</small></div>
+      <div class="acts"><a class="btn" href="#plans">Start Founding Edition<i class="arr" aria-hidden="true"></i></a><a class="btn ghost" href="#today">See exactly what you get</a></div>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="stack">
+      <div class="col wide"><p class="eyebrow">Why it exists</p><h2>Most AI forgets you the moment you close it.</h2></div>
+      <div class="beats">
+        <div class="beat"><span class="n">Today</span><h3>You ask. It answers. It forgets.</h3>
+          <p>Every conversation starts from nothing. Nothing keeps working once you close the window, and nothing checks whether
+          the answer was right.</p></div>
+        <div class="beat now"><span class="n">With QISCP</span><h3>You set an objective. It keeps working.</h3>
+          <p>Objectives become projects and tasks with a schedule. Work runs in the background, survives restarts, and is
+          reviewed on its own rhythm. Plans come back with proof that every rule you set is met.</p></div>
+        <div class="beat"><span class="n">Yours</span><h3>On your computer, under your rules.</h3>
+          <p>Your data stays on your machine. Local AI models run at no inference cost. Budgets cap every agent, and nothing
+          that matters happens without your yes, recorded in a log that cannot be quietly edited.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="path">
+    <div class="stack">
+      <div class="col wide"><p class="eyebrow">Your first hour</p><h2>From download to working for you.</h2></div>
+      <ol class="path">
+        <li><b>Install</b><span>One Windows installer. QISCP opens at sign-in and measures your computer: processor, memory, GPU and local models.</span></li>
+        <li><b>Set one objective</b><span>Something you want done. Give it a deadline, success criteria and how often to review it.</span></li>
+        <li><b>Watch it work</b><span>The command center shows the plan, the work running, what it remembered and what it cost, live.</span></li>
+        <li><b>Approve what matters</b><span>Anything over budget or outside its permissions waits for you. One click to approve, release or stop everything.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="today">
+    <div class="stack">
+      <div class="col wide"><p class="eyebrow">Exactly what you get</p><h2>Everything here works in the build you download.</h2></div>
+      <div class="twocol">
+        <div><p class="eyebrow">Included today</p><ul class="list" id="today-list"></ul></div>
+        <div><p class="eyebrow">Not in it yet</p><ul class="list not" id="not-list"></ul>
+          <p class="fine" style="margin-top:18px">We list what is missing because you should know before you pay. Coming features
+          arrive as updates to your Founding Edition.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="stack">
+      <div class="col wide"><p class="eyebrow">Plans</p><h2>Start with what works today.</h2>
+        <p class="lede">Founding Edition is available now. Other plans open when what they promise works; join the waitlist and
+        you hear first. Nothing on a waitlist is charged.</p></div>
+      <div class="plans" id="plans-grid"></div>
+      <p class="note-bar" id="checkout-note" hidden></p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="stack">
+      <div class="col wide"><p class="eyebrow">Questions</p><h2>Before you start.</h2></div>
+      <div class="faq">
+        <div><h3>Does it need the internet?</h3><p>To install and for updates. The platform, its memory, its solver and local
+          models run on your computer. Hosted models need your own API key until hosted usage arrives.</p></div>
+        <div><h3>What does "quantum" mean here today?</h3><p>Nothing you pay for yet. QISC uses proven classical solvers for your
+          work today, and says so. Quantum access will be metered and only offered where an experiment justifies it.</p></div>
+        <div><h3>Can I cancel?</h3><p>Any time, from the link in your receipt. You keep access until the end of the month you
+          paid for. See the <a href="/terms#refunds">refund policy</a>.</p></div>
+        <div><h3>Where does my data go?</h3><p>Nowhere. Objectives, memory, audit log and usage records live in a database on your
+          computer. We do not receive them.</p></div>
+        <div><h3>What computer do I need?</h3><p id="req"></p></div>
+        <div><h3>Who builds it?</h3><p>QISCP is a QISCT company. QISCT researches the computing behind it, and tests it first on
+          its own companies, LetsNavi and NAVAURIC.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="center" id="begin">
+    <div class="col wide">
+      <h2>Your own intelligence infrastructure.</h2>
+      <p class="lede">Founding Edition, $19 a month. Everything on this page, on your computer, today.</p>
+      <div class="acts"><a class="btn" id="final-cta" href="#plans">Start Founding Edition<i class="arr" aria-hidden="true"></i></a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div>
+    <img src="/brand/qiscp-white.svg" alt="QISCP" width="200" height="60">
+    <p>Powered by QISC.</p>
+    <p class="fine">A QISCT company. © 2026 QISCP. <a href="/terms">Terms, refunds and privacy</a></p>
+  </div>
+  <div>
+    <p class="eyebrow">Questions</p>
+    <p class="fine">Write to <span>team@qiscp.com</span></p>
+  </div>
+</footer>
+
+<script type="module">
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const money = (p) => p ? `${p.from ? "from " : ""}$${p.amount}<small>/${p.period}</small>` : "<small>not priced yet</small>";
+const waitlist = (p) => `mailto:team@qiscp.com?subject=${encodeURIComponent(`${p.name} waitlist`)}`;
+const [cat, links] = await Promise.all([fetch("/products.json").then((r) => r.json()), fetch("/checkout.json").then((r) => r.json()).catch(() => ({}))]);
+const founding = cat.products.find((p) => p.id === "founding");
+document.getElementById("today-list").innerHTML = founding.today.map((t) => `<li>${esc(t)}</li>`).join("");
+document.getElementById("not-list").innerHTML = founding.not_yet.map((t) => `<li>${esc(t)}</li>`).join("");
+document.getElementById("req").textContent = founding.requirements;
+const buy = (links.founding || "").startsWith("https://buy.stripe.com/") ? links.founding : "";
+const lead = `<div class="plan lead"><span class="st">Available now</span><h3>${esc(founding.name)}</h3><div class="amt">${money(founding.price)}</div>
+  <p>${esc(founding.line)}</p><p>${esc(founding.for)}.</p>
+  <a class="btn" href="${buy || waitlist(founding)}" ${buy ? "" : 'data-soon="1"'}>${buy ? esc(founding.cta) : "Reserve Founding Edition"}<i class="arr" aria-hidden="true"></i></a>
+  <p class="req">${esc(founding.requirements)}</p></div>`;
+const rest = cat.products.filter((p) => p.id !== "founding").map((p) => `<div class="plan"><span class="st">${p.status === "conversation" ? "By conversation" : "Coming"}</span>
+  <h3>${esc(p.name)}</h3><div class="amt">${money(p.price)}</div><p>${esc(p.line)}</p>
+  ${p.waits_on ? `<p class="waits">Opens when: ${esc(p.waits_on.join("; "))}.</p>` : ""}${p.note ? `<p class="waits">${esc(p.note)}</p>` : ""}
+  <a class="btn ghost small" href="${p.status === "conversation" ? "mailto:team@qiscp.com?subject=" + encodeURIComponent("QISCP Solutions conversation") : waitlist(p)}">${esc(p.cta)}<i class="arr" aria-hidden="true"></i></a></div>`).join("");
+document.getElementById("plans-grid").innerHTML = lead + rest;
+if (!buy) {
+  const n = document.getElementById("checkout-note");
+  n.hidden = false;
+  n.innerHTML = "<b>Checkout opens shortly.</b> Reserving writes to team@qiscp.com; you are not charged, and you get the purchase link first.";
+}
+if (buy) document.getElementById("final-cta").href = buy;
+</script>
+</body>
+</html>

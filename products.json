@@ -1,0 +1,52 @@
+{
+ "schema": "qiscp-products/0.1",
+ "updated": "2026-12-04",
+ "source": "Ammar, 4 Dec 2026, APR-000324 (\"Update qisct.com and qiscp.com with updated pricing and allow purchases. Create the real products\"); prices from QISCP_COMMERCIAL_PLAN.md (IMP-0023)",
+ "rule": "A product is sold only when everything in its 'today' list works on the shipped build. Anything else is listed as coming, with a waitlist and no payment.",
+ "products": [
+  {
+   "id": "founding",
+   "name": "QISCP Founding Edition",
+   "status": "available",
+   "price": {"amount": 19, "currency": "USD", "period": "month"},
+   "for": "Individuals, developers and builders on Windows",
+   "line": "Your own intelligence infrastructure, running on your computer.",
+   "today": [
+    "The QISCP desktop app for Windows 11, with a live command center of everything your platform is doing",
+    "Objectives, projects and tasks, scheduled with a critical path and reviewed on their own rhythm",
+    "Persistent memory in eight layers, every entry with its source and whether it is verified",
+    "Background work that survives restarts: jobs retry, recover and never run twice",
+    "QISC's checked classical solver: plans and schedules returned with proof that every rule is met",
+    "Local AI models through Ollama, scored on checkable tasks and chosen by measurement, at no inference cost",
+    "Usage metering, budgets with reset times, approvals, a sealed audit log and an emergency stop",
+    "Your computer measured as infrastructure: hardware, local models and the limits QISC works within",
+    "An Obsidian vault of your workflow and dashboard, kept up to date automatically"
+   ],
+   "not_yet": [
+    "Hosted AI models and hosted compute (bring your own keys or run local models)",
+    "Physical quantum computer access",
+    "Released professional presets (Developer, Marketing and Business HQ are in development)",
+    "macOS, Linux, team accounts and sync"
+   ],
+   "requirements": "Windows 11, 16 GB RAM recommended, 2 GB free disk. An NVIDIA GPU and Ollama are optional, for local models.",
+   "cta": "Start Founding Edition"
+  },
+  {"id": "professional", "name": "QISCP Professional", "status": "coming", "price": {"amount": 49, "currency": "USD", "period": "month"},
+   "for": "Professionals who want released presets and hosted compute", "line": "Professional presets, advanced HQ orchestration and included hosted usage.",
+   "waits_on": ["released Developer, Marketing and Business HQ presets", "hosted usage with metering"], "cta": "Join the waitlist"},
+  {"id": "frontier", "name": "QISCP Frontier", "status": "coming", "price": {"amount": 199, "currency": "USD", "period": "month"},
+   "for": "Researchers and engineers", "line": "Advanced computation, benchmarking and quantum experimentation tools.",
+   "waits_on": ["hosted compute", "metered quantum access through approved providers"], "cta": "Join the waitlist"},
+  {"id": "business", "name": "QISCP Business", "status": "coming", "price": {"amount": 149, "currency": "USD", "period": "month", "from": true},
+   "for": "Teams and organizations", "line": "Shared workspaces, departments and governance for human and autonomous teams.",
+   "waits_on": ["team accounts", "shared workspaces"], "cta": "Join the waitlist"},
+  {"id": "api", "name": "QISCP API", "status": "coming", "price": {"amount": 29, "currency": "USD", "period": "month", "from": true},
+   "for": "Developers", "line": "Send a problem from your own software and get back a checked answer with its record.",
+   "waits_on": ["a hosted API with keys, rate limits and metering"], "cta": "Join the waitlist"},
+  {"id": "solutions", "name": "QISCP Solutions", "status": "conversation", "price": {"amount": 750, "currency": "USD", "period": "month", "from": true},
+   "for": "Businesses that want it set up for them", "line": "We study your operations, deploy the workforce and measure what improves.",
+   "note": "Every engagement starts with a free conversation; nothing is charged until the scope is agreed in writing.", "cta": "Book a conversation"},
+  {"id": "core", "name": "QISCP CORE", "status": "coming", "price": null,
+   "for": "Everyone, later", "line": "A dedicated machine for persistent local computation.", "waits_on": ["hardware development"], "cta": "Join the waitlist"}
+ ]
+}

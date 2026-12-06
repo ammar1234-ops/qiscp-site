@@ -1,0 +1,4 @@
+{
+ "note": "Paste the Stripe Payment Link for each product you sell (https://buy.stripe.com/...). Empty means the button joins the waitlist instead. Set the link's success URL to https://qiscp.com/welcome. Only Ammar creates links and keys; never put secret keys here.",
+ "founding": ""
+}
