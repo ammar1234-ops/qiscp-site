@@ -1,7 +1,7 @@
 {
  "schema": "qiscp-products/0.2",
  "updated": "2026-12-06",
- "source": "Ammar, 6 Dec 2026, APR-000509 (\"Yes update it to the new\"): the GOAL-0013 ladder from qis/platform/billing.py (APR-000483); API, Solutions and CORE unchanged; capability states per APR-000513 (available, experimental, upcoming)",
+ "source": "Ammar, 6 Dec 2026, APR-000509 (\"Yes update it to the new\"): the GOAL-0013 ladder from qis/platform/billing.py (APR-000483); API, Solutions and CORE unchanged; capability states per APR-000513 (available, experimental, upcoming); Starter at $19 is the first paid plan (APR-000562, preview); every paid plan includes quantum within a monthly allowance, Community does not (Ammar, 7 Dec 2026)",
  "rule": "Nothing is on sale or downloadable yet; every plan's button joins the waitlist. Each plan feature is available (built and working in QISCP; downloads are not open yet), experimental (works, but unproven or shown only on our own machine) or upcoming (planned). Prices are launch prices that may change after pilots.",
  "products": [
   {
@@ -26,6 +26,29 @@
     "local intelligence on your own computer",
     "guided QISC Optimize examples with verified answers"
    ],
+   "upcoming": [],
+   "cta": "Join the waitlist",
+   "quantum": "paid plans only"
+  },
+  {
+   "id": "starter",
+   "name": "QISCP Starter",
+   "status": "waitlist",
+   "price": {
+    "amount": 19,
+    "currency": "USD",
+    "period": "month"
+   },
+   "for": "individuals",
+   "quantum": "included: quantum hardware runs when a problem needs it, within a monthly quantum allowance (sizes not published yet)",
+   "available": [
+    "your own workspace",
+    "a tested agent and objectives",
+    "one health view",
+    "approvals in the app",
+    "multi-agent projects"
+   ],
+   "experimental": [],
    "upcoming": [],
    "cta": "Join the waitlist"
   },
@@ -55,7 +78,8 @@
     "QISC Optimize on your own projects",
     "personal data center"
    ],
-   "cta": "Join the waitlist"
+   "cta": "Join the waitlist",
+   "quantum": "included: quantum hardware runs when a problem needs it, within a monthly quantum allowance (sizes not published yet)"
   },
   {
    "id": "team",
@@ -81,7 +105,8 @@
     "integrations",
     "weekly team report"
    ],
-   "cta": "Join the waitlist"
+   "cta": "Join the waitlist",
+   "quantum": "included: quantum hardware runs when a problem needs it, within a monthly quantum allowance (sizes not published yet)"
   },
   {
    "id": "business",
@@ -113,7 +138,8 @@
     "verified deliverables and performance reporting",
     "dedicated onboarding and business support"
    ],
-   "cta": "Join the waitlist"
+   "cta": "Join the waitlist",
+   "quantum": "included: quantum hardware runs when a problem needs it, within a monthly quantum allowance (sizes not published yet)"
   },
   {
    "id": "enterprise",
@@ -134,7 +160,8 @@
     "custom limits and support",
     "security review on request"
    ],
-   "cta": "Talk to us"
+   "cta": "Talk to us",
+   "quantum": "included: quantum hardware runs when a problem needs it, within a monthly quantum allowance (sizes not published yet)"
   },
   {
    "id": "api",

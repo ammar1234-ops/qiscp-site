@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>QISCP pricing · Plans</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="QISCP plans: Community, Professional, Team, Business and Enterprise. What is available, experimental and upcoming in each plan, and what each plan will cost. Nothing is on sale yet.">
+<meta name="description" content="QISCP plans: Community, Starter, Professional, Team, Business and Enterprise. What is available, experimental and upcoming in each plan, and what each plan will cost. Nothing is on sale yet.">
 <link rel="icon" href="/brand/mark-white.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +42,7 @@ section { min-height: 0; padding-block: clamp(80px, 12vh, 140px); }
 .list li::before { content: ""; position: absolute; left: 0; top: 19px; width: 12px; height: 2px; background: var(--ink); }
 .list.not li { color: var(--mute); }
 .list.not li::before { background: var(--mute); width: 8px; }
-.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); width: 100%; }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); width: 100%; }
 .plan { background: #000; padding: 30px 26px; display: grid; gap: 12px; align-content: start; }
 .plan.lead { background: var(--panel); }
 .plan .st { font: 600 12px Archivo, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
@@ -61,6 +61,8 @@ section { min-height: 0; padding-block: clamp(80px, 12vh, 140px); }
 .faq p { color: var(--mute); font-size: 16px; }
 .note-bar { border: 1px solid var(--line); padding: 16px 20px; color: var(--mute); font-size: 15px; width: 100%; }
 .note-bar b { color: var(--ink); }
+.plan .q { color: var(--ink); font-size: 15px; border-top: 1px solid var(--line); padding-top: 10px; }
+.plan .q b { font-weight: 600; }
 /* Three capability states: a text label plus a marker shape and border style, never colour alone. */
 .grp { display: grid; gap: 6px; padding-left: 12px; border-left: 2px solid var(--ink); }
 .grp.exp { border-left-style: dashed; border-left-color: var(--silver); }
@@ -76,6 +78,7 @@ section { min-height: 0; padding-block: clamp(80px, 12vh, 140px); }
 .grp .none { font-size: 14px; color: var(--mute); }
 .legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; width: 100%; }
 .legend dd { margin: 4px 0 0; color: var(--mute); font-size: 15px; }
+@media (max-width: 1100px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) {
   .legend { grid-template-columns: minmax(0, 1fr); }
   .beats, .path, .faq, .others { grid-template-columns: minmax(0, 1fr); }
@@ -165,16 +168,29 @@ section { min-height: 0; padding-block: clamp(80px, 12vh, 140px); }
           <h3 id="p-community">QISCP Community</h3>
           <div class="amt"><span aria-hidden="true">$0<small>/month</small></span><span class="sr">Free, 0 US dollars a month.</span></div>
           <p>For learning, local examples and evaluation. Meant for local use on your own computer only.</p>
+          <p class="q"><b>Quantum:</b> paid plans only.</p>
           <div class="grp avail"><h4><span class="mk" aria-hidden="true"></span>Available</h4><ul class="list"><li>Your own empty workspace</li><li>A tested agent and objectives</li><li>One health view</li><li>Approvals in the app</li><li>Multi-agent projects</li></ul><p class="none">Downloads are not open yet.</p></div>
           <div class="grp exp"><h4><span class="mk" aria-hidden="true"></span>Experimental</h4><p class="none">Works, but shown on our own machine only.</p><ul class="list"><li>Local intelligence on your own computer</li><li>Guided QISC Optimize examples with verified answers</li></ul></div>
           <div class="grp up"><h4><span class="mk" aria-hidden="true"></span>Upcoming</h4><p class="none">Nothing more is planned for Community yet.</p></div>
           <a class="btn ghost small" href="mailto:team@qiscp.com?subject=QISCP%20Community%20waitlist">Join the waitlist<span class="sr"> for QISCP Community</span><i class="arr" aria-hidden="true"></i></a>
+        </article>
+        <article class="plan" aria-labelledby="p-starter">
+          <span class="st">Waitlist</span>
+          <h3 id="p-starter">QISCP Starter</h3>
+          <div class="amt"><span aria-hidden="true">$19<small>/month</small></span><span class="sr">19 US dollars a month.</span></div>
+          <p>Our first paid plan, for individuals.</p>
+          <p class="q"><b>Quantum:</b> included. Quantum hardware runs when a problem needs it, within a monthly quantum allowance.</p>
+          <div class="grp avail"><h4><span class="mk" aria-hidden="true"></span>Available</h4><ul class="list"><li>Your own workspace</li><li>A tested agent and objectives</li><li>One health view</li><li>Approvals in the app</li><li>Multi-agent projects</li></ul><p class="none">Downloads are not open yet.</p></div>
+          <div class="grp exp"><h4><span class="mk" aria-hidden="true"></span>Experimental</h4><p class="none">Nothing specific to Starter is experimental yet.</p></div>
+          <div class="grp up"><h4><span class="mk" aria-hidden="true"></span>Upcoming</h4><p class="none">Nothing more is planned for Starter yet.</p></div>
+          <a class="btn ghost small" href="mailto:team@qiscp.com?subject=QISCP%20Starter%20waitlist">Join the waitlist<span class="sr"> for QISCP Starter</span><i class="arr" aria-hidden="true"></i></a>
         </article>
         <article class="plan" aria-labelledby="p-professional">
           <span class="st">Waitlist</span>
           <h3 id="p-professional">QISCP Professional</h3>
           <div class="amt"><span aria-hidden="true">$49<small>/month</small></span><span class="sr">49 US dollars a month.</span></div>
           <p>For developers, creators and individual professionals.</p>
+          <p class="q"><b>Quantum:</b> included. Quantum hardware runs when a problem needs it, within a monthly quantum allowance.</p>
           <div class="grp avail"><h4><span class="mk" aria-hidden="true"></span>Available</h4><ul class="list"><li>Your own workspace</li><li>A tested agent and objectives</li><li>One health view</li><li>Approvals in the app</li><li>Multi-agent projects</li></ul><p class="none">Downloads are not open yet.</p></div>
           <div class="grp exp"><h4><span class="mk" aria-hidden="true"></span>Experimental</h4><p class="none">Works, but shown on our own machine only.</p><ul class="list"><li>Permissions and usage budgets</li><li>Authorized external models within your budget</li></ul></div>
           <div class="grp up"><h4><span class="mk" aria-hidden="true"></span>Upcoming</h4><ul class="list"><li>Your own HQ and agents, created without code</li><li>QISC Optimize on your own projects</li><li>Personal data center</li></ul></div>
@@ -185,6 +201,7 @@ section { min-height: 0; padding-block: clamp(80px, 12vh, 140px); }
           <h3 id="p-team">QISCP Team</h3>
           <div class="amt"><span aria-hidden="true">$249<small>/month</small></span><span class="sr">249 US dollars a month.</span></div>
           <p>For small teams running shared workflows.</p>
+          <p class="q"><b>Quantum:</b> included. Quantum hardware runs when a problem needs it, within a monthly quantum allowance.</p>
           <div class="grp avail"><h4><span class="mk" aria-hidden="true"></span>Available</h4><ul class="list"><li>Your own workspace</li><li>A tested agent and objectives</li><li>One health view</li><li>Approvals in the app</li><li>Multi-agent projects</li></ul><p class="none">Downloads are not open yet.</p></div>
           <div class="grp exp"><h4><span class="mk" aria-hidden="true"></span>Experimental</h4><p class="none">Nothing specific to Team works yet; join the waitlist to hear when it does.</p></div>
           <div class="grp up"><h4><span class="mk" aria-hidden="true"></span>Upcoming</h4><ul class="list"><li>Shared workspace and roles</li><li>Departments and workflows</li><li>Integrations</li><li>Weekly team report</li></ul></div>
@@ -195,6 +212,7 @@ section { min-height: 0; padding-block: clamp(80px, 12vh, 140px); }
           <h3 id="p-business">QISCP Business</h3>
           <div class="amt"><span aria-hidden="true">$750<small>/month</small></span><span class="sr">750 US dollars a month.</span></div>
           <p>For businesses deploying operational intelligence and managed HQ workflows.</p>
+          <p class="q"><b>Quantum:</b> included. Quantum hardware runs when a problem needs it, within a monthly quantum allowance.</p>
           <div class="grp avail"><h4><span class="mk" aria-hidden="true"></span>Available</h4><ul class="list"><li>Your own workspace</li><li>A tested agent and objectives</li><li>One health view</li><li>Approvals in the app</li><li>Multi-agent projects</li></ul><p class="none">Downloads are not open yet.</p></div>
           <div class="grp exp"><h4><span class="mk" aria-hidden="true"></span>Experimental</h4><p class="none">Works, but shown on our own machine only.</p><ul class="list"><li>Computational budgets, permissions and approvals</li></ul></div>
           <div class="grp up"><h4><span class="mk" aria-hidden="true"></span>Upcoming</h4><ul class="list"><li>Private company intelligence system</li><li>Customizable autonomous departments</li><li>Continuous project and workforce optimization</li><li>Local and authorized external computing</li><li>Persistent organizational memory</li><li>Business integrations and automated workflows</li><li>Verified deliverables and performance reporting</li><li>Dedicated onboarding and business support</li></ul></div>
@@ -205,6 +223,7 @@ section { min-height: 0; padding-block: clamp(80px, 12vh, 140px); }
           <h3 id="p-enterprise">QISCP Enterprise</h3>
           <div class="amt"><span aria-hidden="true"><small>quoted</small></span><span class="sr">Price quoted per organization.</span></div>
           <p>For larger organizations requiring dedicated deployment and additional support. Scope, deployment and support are agreed by contract.</p>
+          <p class="q"><b>Quantum:</b> included. Quantum hardware runs when a problem needs it, within a monthly quantum allowance.</p>
           <div class="grp avail"><h4><span class="mk" aria-hidden="true"></span>Available</h4><ul class="list"><li>Your own workspace</li><li>A tested agent and objectives</li><li>One health view</li><li>Approvals in the app</li><li>Multi-agent projects</li></ul><p class="none">Downloads are not open yet.</p></div>
           <div class="grp exp"><h4><span class="mk" aria-hidden="true"></span>Experimental</h4><p class="none">Nothing specific to Enterprise works yet; talk to us about what you need.</p></div>
           <div class="grp up"><h4><span class="mk" aria-hidden="true"></span>Upcoming</h4><ul class="list"><li>Dedicated deployment</li><li>Custom limits and support</li><li>Security review on request</li></ul></div>
@@ -212,7 +231,7 @@ section { min-height: 0; padding-block: clamp(80px, 12vh, 140px); }
           <a class="btn ghost small" href="mailto:team@qiscp.com?subject=QISCP%20Enterprise">Talk to us<span class="sr"> about QISCP Enterprise</span><i class="arr" aria-hidden="true"></i></a>
         </article>
       </div>
-      <p class="note-bar"><b>Nothing is on sale yet.</b> Every button writes to team@qiscp.com; you are not charged, and you hear
+      <p class="note-bar"><b>Nothing is on sale yet.</b> Every paid plan includes quantum hardware runs within a monthly quantum allowance; allowance sizes will be published before payments open. Community does not include quantum. Every button writes to team@qiscp.com; you are not charged, and you hear
         first when a plan opens. We don't meter work on your own computer. External model and cloud use is metered,
         never unlimited, and jobs over budget wait for your approval.</p>
     </div>
@@ -283,7 +302,7 @@ section { min-height: 0; padding-block: clamp(80px, 12vh, 140px); }
   <section class="center" id="begin">
     <div class="col wide">
       <h2>Your own intelligence infrastructure.</h2>
-      <p class="lede">Community is free and Professional is $49 a month, once they open. Nothing is on sale or downloadable yet;
+      <p class="lede">Community is free, Starter is $19 a month and Professional is $49 a month, once they open. Nothing is on sale or downloadable yet;
         join a waitlist and you hear first.</p>
       <div class="acts"><a class="btn" href="#plans">Choose a waitlist<i class="arr" aria-hidden="true"></i></a></div>
     </div>
@@ -294,7 +313,7 @@ section { min-height: 0; padding-block: clamp(80px, 12vh, 140px); }
   <div>
     <img src="/brand/qiscp-white.svg" alt="QISCP" width="200" height="60">
     <p>Powered by QISC.</p>
-    <p class="fine">A QISCT company. © 2026 QISCP. <a href="/terms">Terms and privacy</a></p>
+    <p class="fine">A QISCT company. © 2026 QISCP. <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
   </div>
   <div>
     <p class="eyebrow">Questions</p>
