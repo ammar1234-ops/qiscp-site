@@ -1,6 +1,8 @@
 // What QISC can do: twelve capabilities in a 4 x 3 grid (preview, 6 Dec 2026). Autoplay is always running: each box is
 // lit in turn for about 1.7 s with a quick vignette of what QISC does there, one full cycle in about 20 s. Clicking a box
-// pauses the cycle and opens it: a larger vignette and the plain explanation. Closing it (or Escape) resumes the cycle.
+// opens it: a larger, looping vignette and the plain explanation. The cycle never pauses (Ammar, 7 Dec 2026,
+// APR-000599: "Make all animations always running and can not be paused"): no Pause button, and opening or focusing a
+// box only moves the cycle to that box. Reduced motion (the visitor's own OS setting) still shows every box finished.
 // Same language as "How QISC thinks" and the week: dark stage, white and metal, red only for an active pathway and the
 // verified moment. Drawn live in Canvas 2D (brand/kit.js). On qiscp.com (Ammar, 7 Dec 2026, APR-000573) it sits on the
 // home page as "What QISCP can do"; typed captions and haptics come from the site's one helper, brand/motion.js.
@@ -224,12 +226,12 @@ if (root) start(root);
 
 function start(root) {
   const still = reducedMotion();
-  const grid = root.querySelector(".cp-grid"), dlg = root.querySelector(".cp-dlg"), pauseBtn = root.querySelector(".cp-pause");
+  const grid = root.querySelector(".cp-grid"), dlg = root.querySelector(".cp-dlg");
   grid.innerHTML = CAPS.map(([t, d, note], i) => `<li><button class="cp-box" type="button" id="cp-${i}" tabindex="${i ? -1 : 0}" aria-haspopup="dialog" aria-describedby="cp-d-${i}">
     <span class="cp-n" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><canvas aria-hidden="true"></canvas>
     <span class="cp-t">${t}</span><span class="cp-d" id="cp-d-${i}">${d}${note ? ` ${note}` : ""}</span><i class="cp-pg" aria-hidden="true"><i></i></i></button></li>`).join("");
   const boxes = [...grid.querySelectorAll(".cp-box")], bars = boxes.map((b) => b.querySelector(".cp-pg i"));
-  let cur = 0, t = 0, open = -1, openT = 0, userPaused = false, focusIn = false, big = null;
+  let cur = 0, t = 0, open = -1, openT = 0, big = null;
   const views = [];
   function idle(k) { if (views[k]) paint(views[k], k, 1, 1.2); }
   boxes.forEach((b, k) => { views[k] = fitCanvas(b.querySelector("canvas"), () => idle(k)); idle(k); });
@@ -264,18 +266,17 @@ function start(root) {
     e.preventDefault(); boxes[k].tabIndex = -1; boxes[to].tabIndex = 0; boxes[to].focus(); tick();
     if (!still) setCur(to);
   });
-  grid.addEventListener("focusin", () => { focusIn = true; const k = boxes.indexOf(document.activeElement); if (k >= 0 && !still && k !== cur) setCur(k); });
-  grid.addEventListener("focusout", (e) => { if (!grid.contains(e.relatedTarget)) focusIn = false; });
-  pauseBtn?.addEventListener("click", () => { userPaused = !userPaused; pauseBtn.setAttribute("aria-pressed", String(userPaused)); pauseBtn.textContent = userPaused ? "Play" : "Pause"; tick(); });
+  // Focusing a box moves the cycle to it; the cycle carries on from there.
+  grid.addEventListener("focusin", () => { const k = boxes.indexOf(document.activeElement); if (k >= 0 && !still && k !== cur) setCur(k); });
 
   if (still) { root.classList.add("still"); return; }
   boxes[0].classList.add("on");
   onScreenLoop(root, (dt, now) => {
-    if (open >= 0) {   // the open box loops its vignette slowly; the grid holds where it was
+    if (open >= 0) {   // the open box loops its vignette slowly, and the grid behind it keeps cycling
       openT += dt; const per = 3.6; const q = (openT % per) / per;
-      paint(big, open, Math.min(1, q / 0.8), now); return;
+      paint(big, open, Math.min(1, q / 0.8), now);
     }
-    if (!userPaused && !focusIn) { t += dt; if (t >= SLOT) setCur(cur + 1); }
+    t += dt; if (t >= SLOT) setCur(cur + 1);
     const q = t / SLOT;
     ty.say(`${String(cur + 1).padStart(2, "0")} · ${SAYS[cur]}`, { announce: false }); ty.step(dt);   // the boxes hold the real text
     paint(views[cur], cur, Math.min(1, q / 0.82), now);

@@ -3,19 +3,23 @@
 // objective, agent seats claim the tasks, a multi-agent project runs and the verifier checks each task, one approval
 // arrives and is approved, the result is accepted and health stays green.
 //
-// Every screen, label and state here mirrors a real screen of apps/desktop in the QIS repository (onboarding.ts,
-// intent.ts, workspace.ts, tasks.ts, agentprojects.ts, approvals.ts, health.ts, optimize.ts, latency.ts). The
-// workspace is invented (Harbor & Pine, the demo company of scripts/demo_workspace.py) and every number is a sample,
-// labelled so on the page. Nothing here is measured.
+// The screens follow real screens of apps/desktop in the QIS repository (onboarding.ts, intent.ts, workspace.ts,
+// tasks.ts, agentprojects.ts, approvals.ts, health.ts, optimize.ts, latency.ts), with two illustrations that are not
+// real screens and are labelled so on the page: the "Quantum allowance this month" tile (labelled "Concept · coming to
+// the app": the app has no quantum allowance screen yet) and the live "Where the time goes" latency sparkline
+// (simulated; the real app shows a per-model table). The workspace is invented (Harbor & Pine, the demo company of
+// scripts/demo_workspace.py) and every number is a sample, labelled so on the page. Nothing here is measured.
 //
-// Plays by itself; hovering, tapping or focusing holds it, and it carries on from where you left it after a few idle
-// seconds. A visitor can switch screens, open an agent, expand a project task, choose a compute mode and approve the
-// sample request. Under reduced motion every screen shows its finished state and nothing plays on its own.
+// Always running (Ammar, 7 Dec 2026, APR-000599: "Make all animations always running and can not be paused"): there is
+// no Pause button, and hovering, tapping or focusing never holds it. A visitor can switch screens (the playthrough
+// carries on from the chosen screen), open an agent, expand a project task, choose a compute mode and approve the
+// sample request. Under reduced motion (the visitor's own OS setting) every screen shows its finished state and nothing
+// plays on its own.
 import { onScreenLoop, reducedMotion } from "./kit.js";
 import { typedCaption, hapticToggles, tick, doubleTick } from "./motion.js";
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const IDLE = 5;          // seconds without a touch before the playthrough carries on
+const RECENT = 5;        // seconds after a touch in which a new screen is announced to screen readers
 const OBJECTIVE = "Launch the winter gift boxes by 12 December";
 
 // Timeline attributes, read every frame for the screen on show (see step()):
@@ -27,6 +31,7 @@ const OBJECTIVE = "Launch the winter gift boxes by 12 December";
 //   data-press="t"                    a button pressed at t (as the owner would)
 const pill = (tone, text) => `<span class="pill ${tone}">${esc(text)}</span>`;
 const SAMPLE = `<span class="smp">Sample</span>`;
+const ILLUSTRATION = `<span class="smp">Illustration</span>`;
 
 const SEATS = [
   ["Design Lead", "Design", "Owns the brand, packaging and shop window.", "#1 Two sleeve designs", 0.6],
@@ -91,7 +96,7 @@ const SCENES = [
         <div class="cw-node c${id === "1" ? 1 : id === "4" ? 3 : 2}" data-node="${id}" data-done="${w[3]}"><button type="button" class="cw-nb" aria-expanded="false" aria-controls="cw-node-${id}">
           <b>#${id} ${esc(t)}</b><span data-seq="${nodeSeq(w)}"></span><span class="cw-tick" data-at="${w[3]}" aria-hidden="true"></span></button>
           <small>${deps.length ? `after #${deps.join(", #")}` : "starts first"} · author <b>${esc(a)}</b></small>
-          <div class="cw-more" id="cw-node-${id}" hidden><span>Reviewer <b>${esc(r)}</b> on <b>gemma4:e4b</b> · up to 3 rounds</span>
+          <div class="cw-more" id="cw-node-${id}" hidden><span>Reviewer <b>${esc(r)}</b> on <b>gemma4:e4b</b> · up to N rounds</span>
             <span>Round 1: check passed on qwen3.5:2b · review: <b>approve</b></span>
             <span>Verification: <b>passed</b>, 48 generated inputs, 0 disagreements with the independent oracle ${SAMPLE}</span></div></div>`).join("")}</div>
       <p class="cw-ver"><span class="cw-vt" aria-hidden="true"></span><span>Verifier: <b data-count="2.3|7|0|4|0">0</b> of 4 tasks accepted · reviews by local models are opinions, not your review</span></p>` },
@@ -107,11 +112,11 @@ const SCENES = [
       <div class="cw-modes" role="radiogroup" aria-label="Computational mode">${MODES.map(([m], i) => `<button type="button" role="radio" aria-checked="${i === 0}" data-mode="${i}">${m}</button>`).join("")}</div>
       <p class="note cw-mnote">${MODES[0][1]}</p>
       <div class="cw-two">
-        <div class="cw-p"><b>Where the time goes ${SAMPLE}</b><span class="note">qwen3.5:2b · local · warm</span>
+        <div class="cw-p"><b>Where the time goes ${SAMPLE} ${ILLUSTRATION}</b><span class="note">qwen3.5:2b · local · warm</span>
           <i class="cw-lat" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i></i>
           <dl class="cw-nums"><div><dt>First token</dt><dd><span class="cw-ft">180</span> ms</dd></div><div><dt>Tok/s</dt><dd class="cw-tps">41</dd></div><div><dt>Total</dt><dd><span class="cw-tot">1.38</span> s</dd></div></dl>
           <svg class="cw-spark" viewBox="0 0 120 30" preserveAspectRatio="none" role="img" aria-label="Sample: total time of recent local model calls"><polyline points=""/></svg></div>
-        <div class="cw-p"><b>Quantum allowance this month ${SAMPLE}</b><span class="note">Sizes are not published yet.</span>
+        <div class="cw-p"><b>Quantum allowance this month ${SAMPLE} <span class="smp">Concept · coming to the app</span></b><span class="note">Sizes are not published yet.</span>
           <i class="cw-bar q"><i data-bar="0.4|2.4|0|18"></i></i><span><b data-count="0.4|2.4|0|18|0">0</b>% used · per run, your approval first</span>
           <span class="note" data-seq="0|Last decision: an exact classical answer within budget, so no quantum run|"></span></div></div>
       <div class="cw-p cw-hl" data-at="3.4"><b>Health</b><span>Running · worker heartbeat steady · nothing waiting for your approval</span></div>` },
@@ -123,13 +128,13 @@ if (root) start(root);
 function start(root) {
   const still = reducedMotion();
   const nav = root.querySelector(".cc-nav"), main = root.querySelector(".cc-main"), strip = root.querySelector(".cc-strip");
-  const prog = root.querySelector(".cc-prog i"), pauseBtn = document.querySelector(".cc-pause");
+  const prog = root.querySelector(".cc-prog i");
   const ty = typedCaption(document.querySelector(".cc-ty"), { cps: 64, erase: 170 });
   hapticToggles();
 
   nav.innerHTML = SCENES.map((s, i) => `<button type="button" role="tab" id="cc-tab-${i}" aria-controls="cc-main" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}">${s.tab}</button>`).join("");
   const tabs = [...nav.querySelectorAll("button")];
-  let cur = -1, t = 0, userPaused = false, hover = false, focusIn = false, lastTouch = -1e9, clock = 0, seen = 0;
+  let cur = -1, t = 0, lastTouch = -1e9, clock = 0, seen = 0;
   let els = null, sparkT = 0, spark = [];
 
   // ---- one screen -------------------------------------------------------------------------------------------------
@@ -235,7 +240,7 @@ function start(root) {
 
   // ---- the visitor ------------------------------------------------------------------------------------------------
   const touch = () => { lastTouch = clock; };
-  const interacted = () => clock - lastTouch < IDLE;
+  const interacted = () => clock - lastTouch < RECENT;
   nav.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; touch(); tick(); go(tabs.indexOf(b)); });
   nav.addEventListener("keydown", (e) => {
     const k = tabs.indexOf(document.activeElement); if (k < 0) return;
@@ -262,27 +267,14 @@ function start(root) {
       main.querySelector(".cw-mnote").textContent = MODES[+m.dataset.mode][1]; tick();
     }
   });
-  root.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
-  root.addEventListener("pointerleave", () => { hover = false; touch(); });
-  root.addEventListener("pointerdown", touch);
-  // Keyboard focus holds it; the focus a mouse click leaves behind does not (the idle timer covers clicks).
-  root.addEventListener("focusin", (e) => { focusIn = e.target.matches(":focus-visible"); });
-  root.addEventListener("focusout", (e) => { if (!root.contains(e.relatedTarget)) { focusIn = false; touch(); } });
-  pauseBtn?.addEventListener("click", () => {
-    userPaused = !userPaused; pauseBtn.setAttribute("aria-pressed", String(userPaused)); pauseBtn.textContent = userPaused ? "Play" : "Pause"; tick();
-  });
+  root.addEventListener("pointerdown", touch);   // only decides whether the next screen is announced; it never holds
 
   go(0);
-  if (still) { root.classList.add("still"); if (pauseBtn) pauseBtn.hidden = true; return; }
-  const held = () => userPaused || hover || focusIn || interacted();
+  if (still) { root.classList.add("still"); return; }
   onScreenLoop(root, (dt) => {
     clock += dt;
-    const h = held();
-    root.classList.toggle("held", h);
-    if (!h) {
-      t += dt;
-      if (t >= SCENES[cur].dur + 0.6) go(cur + 1);   // a short beat on each finished screen, then the next
-    }
+    t += dt;
+    if (t >= SCENES[cur].dur + 0.6) go(cur + 1);   // a short beat on each finished screen, then the next
     ty.step(dt);
     step(dt);
     prog.style.transform = `scaleX(${Math.min(1, t / SCENES[cur].dur).toFixed(4)})`;

@@ -8,9 +8,10 @@
 //                                    offered to the same seat elsewhere and each company tests it before adopting it.
 // Stages 03 and 04 are labelled Illustration on the canvas and in the step list: the loop is in development and has
 // no results yet, so they carry no figures that stand for anything measured.
-// The typed captions never pause (Ammar, 7 Dec 2026, APR-000578/579): while the drawing holds on hover, a tap or Pause,
-// they keep typing and cycling through the stage's sentences. Under reduced motion all four stages are drawn once,
-// finished, with the full sentences as text.
+// Always running (Ammar, 7 Dec 2026, APR-000599: "Make all animations always running and can not be paused"): no Pause
+// button, and hover or a tap never holds the drawing; the typed captions keep typing and cycling (APR-000578/579). The
+// step buttons and the department choice jump to a stage, which plays on from there. Under reduced motion (the
+// visitor's own OS setting) all four stages are drawn once, finished, with the full sentences as text.
 import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, check, cross, verifiedBadge, reducedMotion } from "./kit.js";
 import { typedCaption, haptic, hapticToggles } from "./motion.js";
 
@@ -39,7 +40,7 @@ if (chart) start(chart);
 
 function start(chart) {
   const fig = chart.querySelector(".hqs"), cv = fig.querySelector("canvas"), empty = chart.querySelector(".hq-empty");
-  const pauseBtn = fig.querySelector(".hq-pause"), cap = typedCaption(fig.querySelector(".tcap"));
+  const cap = typedCaption(fig.querySelector(".tcap"));
   const stepBtns = [...fig.querySelectorAll(".rsi-steps button")];
   const still = reducedMotion();
   if (still) fig.classList.add("still");
@@ -425,8 +426,7 @@ function start(chart) {
   }
 
   // ---- control ----------------------------------------------------------------------------------------------------
-  let s = 0, t = 0, firstPass = true, userPaused = false, hover = false, tapUntil = 0, capOn = -1, capDwell = 0, sayAfter = 0;
-  const paused = () => userPaused || hover || tapUntil > performance.now();
+  let s = 0, t = 0, firstPass = true, capOn = -1, sayAfter = 0;
   function markStep() {
     stepBtns.forEach((b, i) => { if (i === s) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
     cv.setAttribute("aria-label", ALT());
@@ -448,35 +448,17 @@ function start(chart) {
   markStep();
 
   stepBtns.forEach((b, i) => b.addEventListener("click", () => { haptic(8); go(i); }));
-  pauseBtn.addEventListener("click", () => {
-    userPaused = !userPaused; haptic(8);
-    pauseBtn.setAttribute("aria-pressed", String(userPaused)); pauseBtn.textContent = userPaused ? "Play" : "Pause";
-  });
-  cv.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
-  cv.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hover = false; });
-  cv.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") { tapUntil = tapUntil > performance.now() ? 0 : performance.now() + 6000; haptic(8); } });
   hapticToggles();
 
-  if (still) { pauseBtn.hidden = true; paintStill(); return; }
-  let held = false;
+  if (still) { paintStill(); return; }
   onScreenLoop(fig, (dt, now) => {
-    const p = paused();
-    if (p !== held) { held = p; fig.classList.toggle("held", p); }
-    sayAfter -= dt; capDwell += dt;
-    const S = STAGES[s], list = S.caps();
-    if (!p) {                         // while held, the last frame stays on screen
-      t += dt;
-      if (t >= S.dur) { if (s === STAGES.length - 1) firstPass = false; go((s + 1) % STAGES.length); }
-      const k = CAP_AT.reduce((a, at, i) => (t >= at * STAGES[s].dur ? i : a), 0);
-      if (k !== capOn && sayAfter <= 0) { capOn = k; capDwell = 0; cap.say(STAGES[s].caps()[k], { announce: firstPass }); }
-      fig.style.setProperty("--rsi-p", String(clamp(t / STAGES[s].dur)));
-    } else if (sayAfter <= 0) {
-      // The text never pauses: while the drawing holds, the caption keeps cycling through the stage's sentences
-      // (typed, held, erased, next). Not announced again, so a screen reader hears each sentence once.
-      const cur = list[capOn] || "";
-      if (capOn < 0 || capDwell >= cur.length / 56 + cur.length / 160 + 2.6) { capOn = (capOn + 1) % list.length; capDwell = 0; cap.say(list[capOn], { announce: false }); }
-    }
+    sayAfter -= dt;
+    t += dt;
+    if (t >= STAGES[s].dur) { if (s === STAGES.length - 1) firstPass = false; go((s + 1) % STAGES.length); }
+    const k = CAP_AT.reduce((a, at, i) => (t >= at * STAGES[s].dur ? i : a), 0);
+    if (k !== capOn && sayAfter <= 0) { capOn = k; cap.say(STAGES[s].caps()[k], { announce: firstPass }); }
+    fig.style.setProperty("--rsi-p", String(clamp(t / STAGES[s].dur)));
     cap.step(dt);
-    if (!p) { clear(); NAR = W < 620; STAGES[s].draw({ x: 0, y: 0, w: W, h: H }, t, now); }
+    clear(); NAR = W < 620; STAGES[s].draw({ x: 0, y: 0, w: W, h: H }, t, now);
   });
 }

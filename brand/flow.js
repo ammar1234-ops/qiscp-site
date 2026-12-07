@@ -2,8 +2,9 @@
 // qisct.com's language: four layers (your objective, your workforce, QISC, computing). Work drops from the objective to
 // the agents suited to it, down to QISC, which routes it to CPU and GPU, or to quantum hardware when the problem needs it;
 // results come back up, are checked at QISC's ring, and a checked answer returns to the objective. The five numbered
-// steps beside it light in step. Alternate passes show a classical route and a quantum one. Pause, hover and a tap hold
-// it; reduced motion shows one finished still.
+// steps beside it light in step. Alternate passes show a classical route and a quantum one. Always running (Ammar,
+// 7 Dec 2026, APR-000599): no Pause button, and hover or a tap never holds it. Reduced motion (the visitor's own OS
+// setting) shows one finished still.
 import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, check, verifiedBadge, mark, tag, reducedMotion } from "./kit.js";
 import { typedCaption, haptic, hapticToggles } from "./motion.js";
 
@@ -12,7 +13,7 @@ if (fig) start(fig);
 
 function start(fig) {
   const cv = fig.querySelector("canvas"), steps = [...document.querySelectorAll("#flowsteps li")];
-  const pauseBtn = fig.querySelector(".fl-pause"), cap = typedCaption(fig.querySelector(".tcap"));
+  const cap = typedCaption(fig.querySelector(".tcap"));
   const still = reducedMotion();
   const OBJECTIVE = "Launch the spring catalogue";
   // Phase starts (seconds). An illustration: the timings stand for nothing real.
@@ -137,21 +138,14 @@ function start(fig) {
   function light(k) { steps.forEach((li, i) => li.classList.toggle("on", i === k)); }
 
   // ---- control ------------------------------------------------------------------------------------------------------
-  let t = 0, userPaused = false, hover = false, tapUntil = 0, capOn = -1;
-  const paused = () => userPaused || hover || tapUntil > performance.now();
-  pauseBtn.addEventListener("click", () => { userPaused = !userPaused; haptic(8); pauseBtn.setAttribute("aria-pressed", String(userPaused)); pauseBtn.textContent = userPaused ? "Play" : "Pause"; });
-  cv.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
-  cv.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hover = false; });
-  cv.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") { tapUntil = tapUntil > performance.now() ? 0 : performance.now() + 6000; haptic(8); } });
+  let t = 0, capOn = -1;
   hapticToggles();
 
   function paintStill() { if (!G) return; pass = 1; draw(END - 0.5, 1.4); cap.set(CAPS.map((f) => f()).join(" ")); }
-  if (still) { pauseBtn.hidden = true; ready = true; paintStill(); return; }
+  if (still) { ready = true; paintStill(); return; }
 
   let firstPass = true;
   onScreenLoop(fig, (dt, now) => {
-    const p = paused(); fig.classList.toggle("held", p);
-    if (p) return;
     t += dt; if (t >= END) { t = 0; pass++; firstPass = false; }
     const k = phaseAt(t);
     if (k !== capOn) { capOn = k; light(k); cap.say(CAPS[k](), { announce: firstPass }); }

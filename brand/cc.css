@@ -145,6 +145,7 @@
   .cw-node.c1, .cw-node.c2, .cw-node.c3 { grid-column: 1; grid-row: auto; }
   .cw-edges { display: none; }
   .cc-nav button { padding: 8px 10px; font-size: 14px; }
+  .cw-modes button { padding-block: 10px; min-height: 44px; }   /* a 44px tap target on phones (Duet, 7 Dec) */
 }
 @media (prefers-reduced-motion: reduce) {
   .cc-main [data-at] { transition: none; }

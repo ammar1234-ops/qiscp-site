@@ -1,8 +1,9 @@
 // It asks before anything that matters (preview, 6 Dec 2026). Replaces the Blender approval-gate video with a live scene
 // in qisct.com's language: an action from your workforce travels to a gate, stops and waits for your yes, passes once
 // you approve, and a new block joins the record. The three cues under the scene light in step. Autoplay approves on
-// your behalf after a pause, as an illustration; the Approve button lets the visitor do it. Pause, hover and a tap
-// hold it; reduced motion shows one still of the action waiting at the gate.
+// your behalf after a pause, as an illustration; the Approve button lets the visitor do it. Always running (Ammar,
+// 7 Dec 2026, APR-000599): no Pause button, and hover or a tap never holds it. Reduced motion (the visitor's own OS
+// setting) shows one still of the action waiting at the gate.
 import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, check, verifiedBadge, mark, tag, reducedMotion } from "./kit.js";
 import { typedCaption, haptic, hapticToggles } from "./motion.js";
 
@@ -11,7 +12,7 @@ if (fig) start(fig);
 
 function start(fig) {
   const cv = fig.querySelector("canvas"), cues = [...document.querySelectorAll("#gatecues div")];
-  const approveBtn = fig.querySelector(".gt-approve"), pauseBtn = fig.querySelector(".gt-pause");
+  const approveBtn = fig.querySelector(".gt-approve");
   const cap = typedCaption(fig.querySelector(".tcap"));
   const still = reducedMotion();
   // Sample actions, taken from the Command Center illustration above.
@@ -119,20 +120,13 @@ function start(fig) {
   }
 
   // ---- control ------------------------------------------------------------------------------------------------------
-  let userPaused = false, hover = false, tapUntil = 0;
-  const paused = () => userPaused || hover || tapUntil > performance.now();
   function approve(byYou) {
     if (ph !== "wait") return;
     approvedBy = byYou ? "you" : "auto";
     if (byYou) haptic([10, 40, 14]);
     go("pass");
   }
-  approveBtn.addEventListener("click", () => { if (approveBtn.getAttribute("aria-disabled") === "true") return; userPaused = false; syncPause(); approve(true); });
-  const syncPause = () => { pauseBtn.setAttribute("aria-pressed", String(userPaused)); pauseBtn.textContent = userPaused ? "Play" : "Pause"; };
-  pauseBtn.addEventListener("click", () => { userPaused = !userPaused; syncPause(); haptic(8); });
-  cv.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
-  cv.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hover = false; });
-  cv.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") { tapUntil = tapUntil > performance.now() ? 0 : performance.now() + 6000; haptic(8); } });
+  approveBtn.addEventListener("click", () => { if (approveBtn.getAttribute("aria-disabled") === "true") return; approve(true); });
   hapticToggles();
 
   function paintStill() {
@@ -140,16 +134,14 @@ function start(fig) {
     ph = "wait"; t = WAIT * 0.6; draw(1.1);
     cap.set(`${CAPS.travel()} ${CAPS.wait()} ${CAPS.pass()} ${CAPS.log()}`);
   }
-  if (still) { approveBtn.hidden = true; pauseBtn.hidden = true; ready = true; paintStill(); return; }
+  if (still) { approveBtn.hidden = true; ready = true; paintStill(); return; }
 
   go("travel");
   let firstPass = true;
   onScreenLoop(fig, (dt, now) => {
-    fig.classList.toggle("held", paused());
-    if (paused() && ph !== "wait") return;      // while waiting, the gate keeps pulsing: it is waiting for you
-    if (!paused()) t += dt;
+    t += dt;
     if (ph === "travel" && t >= T_ARRIVE) go("wait");
-    else if (ph === "wait" && t >= WAIT && !paused()) approve(false);
+    else if (ph === "wait" && t >= WAIT) approve(false);
     else if (ph === "pass" && t >= T_PASS) go("log");
     else if (ph === "log" && t >= T_LOG) { records++; go("hold"); }
     else if (ph === "hold" && t >= HOLD) { k++; firstPass = false; go("travel"); }

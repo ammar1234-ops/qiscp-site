@@ -196,7 +196,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
 .list .stt .mk { flex: none; width: 10px; height: 10px; background: var(--ink); }
 
 /* Live scenes (preview, 6 Dec 2026): drawn in code with /brand/kit.js in the language of qisct.com's "How QISC thinks",
-   labelled Illustration, with typed captions (real text for screen readers in .sr) and a Pause control. */
+   labelled Illustration, with typed captions (real text for screen readers in .sr), always running and never paused (APR-000599). */
 .scene { margin: 0; display: grid; gap: 12px; min-width: 0; }
 .scene canvas { display: block; width: 100%; background: #0b0b0c; border: 1px solid #1e1f23; touch-action: pan-y; }
 .scene .ill { justify-self: start; }
@@ -262,9 +262,9 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
     </div>
     <div class="scene-foot cc-foot">
       <p class="tcap cc-ty"><span class="tc-vis" aria-hidden="true"></span><span class="sr" aria-live="polite"></span></p>
-      <div class="scene-ctl"><button class="btn ghost cc-pause" type="button" aria-pressed="false">Pause</button><button class="btn ghost hap-toggle" type="button" aria-pressed="true" hidden>Vibration on</button></div>
+      <div class="scene-ctl"><button class="btn ghost hap-toggle" type="button" aria-pressed="true" hidden>Vibration on</button></div>
     </div>
-    <p class="concept">A fast playthrough of the QISCP desktop app's own screens, on an invented sample workspace. Every name and number in it is a sample, not a measurement. It plays by itself; hover, tap or focus to hold it, then open an agent, expand a task or approve the request. Downloads are not open yet.</p>
+    <p class="concept">A fast playthrough of the QISCP desktop app's own screens, on an invented sample workspace. Every name and number in it is a sample, not a measurement. It plays by itself and never stops; switch screens, open an agent, expand a task or approve the request while it runs. Downloads are not open yet.</p>
     <figure class="cc-shot">
       <img src="/media/cc/qiscp-projects.jpg" width="1440" height="810" loading="lazy" decoding="async" alt="A real screen of the QISCP desktop app: Projects, with the sidebar of every screen, the project tabs Gift box design, Launch campaign and Delivery rounds, a To do, Doing and Done board of four tasks with hours, assignees, due dates and dependencies, the critical task marked, and a timeline of hours of work.">
       <figcaption><span class="ill">Real screen</span>The Projects screen of the QISCP desktop app, captured on our own machine with an invented demo workspace. The header's readings are hidden.</figcaption>
@@ -304,7 +304,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
           <p class="hq-empty fine" hidden>Choose at least one department.</p>
           <div class="scene-foot">
             <p class="tcap"><span class="tc-vis" aria-hidden="true"></span><span class="sr" aria-live="polite"></span></p>
-            <div class="scene-ctl"><button class="btn ghost hq-pause" type="button" aria-pressed="false">Pause</button><button class="btn ghost hap-toggle" type="button" aria-pressed="true" hidden>Vibration on</button></div>
+            <div class="scene-ctl"><button class="btn ghost hap-toggle" type="button" aria-pressed="true" hidden>Vibration on</button></div>
           </div>
         </figure>
       </div>
@@ -343,7 +343,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
         <canvas role="img" aria-label="Illustration: an objective drops into the workforce; QISC routes the work to CPU and GPU, or to the QPU when the problem needs it; a checked answer comes back to the objective"></canvas>
         <div class="scene-foot">
           <p class="tcap"><span class="tc-vis" aria-hidden="true"></span><span class="sr" aria-live="polite"></span></p>
-          <div class="scene-ctl"><button class="btn ghost fl-pause" type="button" aria-pressed="false">Pause</button><button class="btn ghost hap-toggle" type="button" aria-pressed="true" hidden>Vibration on</button></div>
+          <div class="scene-ctl"><button class="btn ghost hap-toggle" type="button" aria-pressed="true" hidden>Vibration on</button></div>
         </div>
       </figure>
       <div>
@@ -453,8 +453,8 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
       <h2 id="caps-h">What QISCP can do</h2>
       <p class="lede">The grid plays through all twelve, one at a time. Open any box to see it larger, with the plain explanation.</p>
       <div class="cp-head">
-        <p>Illustration.<span class="cp-auto"> Plays by itself; opening a box, focusing one or Pause holds it.</span></p>
-        <div class="cp-ctl"><button class="btn ghost cp-pause" type="button" aria-pressed="false">Pause</button><button class="btn ghost hap-toggle" type="button" aria-pressed="true" hidden>Vibration on</button></div>
+        <p>Illustration.<span class="cp-auto"> Plays by itself and never stops; open any box to see it larger.</span></p>
+        <div class="cp-ctl"><button class="btn ghost hap-toggle" type="button" aria-pressed="true" hidden>Vibration on</button></div>
       </div>
       <p class="tcap cp-ty"><span class="tc-vis" aria-hidden="true"></span><span class="sr" aria-live="off"></span></p>
       <ul class="cp-grid" aria-label="QISCP capabilities"></ul>
@@ -504,7 +504,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
           <canvas role="img" aria-label="Illustration: an action from your workforce stops at an approval gate and waits for your yes, passes once you approve, and a new block joins the record."></canvas>
           <div class="scene-foot">
             <p class="tcap"><span class="tc-vis" aria-hidden="true"></span><span class="sr" aria-live="polite"></span></p>
-            <div class="scene-ctl"><button class="btn gt-approve" type="button" aria-disabled="true">Approve</button><button class="btn ghost gt-pause" type="button" aria-pressed="false">Pause</button><button class="btn ghost hap-toggle" type="button" aria-pressed="true" hidden>Vibration on</button></div>
+            <div class="scene-ctl"><button class="btn gt-approve" type="button" aria-disabled="true">Approve</button><button class="btn ghost hap-toggle" type="button" aria-pressed="true" hidden>Vibration on</button></div>
           </div>
         </figure>
         <div class="gate-cues" id="gatecues">
