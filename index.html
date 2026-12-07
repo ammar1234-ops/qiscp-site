@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/brand/site.css">
+<link rel="stylesheet" href="/brand/pitch.css">
 <style>
 /* qiscp.com, chapter two, in black (Ammar, 3 Dec 2026, APR-000190 / IMP-0018): QISCP puts the future into people's hands.
    Obsidian, white, metallic silver; red only where a person is needed. The metal is rendered in Blender: the lattice
@@ -149,6 +150,37 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
   .legend li { opacity: 1; }
   .cc { transform: none; }
 }
+
+/* How it works (Ammar, 4 Dec 2026, APR-000340/349: more animation, 3D renderings).
+   Blender chapters play only while on screen. */
+.how { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 4vw; align-items: center; width: min(1240px, 100%); }
+.how video, .wide-render video { width: 100%; height: auto; display: block; background: #000; }
+.steps { list-style: none; padding: 0; margin: 30px 0 0; display: grid; gap: 2px; counter-reset: st; }
+.steps li { counter-increment: st; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 2px 10px; padding: 12px 0 12px 16px; border-left: 2px solid var(--line); opacity: 0.38; transition: opacity 0.35s, border-color 0.35s; }
+.steps li::before { content: counter(st); font: 700 18px "Chakra Petch", sans-serif; color: var(--mute); grid-row: span 2; }
+.steps li.on { opacity: 1; border-color: var(--ink); }
+.steps li.on.red { border-color: var(--red); }
+.steps b { font: 700 19px/1.25 "Chakra Petch", sans-serif; }
+.steps span { color: var(--mute); font-size: 15px; }
+.wide-render { width: min(1240px, 100%); margin-top: 40px; position: relative; }
+.gate-cues { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1.5px solid var(--ink); margin-top: 18px; }
+.gate-cues div { padding: 18px 18px 0 0; opacity: 0.38; transition: opacity 0.35s; }
+.gate-cues div + div { padding-left: 18px; border-left: 1px solid var(--line); }
+.gate-cues div.on { opacity: 1; }
+.gate-cues b { display: block; font: 700 21px "Chakra Petch", sans-serif; margin-bottom: 6px; }
+.gate-cues span { color: var(--mute); font-size: 15px; }
+.gate-cues div:first-child b::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--red); margin-right: 10px; vertical-align: 2px; }
+@media (max-width: 960px) {
+  .how { grid-template-columns: minmax(0, 1fr); }
+  .gate-cues { grid-template-columns: minmax(0, 1fr); }
+  .gate-cues div + div { padding-left: 0; border-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .steps li, .gate-cues div { opacity: 1; } }
+
+/* New in the app (Ammar, 7 Dec 2026, APR-000544/545): this week's features, marked Available as the pricing page marks
+   states (a text label plus a filled square, never colour alone), with the download status kept as it is. */
+.list .stt { display: flex; align-items: center; gap: 8px; margin-top: 8px; font: 600 12px Archivo, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+.list .stt .mk { flex: none; width: 10px; height: 10px; background: var(--ink); }
 </style>
 </head>
 <body>
@@ -229,6 +261,88 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
     </div>
   </section>
 
+  <section id="flow">
+    <div class="how">
+      <video id="flowv" class="autoplay" muted playsinline loop preload="none" poster="/media/how/flow-poster.jpg" aria-label="An objective drops into the workforce; QISC routes the work to CPU, GPU and QPU; a checked answer comes back to the objective">
+        <source src="/media/how/flow.webm" type="video/webm"><source src="/media/how/flow.mp4" type="video/mp4">
+      </video>
+      <div>
+        <p class="eyebrow">Then it goes to work</p>
+        <h2 style="font-size: clamp(36px, 4.2vw, 64px)">One objective. Every layer moves.</h2>
+        <ol class="steps" id="flowsteps">
+          <li class="red" data-t="0"><b>You set an objective</b><span>What you want done, with your limits.</span></li>
+          <li data-t="0.9"><b>Your workforce takes it</b><span>The agents suited to it plan the work.</span></li>
+          <li data-t="2.1"><b>QISC routes it</b><span>Each supported problem goes to an exact or proven solver.</span></li>
+          <li data-t="3.1"><b>Computing runs it</b><span>CPU, GPU, or a quantum processor once it proves it helps (in research).</span></li>
+          <li data-t="4.3"><b>A checked answer comes back</b><span>Re-checked against your rules, with its record.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="pv-white" id="stackflow">
+    <div class="pv-wide">
+      <p class="pv-label">Illustration of the design</p>
+      <h2 style="font-size: clamp(36px, 4.2vw, 64px); max-width: 16ch">Tasks go down. Checked answers come up.</h2>
+      <p class="lede">Your objective becomes tasks for your workforce. QISC turns each task into maths and sends it to the computing that suits it. Answers to supported problems are re-checked on their way back up, before you see them.</p>
+      <div class="stk" role="img" aria-label="Four layers stacked: Objectives, Workforce, QISC, and CPU, GPU and QPU at the base. Square tasks travel down the left side; round checked answers travel up the right side.">
+        <div class="stk-ch dn" aria-hidden="true"><i></i><i></i><i></i></div>
+        <ol class="stk-l">
+          <li class="goal"><b>Objectives</b><span>What you want done, and the limits it must keep.</span></li>
+          <li><b>Workforce</b><span>Agents plan the work and break it into tasks.</span></li>
+          <li class="qisc"><b>QISC</b><span>Models each task as maths, picks the method and re-checks supported answers.</span></li>
+          <li><b>CPU · GPU · QPU</b><span>CPU and GPU run the work today. Quantum processors are in research, not in the product yet.</span></li>
+        </ol>
+        <div class="stk-ch up" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <p class="stk-key"><span>Left: tasks, on their way down</span><span>Right: checked answers, on their way up</span></p>
+    </div>
+  </section>
+
+  <section class="pv-white" id="optimize">
+    <div class="pv-wide">
+      <p class="pv-label">Design prototype, sample figures</p>
+      <h2 style="font-size: clamp(36px, 4.2vw, 64px); max-width: 15ch">QISC Optimize. You choose what matters more.</h2>
+      <p class="lede">Weigh performance against computational cost, choose where the work may run, and compare what your HQ measures today with what QISC predicts. A prediction stays a prediction until the work is done and verified.</p>
+      <div class="opt" id="pv-opt" role="group" aria-label="QISC Optimize, a design prototype with sample figures">
+        <div class="opt-bar"><b>QISCP</b> QISC Optimize<em>Design prototype · sample figures</em></div>
+        <div class="opt-body">
+          <p class="opt-banner"><b>Forecasts are never shown as savings; improvements count only after execution and verification.</b></p>
+          <div class="opt-grid">
+            <div>
+              <h3>Optimization objectives</h3>
+              <label class="sl" for="pv-perf">Performance <small>quality, productivity and completion speed</small></label>
+              <div class="opt-range"><input id="pv-perf" type="range" min="0" max="100" step="1" value="70" aria-describedby="pv-sum"><output for="pv-perf" id="pv-perf-v">70%</output></div>
+              <label class="sl" for="pv-cost">Computational cost <small>model usage, energy and compute efficiency</small></label>
+              <div class="opt-range"><input id="pv-cost" type="range" min="0" max="100" step="1" value="30" aria-describedby="pv-sum"><output for="pv-cost" id="pv-cost-v">30%</output></div>
+              <p class="opt-sum" id="pv-sum" role="status" aria-live="polite">Performance 70%, computational cost 30% (always 100% together).</p>
+              <fieldset><legend>Computational mode</legend>
+                <label class="mode"><input type="radio" name="pv-mode" value="auto" checked><b>Auto</b><small>QISC selects the appropriate backend.</small></label>
+                <label class="mode"><input type="radio" name="pv-mode" value="local"><b>Local only</b><small>No external computation.</small></label>
+                <label class="mode"><input type="radio" name="pv-mode" value="classical"><b>Classical</b><small>Approved CPU, GPU and classical services.</small></label>
+                <label class="mode off"><input type="radio" name="pv-mode" value="hybrid" disabled aria-describedby="pv-hybrid"><b>Hybrid</b><small>Classical and eligible quantum workloads: <em id="pv-hybrid">quantum hardware runs when needed, within your plan's monthly limit; otherwise QISC uses the classical answer</em>.</small></label>
+              </fieldset>
+            </div>
+            <div>
+              <h3>Current HQ and optimized HQ</h3>
+              <div class="opt-wrap"><table>
+                <caption class="pv-note" style="caption-side: bottom; text-align: left">Sample figures. Measured values are what the HQ recorded; predicted values are QISC's forecast and move with your choices.</caption>
+                <thead><tr><th scope="col">Metric</th><th scope="col">Current HQ</th><th scope="col">Optimized HQ</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Tasks completed<small>per day</small></th><td><span class="v">42</span><span class="bdg m">Measured</span></td><td><span class="v pred" data-p="tasks">≈ 46</span><span class="bdg p">Predicted</span></td></tr>
+                  <tr><th scope="row">Accepted on first review</th><td><span class="v">81%</span><span class="bdg m">Measured</span></td><td><span class="v pred" data-p="accept">≈ 85%</span><span class="bdg p">Predicted</span></td></tr>
+                  <tr><th scope="row">Model usage cost<small>per day</small></th><td><span class="v">$3.40</span><span class="bdg m">Measured</span></td><td><span class="v pred" data-p="cost">≈ $3.25</span><span class="bdg p">Predicted</span></td></tr>
+                  <tr><th scope="row">Compute time<small>CPU-seconds per day</small></th><td><span class="v">5,900</span><span class="bdg m">Measured</span></td><td><span class="v pred" data-p="cpu">≈ 5,782</span><span class="bdg p">Predicted</span></td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </div>
+          <p class="opt-foot">In the app today, QISC Optimize observes only: it shows what your HQ measures, and its optimized column stays empty until the solver is built and verified.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="platform">
     <div class="col wide" style="width: min(1240px, 100%)">
       <p class="eyebrow">The product ecosystem</p>
@@ -249,6 +363,70 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
           <a class="btn ghost" href="mailto:team@qiscp.com?subject=QISCP%20CORE%20(be%20part%20of%20what's%20next)">Be part of what's next<i class="arr" aria-hidden="true"></i></a></div>
       </div>
       <p class="fine">Each email button writes to <span>team@qiscp.com</span> and joins early access.</p>
+    </div>
+  </section>
+
+  <section class="pv-white" id="core-render">
+    <div class="pv-wide corev">
+      <div>
+        <p class="pv-label">Design render, hardware in development</p>
+        <h2 style="font-size: clamp(36px, 4.2vw, 64px); max-width: 12ch">A machine of its own.</h2>
+        <p class="lede">QISCP CORE is the dedicated desktop machine we are designing for persistent local computation and autonomous workforces. This is a render of the design, not a photograph of a finished product.</p>
+        <ul class="list">
+          <li><b>Chimney cooling</b><span>Air comes in low on the side and leaves through the top.</span></li>
+          <li><b>A polymer top</b><span>So the wireless antennas beneath it can breathe too.</span></li>
+          <li><b>One red light</b><span>The power button, the only red on the machine.</span></li>
+        </ul>
+      </div>
+      <figure>
+        <div class="turn" id="pv-turn" data-frames="/media/pitch/" role="img" aria-label="Design render of the QISCP CORE desktop machine turning on a white background: a tall satin-aluminium box with a dark slotted top, a side grille and a power button with a red light">
+          <img src="/media/pitch/core-poster.webp" alt="" width="1200" height="900" loading="lazy">
+          <canvas width="1200" height="900" aria-hidden="true"></canvas>
+        </div>
+        <figcaption>Design render, hardware in development. Rendered in Blender from the CORE design skeleton. Drag to turn it.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="guard">
+    <div class="col wide" style="width: min(1240px, 100%)">
+      <p class="eyebrow">You hold the keys</p>
+      <h2>It asks before anything that matters.</h2>
+      <div class="wide-render">
+        <video id="guardv" class="autoplay" muted playsinline loop preload="none" poster="/media/how/guard-poster.jpg" aria-label="A task stops at an approval gate, passes once approved, and a new block joins the linked record">
+          <source src="/media/how/guard.webm" type="video/webm"><source src="/media/how/guard.mp4" type="video/mp4">
+        </video>
+        <div class="gate-cues" id="gatecues">
+          <div data-t="1.1"><b>It waits for you</b><span>Actions taken through the app wait for your yes.</span></div>
+          <div data-t="2.8"><b>You approve</b><span>One click in your inbox.</span></div>
+          <div data-t="3.7"><b>It is recorded</b><span>Each one is logged. On a shared Windows account, the log can't prove who acted.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="new">
+    <div class="col wide" style="width: min(1240px, 100%)">
+      <p class="eyebrow">New in the app, 6 to 7 December 2026</p>
+      <h2 style="font-size: clamp(36px, 4.2vw, 64px)">What we built this week.</h2>
+      <p class="lede">These are built and working in the QISCP desktop app. Downloads are not open yet, so you can't install it
+        yet; we show it on our own machine.</p>
+      <ul class="list" aria-label="New in the app">
+        <li><b>Customer workspaces<span class="stt"><span class="mk" aria-hidden="true"></span>Available</span></b><span>Each
+          workspace is kept apart, with its own store and its own secrets. Setting one up creates the workspace, then an agent
+          that is tested with a real call to a local model, then your first objective.</span></li>
+        <li><b>One health view<span class="stt"><span class="mk" aria-hidden="true"></span>Available</span></b><span>One view
+          across the app shows the worker, the queue, approvals waiting and how fresh the usage figures are. Work you accepted
+          is shown apart from work marked done and from measured outcomes.</span></li>
+        <li><b>Approvals in the app<span class="stt"><span class="mk" aria-hidden="true"></span>Available</span></b><span>Each
+          approval is tied to the request it answers. Requests that can be shown to be done already are closed with the
+          evidence. Only the owner decides.</span></li>
+        <li><b>Multi-agent projects<span class="stt"><span class="mk" aria-hidden="true"></span>Available</span></b><span>A
+          planner, a tester, an implementer and an adversarial verifier work on a project, each on a different local model. An
+          independent oracle and a differential check test the work, and the owner approves the result. No result from it has
+          been accepted yet.</span></li>
+      </ul>
+      <p class="fine">Plans and prices are unchanged. <a href="/pricing#today">Where it stands today</a>.</p>
     </div>
   </section>
 
@@ -437,6 +615,30 @@ seg.addEventListener("click", (e) => {
   seg.querySelectorAll("button").forEach((x) => x.setAttribute("aria-selected", String(x === b))); showAud(b.textContent);
 });
 showAud("Individuals");
+
+// How it works: the Blender chapters play only while on screen, and their captions follow the video's time.
+const synced = (v, items) => {
+  const tick = () => {
+    const t = v.currentTime;
+    let k = -1;
+    items.forEach((el, i) => { if (t >= +el.dataset.t) k = i; });
+    items.forEach((el, i) => el.classList.toggle("on", i === k));
+    if (!v.paused) requestAnimationFrame(tick);
+  };
+  v.addEventListener("play", tick);
+  v.addEventListener("seeked", tick);
+};
+synced(document.getElementById("flowv"), [...document.querySelectorAll("#flowsteps li")]);
+synced(document.getElementById("guardv"), [...document.querySelectorAll("#gatecues div")]);
+if (!reduce) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target;
+    if (e.isIntersecting) { if (v.preload === "none") { v.preload = "auto"; v.load(); } v.play().catch(() => {}); }
+    else v.pause();
+  }), { threshold: 0.35 });
+  document.querySelectorAll("video.autoplay").forEach((v) => io.observe(v));
+}
 </script>
+<script type="module" src="/brand/pitch.js"></script>
 </body>
 </html>

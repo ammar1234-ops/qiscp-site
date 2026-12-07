@@ -1,0 +1,140 @@
+/* Pitch visuals on qiscp.com (Ammar, 5 Dec 2026, APR-000444 and APR-000446). The visuals sit on white plates inside
+   the black chapter, the way qisct.com's white chapter ends on a black band: same type, same spacing, one red, and
+   every concept visual labelled. Red on white is qisct.com's #d51e29 (7:1 on white); text greys are 4.5:1 or better. */
+.pv-white { --bg: #ffffff; --ink: #0b0b0c; --mute: #5c5f65; --silver: #45484e; --line: #e3e4e6; --panel: #f4f4f5; --red: #d51e29;
+  background: var(--bg); color: var(--ink); color-scheme: light; }
+.pv-white .eyebrow { color: var(--mute); }
+.pv-label { display: inline-flex; align-items: center; gap: 8px; font: 600 13px Archivo, sans-serif; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink); border: 1.5px solid var(--ink); padding: 6px 10px; margin: 0 0 22px; }
+.pv-label::before { content: ""; width: 7px; height: 7px; background: var(--ink); flex: none; }
+.pv-note { font-size: 14px; color: var(--mute); margin-top: 16px; max-width: 46em; }
+.pv-wide { width: min(1240px, 100%); }
+
+/* 5. The intelligence stack: tasks flow down the left, checked answers flow up the right. */
+.stk { display: grid; grid-template-columns: 64px minmax(0, 1fr) 64px; gap: 14px; margin-top: 44px; }
+.stk-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.stk-l li { border: 1.5px solid var(--ink); padding: clamp(14px, 2vw, 22px) clamp(16px, 2.4vw, 28px); display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr); gap: 6px 20px; align-items: baseline; background: var(--bg);
+  animation: stk-on 6.4s cubic-bezier(.2, .7, .2, 1) infinite; animation-delay: calc(var(--k) * 0.8s); }
+.stk-l li:nth-child(1) { --k: 0; } .stk-l li:nth-child(2) { --k: 1; } .stk-l li:nth-child(3) { --k: 2; } .stk-l li:nth-child(4) { --k: 3; }
+.stk-l b { font: 700 clamp(21px, 2vw, 28px)/1.1 "Chakra Petch", sans-serif; }
+.stk-l span { color: var(--mute); font-size: 16px; }
+.stk-l li.goal b::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--red); margin-right: 10px; vertical-align: 3px; }
+.stk-l li.qisc { background: var(--ink); color: var(--bg); animation-name: stk-on-dark; }
+.stk-l li.qisc span { color: #c9cbd0; }
+@keyframes stk-on { 0%, 100% { box-shadow: none; } 8%, 22% { box-shadow: inset 6px 0 0 var(--ink); } }
+@keyframes stk-on-dark { 0%, 100% { box-shadow: none; } 8%, 22% { box-shadow: inset 6px 0 0 var(--red); } }
+.stk-ch { position: relative; display: grid; justify-items: center; }
+.stk-ch::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 2px solid var(--line); }
+.stk-ch span { position: relative; writing-mode: vertical-rl; transform: rotate(180deg); font: 600 13px Archivo, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); background: var(--bg); padding: 8px 0; align-self: center; }
+.stk-ch.up span { transform: none; }
+.stk-ch i { position: absolute; left: 50%; width: 16px; height: 16px; margin-left: -8px; top: 0; animation: stk-down 4.8s cubic-bezier(.45, .05, .35, 1) infinite; }
+.stk-ch.dn i { background: var(--ink); }
+.stk-ch.up i { border-radius: 50%; background: var(--bg); border: 2px solid var(--ink); animation-name: stk-up; }
+.stk-ch.up i::after { content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.stk-ch i:nth-of-type(2) { animation-delay: 1.6s; } .stk-ch i:nth-of-type(3) { animation-delay: 3.2s; }
+@keyframes stk-down { 0% { top: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: calc(100% - 16px); opacity: 0; } }
+@keyframes stk-up { 0% { top: calc(100% - 16px); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 0; opacity: 0; } }
+.stk-key { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 18px; font-size: 15px; color: var(--mute); }
+.stk-key span { display: inline-flex; align-items: center; gap: 10px; }
+.stk-key span::before { content: ""; width: 14px; height: 14px; background: var(--ink); flex: none; }
+.stk-key span + span::before { border-radius: 50%; background: var(--bg); border: 2px solid var(--ink); width: 10px; height: 10px; }
+@media (max-width: 760px) {
+  .stk { grid-template-columns: 34px minmax(0, 1fr) 34px; gap: 8px; }
+  .stk-l li { grid-template-columns: minmax(0, 1fr); }
+  .stk-l span { font-size: 15px; }
+}
+
+/* 6. QISC Optimize: the app's Optimize screen as a design prototype, on sample figures. */
+.opt { margin-top: 44px; border: 1px solid #cfd0d3; background: var(--bg); box-shadow: 0 40px 120px rgba(11, 11, 12, 0.10); }
+.opt-bar { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); color: var(--mute); font-size: 14px; }
+.opt-bar b { color: var(--ink); font: 700 15px "Chakra Petch", sans-serif; }
+.opt-bar em { margin-left: auto; font-style: normal; font-size: 13px; }
+.opt-body { padding: clamp(16px, 2.6vw, 30px); display: grid; gap: 22px; }
+.opt-banner { border-left: 3px solid var(--ink); padding: 10px 14px; background: var(--panel); font-size: 15px; }
+.opt-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 3vw, 44px); align-items: start; }
+.opt h3 { font-size: clamp(20px, 1.8vw, 24px); margin-bottom: 14px; letter-spacing: -0.01em; }
+.opt label.sl { display: block; font-weight: 600; font-size: 16px; margin-top: 12px; }
+.opt label.sl small { display: block; font-weight: 400; color: var(--mute); font-size: 14px; }
+.opt-range { display: grid; grid-template-columns: minmax(0, 1fr) 3.4em; gap: 12px; align-items: center; margin-top: 6px; }
+.opt-range output { font: 700 20px "Chakra Petch", sans-serif; text-align: right; }
+.opt input[type=range] { width: 100%; accent-color: var(--ink); height: 28px; }
+.opt-sum { font-size: 14px; color: var(--mute); margin-top: 10px; }
+.opt fieldset { border: 0; border-top: 1px solid var(--line); margin: 18px 0 0; padding: 14px 0 0; display: grid; gap: 4px; }
+.opt legend { font-weight: 600; font-size: 16px; padding: 0; }
+.opt .mode { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 2px 8px; padding: 8px 0; font-size: 15px; cursor: pointer; }
+.opt .mode input { margin: 4px 0 0; accent-color: var(--ink); width: 16px; height: 16px; }
+.opt .mode small { grid-column: 2; color: var(--mute); font-size: 14px; }
+.opt .mode.off { cursor: not-allowed; }
+.opt .mode.off b { color: var(--mute); }
+.opt .mode.off small em { font-style: normal; color: var(--red); font-weight: 600; }
+.opt-wrap { overflow-x: auto; }
+.opt table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.opt th, .opt td { text-align: left; padding: 11px 10px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.opt thead th { font-size: 13px; color: var(--mute); font-weight: 600; border-bottom: 1.5px solid var(--ink); }
+.opt tbody th { font-weight: 600; }
+.opt tbody th small { display: block; font-weight: 400; color: var(--mute); font-size: 13px; }
+.opt .v { display: block; font: 700 19px/1.2 "Chakra Petch", sans-serif; }
+.opt .v.pred { font: italic 500 18px/1.2 Archivo, sans-serif; color: var(--silver); }
+.opt .bdg { display: inline-block; margin-top: 5px; font: 600 11px Archivo, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 6px; }
+.opt .bdg.m { background: var(--ink); color: var(--bg); border: 1px solid var(--ink); }
+.opt .bdg.p { background: transparent; color: var(--silver); border: 1px dashed var(--silver); }
+.opt-foot { font-size: 14px; color: var(--mute); }
+@media (max-width: 900px) { .opt-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .opt table { font-size: 14px; } .opt .v { font-size: 17px; } .opt .v.pred { font-size: 16px; } .opt th, .opt td { padding-right: 6px; } }
+
+/* 7. The CORE turntable: Blender frames on white, turning slowly; drag to turn it. */
+.corev { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 72px); align-items: center; }
+.corev figure { margin: 0; }
+.turn { position: relative; aspect-ratio: 4 / 3; touch-action: pan-y; cursor: grab; }
+.turn:active { cursor: grabbing; }
+.turn img, .turn canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.turn canvas { opacity: 0; transition: opacity 0.4s ease; }
+.turn.live canvas { opacity: 1; }
+.turn.live img { visibility: hidden; }
+.corev figcaption { font-size: 13px; color: var(--mute); margin-top: 8px; }
+.corev .list { margin-top: 30px; }
+@media (max-width: 900px) { .corev { grid-template-columns: minmax(0, 1fr); } .corev figure { order: -1; } }
+
+/* 8. Stays on your computer: the machine holds the data; a line goes out only to a provider you approved. */
+.home { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0; align-items: center; width: 100%; }
+.pc { border: 2px solid var(--ink); padding: clamp(18px, 2.4vw, 30px); position: relative; background: var(--bg); z-index: 1; }
+.pc::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: -14px; height: 12px; border: 2px solid var(--ink); border-top: 0; }
+.pc-h { font: 700 clamp(22px, 2vw, 28px) "Chakra Petch", sans-serif; }
+.chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.chips span { border: 1.5px solid var(--ink); padding: 12px 14px; font-weight: 600; }
+.chips span.q { background: var(--ink); color: var(--bg); }
+.pc-f { color: var(--mute); font-size: 15px; margin-top: 14px; }
+.dest { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.dest li { display: grid; grid-template-columns: minmax(48px, 1fr) minmax(0, 3fr); align-items: center; gap: 0; }
+.dest li > i { position: relative; height: 0; border-top: 2px solid var(--ink); }
+.dest li.no > i { border-top-style: dashed; border-color: var(--mute); }
+.dest li.no > i::after { content: ""; position: absolute; right: 0; top: -12px; width: 3px; height: 22px; background: var(--ink); }
+.dest li.ok > i::after { content: ""; position: absolute; left: 0; top: -6px; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); animation: pv-pulse 2.4s cubic-bezier(.45, .05, .35, 1) infinite; }
+@keyframes pv-pulse { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 10px); opacity: 0; } }
+.dest li > div { border: 1.5px solid var(--ink); padding: 14px 16px; display: grid; gap: 4px; }
+.dest li.no > div { border-style: dashed; border-color: var(--mute); }
+.dest b { font: 700 19px/1.2 "Chakra Petch", sans-serif; }
+.dest span { color: var(--mute); font-size: 15px; }
+.dest li.gate > i { border-top-style: dotted; }
+.dest li.gate > i::after { animation-duration: 4.8s; }
+.dest li.gate > i::before { content: ""; position: absolute; left: 45%; top: -9px; width: 14px; height: 14px; background: var(--bg); border: 2px solid var(--red); border-radius: 50%; z-index: 1; }
+@media (max-width: 900px) {
+  .home { grid-template-columns: minmax(0, 1fr); }
+  .dest { margin-top: 26px; }
+  .dest li { grid-template-columns: 28px minmax(0, 1fr); }
+  .dest li > i { height: 100%; border-top: 0; border-left: 2px solid var(--ink); width: 0; justify-self: center; min-height: 64px; }
+  .dest li.no > i { border-left-style: dashed; }
+  .dest li.no > i::after { right: auto; left: -11px; top: auto; bottom: 0; width: 22px; height: 3px; }
+  .dest li.ok > i::after { left: -6px; animation-name: pv-pulse-v; }
+  @keyframes pv-pulse-v { 0% { top: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: calc(100% - 10px); opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stk-l li, .stk-ch i, .dest li.ok > i::after { animation: none !important; }
+  .stk-ch.dn i:nth-of-type(1), .stk-ch.up i:nth-of-type(3) { top: 12%; }
+  .stk-ch i:nth-of-type(2) { top: 45%; }
+  .stk-ch.dn i:nth-of-type(3), .stk-ch.up i:nth-of-type(1) { top: 78%; }
+  .dest li.ok > i::after { left: 45%; }
+  .turn canvas { transition: none; }
+}
+/* The quantum line waits at a red gate: it opens only for a run the owner approves. */
+@media (max-width: 900px) { .dest li.gate > i { border-left-style: dotted; } .dest li.gate > i::before { left: -8px; top: 40%; } }

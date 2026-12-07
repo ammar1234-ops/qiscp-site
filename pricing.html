@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/brand/site.css">
+<link rel="stylesheet" href="/brand/pitch.css">
 <style>
 /* Pricing (GOAL-0013 ladder, Ammar, 6 Dec 2026, APR-000509; prices from qis/platform/billing.py). Same black chapter as
    qiscp.com: obsidian, white, silver; red only where a person acts. Each plan marks every feature
@@ -131,6 +132,14 @@ section { min-height: 0; padding-block: clamp(80px, 12vh, 140px); }
         <li><b>Watch it work</b><span>The command center shows the plan, the work, what it remembered and its token usage; cost once rates are set.</span></li>
         <li><b>Approve what matters</b><span>Actions through the app that are over budget or outside their permissions wait for you. One click to approve, release or stop everything.</span></li>
       </ol>
+      <div class="col wide" id="new"><h3>New in the app, 6 to 7 December 2026</h3>
+        <p class="lede">Built and working in the desktop app. Downloads are not open yet, so none of this can be installed yet.</p></div>
+      <div class="grp avail" style="width: 100%"><h4><span class="mk" aria-hidden="true"></span>Available</h4><ul class="list">
+        <li>Customer workspaces: each kept apart, with its own store and secrets. Setup creates the workspace, then an agent tested with a real local model call, then your first objective.</li>
+        <li>One health view: the worker, the queue, approvals and how fresh usage figures are. Accepted work is shown apart from work marked done and from measured outcomes.</li>
+        <li>Approvals in the app, each tied to its request. Requests that can be shown to be done already are closed with the evidence. Only the owner decides.</li>
+        <li>Multi-agent projects: a planner, a tester, an implementer and an adversarial verifier on different local models, with an independent oracle and a differential check. The owner approves the result. No result from it has been accepted yet.</li>
+      </ul></div>
     </div>
   </section>
 
@@ -140,7 +149,7 @@ section { min-height: 0; padding-block: clamp(80px, 12vh, 140px); }
         <p class="lede">Each plan shows what is available, experimental and upcoming. These prices are our plan for launch and may
         change after pilots.</p></div>
       <dl class="legend" aria-label="What each state means">
-        <div class="grp avail"><dt><span class="mk" aria-hidden="true"></span>Available</dt><dd>Works in a build you can download and install. None yet: downloads are not open.</dd></div>
+        <div class="grp avail"><dt><span class="mk" aria-hidden="true"></span>Available</dt><dd>Built and working in QISCP. Downloads open soon.</dd></div>
         <div class="grp exp"><dt><span class="mk" aria-hidden="true"></span>Experimental</dt><dd>Works, but unproven or shown only on our own machine.</dd></div>
         <div class="grp up"><dt><span class="mk" aria-hidden="true"></span>Upcoming</dt><dd>Planned and not built yet. It joins a plan when it works.</dd></div>
       </dl>
@@ -244,6 +253,24 @@ section { min-height: 0; padding-block: clamp(80px, 12vh, 140px); }
         <div><h3>Who builds it?</h3><p>QISCP is a QISCT company. QISCT researches the computing behind it, and tests it first on
           its own companies, LetsNavi and NAVAURIC.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section class="pv-white" id="data">
+    <div class="stack">
+      <div class="col wide"><p class="pv-label">Illustration</p><h2>Where does my data go?</h2>
+        <p class="lede">In the desktop app, your data stays on your computer. Providers you connect are used as you set them up, and nothing metered or paid runs without your approval.</p></div>
+      <div class="home" role="img" aria-label="In the desktop app: your computer holds your data, memory, local models and QISC. A line goes out to the AI providers you connected, used as you set them up. Dashed lines to anywhere else, and to QISCP itself, mean QISCP sends nothing there.">
+        <div class="pc"><p class="pc-h">Your computer</p>
+          <div class="chips"><span>Your data</span><span>Memory</span><span>Local models</span><span class="q">QISC</span></div>
+          <p class="pc-f">Objectives, memory, the audit log and usage records live in a database on this machine.</p></div>
+        <ul class="dest">
+          <li class="ok"><i></i><div><b>AI providers you connected</b><span>Used as you set them up. Nothing metered or paid runs without your approval.</span></div></li>
+          <li class="no"><i></i><div><b>Anywhere else</b><span>Nothing else is sent by QISCP.</span></div></li>
+          <li class="no"><i></i><div><b>QISCP</b><span>In the desktop app, we do not receive your objectives, memory or records.</span></div></li>
+        </ul>
+      </div>
+      <p class="pv-note">Illustration of the desktop app. The QISCP API, once it opens, works differently: there your software sends problems to us.</p>
     </div>
   </section>
 
