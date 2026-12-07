@@ -29,7 +29,8 @@ function start(fig) {
   ];
 
   let G = null;
-  const view = fitCanvas(cv, (s) => { G = geo(s.w, s.h); if (still) paintStill(); });
+  let ready = false;   // the still is painted only once the scene's state exists (and again on resize)
+  const view = fitCanvas(cv, (s) => { G = geo(s.w, s.h); if (still && ready) paintStill(); });
   function geo(W, H) {
     const narrow = W < 520, cxm = W / 2 + (narrow ? 34 : 30);
     const y = [H * (narrow ? 0.14 : 0.11), H * 0.36, H * 0.6, H * 0.84];
@@ -145,7 +146,7 @@ function start(fig) {
   hapticToggles();
 
   function paintStill() { if (!G) return; pass = 1; draw(END - 0.5, 1.4); cap.set(CAPS.map((f) => f()).join(" ")); }
-  if (still) { pauseBtn.hidden = true; paintStill(); return; }
+  if (still) { pauseBtn.hidden = true; ready = true; paintStill(); return; }
 
   let firstPass = true;
   onScreenLoop(fig, (dt, now) => {

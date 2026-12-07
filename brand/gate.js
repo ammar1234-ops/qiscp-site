@@ -19,7 +19,8 @@ function start(fig) {
   const T_ARRIVE = 2.0, WAIT = 3.2, T_PASS = 1.3, T_LOG = 1.2, HOLD = 2.0;
 
   let G = null;
-  const view = fitCanvas(cv, (s) => { G = geo(s.w, s.h); if (still) paintStill(); });
+  let ready = false;   // the still is painted only once the scene's state exists (and again on resize)
+  const view = fitCanvas(cv, (s) => { G = geo(s.w, s.h); if (still && ready) paintStill(); });
   function geo(W, H) {
     const narrow = W < 560, ty = H * 0.6, gx = W * (narrow ? 0.52 : 0.42);
     return { W, H, narrow, ty, x0: narrow ? 26 : 64, gx, rx: W * (narrow ? 0.7 : 0.62), you: { x: gx, y: H * 0.2 },
@@ -139,7 +140,7 @@ function start(fig) {
     ph = "wait"; t = WAIT * 0.6; draw(1.1);
     cap.set(`${CAPS.travel()} ${CAPS.wait()} ${CAPS.pass()} ${CAPS.log()}`);
   }
-  if (still) { approveBtn.hidden = true; pauseBtn.hidden = true; paintStill(); return; }
+  if (still) { approveBtn.hidden = true; pauseBtn.hidden = true; ready = true; paintStill(); return; }
 
   go("travel");
   let firstPass = true;
