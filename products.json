@@ -2,7 +2,7 @@
  "schema": "qiscp-products/0.2",
  "updated": "2026-12-06",
  "source": "Ammar, 6 Dec 2026, APR-000509 (\"Yes update it to the new\"): the GOAL-0013 ladder from qis/platform/billing.py (APR-000483); API, Solutions and CORE unchanged; capability states per APR-000513 (available, experimental, upcoming)",
- "rule": "Nothing is on sale or downloadable yet; every plan's button joins the waitlist. Each plan feature is available (built and working in QISCP; downloads open soon), experimental (works, but unproven or shown only on our own machine) or upcoming (planned). Prices are launch prices that may change after pilots.",
+ "rule": "Nothing is on sale or downloadable yet; every plan's button joins the waitlist. Each plan feature is available (built and working in QISCP; downloads are not open yet), experimental (works, but unproven or shown only on our own machine) or upcoming (planned). Prices are launch prices that may change after pilots.",
  "products": [
   {
    "id": "community",
@@ -15,14 +15,18 @@
    },
    "for": "learning, local examples and evaluation",
    "local_only": true,
-   "available": [],
+   "available": [
+    "your own empty workspace",
+    "a tested agent and objectives",
+    "one health view",
+    "approvals in the app",
+    "multi-agent projects"
+   ],
    "experimental": [
     "local intelligence on your own computer",
     "guided QISC Optimize examples with verified answers"
    ],
-   "upcoming": [
-    "your own empty workspace"
-   ],
+   "upcoming": [],
    "cta": "Join the waitlist"
   },
   {
@@ -35,9 +39,15 @@
     "period": "month"
    },
    "for": "developers, creators and individual professionals",
-   "available": [],
+   "available": [
+    "your own workspace",
+    "a tested agent and objectives",
+    "one health view",
+    "approvals in the app",
+    "multi-agent projects"
+   ],
    "experimental": [
-    "approvals, permissions and usage budgets",
+    "permissions and usage budgets",
     "authorized external models within your budget"
    ],
    "upcoming": [
@@ -57,7 +67,13 @@
     "period": "month"
    },
    "for": "small teams running shared workflows",
-   "available": [],
+   "available": [
+    "your own workspace",
+    "a tested agent and objectives",
+    "one health view",
+    "approvals in the app",
+    "multi-agent projects"
+   ],
    "experimental": [],
    "upcoming": [
     "shared workspace and roles",
@@ -77,7 +93,13 @@
     "period": "month"
    },
    "for": "businesses deploying operational intelligence and managed HQ workflows",
-   "available": [],
+   "available": [
+    "your own workspace",
+    "a tested agent and objectives",
+    "one health view",
+    "approvals in the app",
+    "multi-agent projects"
+   ],
    "experimental": [
     "computational budgets, permissions and approvals"
    ],
@@ -99,7 +121,13 @@
    "status": "quoted",
    "price": null,
    "for": "larger organizations requiring dedicated deployment and additional support",
-   "available": [],
+   "available": [
+    "your own workspace",
+    "a tested agent and objectives",
+    "one health view",
+    "approvals in the app",
+    "multi-agent projects"
+   ],
    "experimental": [],
    "upcoming": [
     "dedicated deployment",

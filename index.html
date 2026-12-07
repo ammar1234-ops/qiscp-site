@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>QISCP · Your own intelligence infrastructure.</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="QISCP is your own intelligence infrastructure: planning and checked computation in one platform you control, with autonomous workforces in development and quantum technology in research.">
+<meta name="description" content="QISCP is your own intelligence infrastructure: planning and checked computation in one platform you control, with autonomous workforces in development and quantum hardware used when a problem needs it.">
 <link rel="icon" href="/brand/mark.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
 <link rel="icon" href="/brand/mark-white.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -181,9 +181,13 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
    states (a text label plus a filled square, never colour alone), with the download status kept as it is. */
 .list .stt { display: flex; align-items: center; gap: 8px; margin-top: 8px; font: 600 12px Archivo, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
 .list .stt .mk { flex: none; width: 10px; height: 10px; background: var(--ink); }
+
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 14px; background: #fff; color: #0b0b0c; font: 600 15px Archivo, sans-serif; border: 2px solid #0b0b0c; }
+.skip:focus { top: 12px; }
 </style>
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 <header class="top">
   <a class="mark" href="#top" aria-label="QISCP home"><img src="/brand/qiscp-white.svg" alt="QISCP" width="120" height="36"></a>
   <nav aria-label="Sections"><a href="#platform">Platform</a><a href="#hq">HQ</a><a href="/pricing">Pricing</a><a href="https://qisct.com">QISCT</a></nav>
@@ -200,7 +204,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
     <div class="col">
       <p class="products-line">QISCP · Platform · API · HQ</p>
       <h1>Your own intelligence infrastructure.</h1>
-      <p class="lede">Planning and checked computation today, with autonomous workforces in development and quantum technology in research. One platform, on your own computer.</p>
+      <p class="lede">Planning and checked computation today, with autonomous workforces in development. Quantum hardware runs when a problem needs it, within a monthly quantum limit. One platform, on your own computer.</p>
       <div class="acts"><a class="btn" href="/pricing">See plans and pricing<i class="arr" aria-hidden="true"></i></a><a class="btn ghost" href="#command">See it work</a></div>
     </div>
   </section>
@@ -253,7 +257,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
         <ol class="legend" id="legend">
           <li class="goal"><b>Your objectives</b><span>Your projects, your data, your limits.</span></li>
           <li><b>Your autonomous workforce</b><span>Plans and checks its plans today; carrying work out on its own is in development.</span></li>
-          <li><b>QISC</b><span>Computes, optimizes and verifies every answer.</span></li>
+          <li><b>QISC</b><span>Computes, optimizes and verifies every supported answer.</span></li>
           <li><b>Computing resources</b><span>CPU for classical work, GPU for parallel work, QPU for quantum methods.</span></li>
         </ol>
       </div>
@@ -273,7 +277,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
           <li class="red" data-t="0"><b>You set an objective</b><span>What you want done, with your limits.</span></li>
           <li data-t="0.9"><b>Your workforce takes it</b><span>The agents suited to it plan the work.</span></li>
           <li data-t="2.1"><b>QISC routes it</b><span>Each supported problem goes to an exact or proven solver.</span></li>
-          <li data-t="3.1"><b>Computing runs it</b><span>CPU, GPU, or a quantum processor once it proves it helps (in research).</span></li>
+          <li data-t="3.1"><b>Computing runs it</b><span>CPU and GPU, or quantum hardware when the problem needs it, within a monthly quantum limit.</span></li>
           <li data-t="4.3"><b>A checked answer comes back</b><span>Re-checked against your rules, with its record.</span></li>
         </ol>
       </div>
@@ -291,7 +295,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
           <li class="goal"><b>Objectives</b><span>What you want done, and the limits it must keep.</span></li>
           <li><b>Workforce</b><span>Agents plan the work and break it into tasks.</span></li>
           <li class="qisc"><b>QISC</b><span>Models each task as maths, picks the method and re-checks supported answers.</span></li>
-          <li><b>CPU · GPU · QPU</b><span>CPU and GPU run the work today. Quantum processors are in research, not in the product yet.</span></li>
+          <li><b>CPU · GPU · QPU</b><span>CPU and GPU run most work. Quantum hardware runs automatically when a problem needs it, within a monthly quantum limit; otherwise QISC uses the classical answer.</span></li>
         </ol>
         <div class="stk-ch up" aria-hidden="true"><i></i><i></i><i></i></div>
       </div>
@@ -320,19 +324,19 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
                 <label class="mode"><input type="radio" name="pv-mode" value="auto" checked><b>Auto</b><small>QISC selects the appropriate backend.</small></label>
                 <label class="mode"><input type="radio" name="pv-mode" value="local"><b>Local only</b><small>No external computation.</small></label>
                 <label class="mode"><input type="radio" name="pv-mode" value="classical"><b>Classical</b><small>Approved CPU, GPU and classical services.</small></label>
-                <label class="mode off"><input type="radio" name="pv-mode" value="hybrid" disabled aria-describedby="pv-hybrid"><b>Hybrid</b><small>Classical and eligible quantum workloads: <em id="pv-hybrid">quantum hardware runs when needed, within your plan's monthly limit; otherwise QISC uses the classical answer</em>.</small></label>
+                <label class="mode"><input type="radio" name="pv-mode" value="hybrid" aria-describedby="pv-hybrid"><b>Hybrid</b><small>Classical and eligible quantum workloads: <em id="pv-hybrid">quantum hardware runs when needed, within a monthly quantum limit; otherwise QISC uses the classical answer</em>.</small></label>
               </fieldset>
             </div>
             <div>
               <h3>Current HQ and optimized HQ</h3>
               <div class="opt-wrap"><table>
-                <caption class="pv-note" style="caption-side: bottom; text-align: left">Sample figures. Measured values are what the HQ recorded; predicted values are QISC's forecast and move with your choices.</caption>
+                <caption class="pv-note" style="caption-side: top; text-align: left; margin: 0 0 10px"><b>Illustration: sample figures, not measurements.</b> Every number in this table is a sample. The forecast column moves with your choices.</caption>
                 <thead><tr><th scope="col">Metric</th><th scope="col">Current HQ</th><th scope="col">Optimized HQ</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">Tasks completed<small>per day</small></th><td><span class="v">42</span><span class="bdg m">Measured</span></td><td><span class="v pred" data-p="tasks">≈ 46</span><span class="bdg p">Predicted</span></td></tr>
-                  <tr><th scope="row">Accepted on first review</th><td><span class="v">81%</span><span class="bdg m">Measured</span></td><td><span class="v pred" data-p="accept">≈ 85%</span><span class="bdg p">Predicted</span></td></tr>
-                  <tr><th scope="row">Model usage cost<small>per day</small></th><td><span class="v">$3.40</span><span class="bdg m">Measured</span></td><td><span class="v pred" data-p="cost">≈ $3.25</span><span class="bdg p">Predicted</span></td></tr>
-                  <tr><th scope="row">Compute time<small>CPU-seconds per day</small></th><td><span class="v">5,900</span><span class="bdg m">Measured</span></td><td><span class="v pred" data-p="cpu">≈ 5,782</span><span class="bdg p">Predicted</span></td></tr>
+                  <tr><th scope="row">Tasks completed<small>per day</small></th><td><span class="v">42</span><span class="bdg m">Sample</span></td><td><span class="v pred" data-p="tasks">≈ 46</span><span class="bdg p">Sample forecast</span></td></tr>
+                  <tr><th scope="row">Accepted on first review</th><td><span class="v">81%</span><span class="bdg m">Sample</span></td><td><span class="v pred" data-p="accept">≈ 85%</span><span class="bdg p">Sample forecast</span></td></tr>
+                  <tr><th scope="row">Model usage cost<small>per day</small></th><td><span class="v">$3.40</span><span class="bdg m">Sample</span></td><td><span class="v pred" data-p="cost">≈ $3.25</span><span class="bdg p">Sample forecast</span></td></tr>
+                  <tr><th scope="row">Compute time<small>CPU-seconds per day</small></th><td><span class="v">5,900</span><span class="bdg m">Sample</span></td><td><span class="v pred" data-p="cpu">≈ 5,782</span><span class="bdg p">Sample forecast</span></td></tr>
                 </tbody>
               </table></div>
             </div>
@@ -419,11 +423,11 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
           across the app shows the worker, the queue, approvals waiting and how fresh the usage figures are. Work you accepted
           is shown apart from work marked done and from measured outcomes.</span></li>
         <li><b>Approvals in the app<span class="stt"><span class="mk" aria-hidden="true"></span>Available</span></b><span>Each
-          approval is tied to the request it answers. Requests that can be shown to be done already are closed with the
+          approval is tied to the request it answers. Many requests that can be shown done are closed with the
           evidence. Only the owner decides.</span></li>
         <li><b>Multi-agent projects<span class="stt"><span class="mk" aria-hidden="true"></span>Available</span></b><span>A
-          planner, a tester, an implementer and an adversarial verifier work on a project, each on a different local model. An
-          independent oracle and a differential check test the work, and the owner approves the result. No result from it has
+          planner, a tester, an implementer and an adversarial verifier work on a project, each on a different local model. A
+          separate oracle and a differential check test the work, and the owner approves the result. No result from it has
           been accepted yet.</span></li>
       </ul>
       <p class="fine">Plans and prices are unchanged. <a href="/pricing#today">Where it stands today</a>.</p>
@@ -495,7 +499,7 @@ const CC = {
   Overview: `<h3>Your intelligence at work.</h3><div class="tiles"><div><b>16</b><span>Active agents</span></div><div><b>08</b><span>Objectives</span></div><div><b>24</b><span>Workloads</span></div><div><b>Hybrid</b><span>Compute</span></div></div>
     <div class="rows"><div>Cut delivery costs 10%<em>On track</em></div><div>Launch the spring catalogue<em>Replanned today</em></div><div>Switch fuel supplier<em class="ask">Needs your OK</em></div></div>`,
   Workforce: `<h3>Sixteen agents, five departments.</h3><div class="rows"><div>Operations: route planner<em>Working</em></div><div>Finance: budget analyst<em>Checking</em></div><div>Marketing: campaign writer<em>Drafting</em></div><div>Verification: reviewer<em>Reviewing 3 results</em></div></div>`,
-  Compute: `<h3>The right machine for each job.</h3><div class="rows"><div>Route plan, exact solver<em>CPU</em></div><div>Demand forecast, in parallel<em>GPU</em></div><div>Portfolio test, quantum method<em>QPU, only if it wins</em></div><div>Every answer<em>Verified before you see it</em></div></div>`,
+  Compute: `<h3>The right machine for each job.</h3><div class="rows"><div>Route plan, exact solver<em>CPU</em></div><div>Demand forecast, in parallel<em>GPU</em></div><div>Portfolio test, quantum method<em>QPU, only if it wins</em></div><div>Every supported answer<em>Verified before you see it</em></div></div>`,
   Projects: `<h3>Objectives, broken into work.</h3><div class="rows"><div>Spring catalogue<em>12 of 18 tasks</em></div><div>Warehouse move<em>Scheduled</em></div><div>Quarterly report<em>Draft ready</em></div></div>`,
   Research: `<h3>Questions to work on.</h3><div class="rows"><div>Which supplier mix costs least?<em>Testing 4 options</em></div><div>Best delivery windows<em>Learning weekly</em></div></div>`,
 };
@@ -602,7 +606,7 @@ const AUD = {
   Individuals: ["More than a personal assistant.", "Optimize your schedule, manage your projects and keep a workforce working on your ambitions.", "Build your personal intelligence"],
   Businesses: ["Your operations, planned with you.", "Set the objectives that matter. A workforce plans and re-checks its plans while you run the company; work that continues on its own is in development.", "Connect your organization"],
   Developers: ["Give your software intelligence.", "Call the QISCP API from your own products: send a problem, get back a checked answer and its record.", "Give your software intelligence"],
-  Researchers: ["Compute without the setup.", "Bring hard problems to your own computer: QISC plans the work, checks every answer and keeps a private record of how it was made.", "Set up my research workspace"],
+  Researchers: ["Compute without the setup.", "Bring hard problems to your own computer: QISC plans the work, checks every supported answer and keeps a private record of how it was made.", "Set up my research workspace"],
 };
 const seg = document.querySelector(".seg"), aud = document.getElementById("aud");
 seg.innerHTML = Object.keys(AUD).map((k, i) => `<button role="tab" aria-selected="${i === 0}">${k}</button>`).join("");

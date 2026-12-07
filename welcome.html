@@ -18,13 +18,17 @@ section { min-height: 100svh; }
 .steps li::before { content: counter(s); grid-row: span 2; font: 700 28px "Chakra Petch", sans-serif; color: var(--mute); }
 .steps b { font: 700 21px "Chakra Petch", sans-serif; }
 .steps span { color: var(--mute); font-size: 16px; }
+
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 14px; background: #fff; color: #0b0b0c; font: 600 15px Archivo, sans-serif; border: 2px solid #0b0b0c; }
+.skip:focus { top: 12px; }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="mark" href="/" aria-label="QISCP home"><img src="/brand/qiscp-white.svg" alt="QISCP" width="120" height="36"></a>
 </header>
-<main>
+<main id="main">
   <section>
     <div class="col wide">
       <p class="eyebrow">QISCP</p>
