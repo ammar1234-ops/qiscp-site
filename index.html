@@ -80,6 +80,22 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
 .depts button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #000; }
 .depts button[aria-pressed="true"] span { color: #4a4b50; }
 .chart { margin-top: 30px; }
+.rsi-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.rsi-steps button { position: relative; width: 100%; text-align: left; background: transparent; color: var(--mute); border: 1px solid var(--line); padding: 10px 12px 12px; cursor: pointer; display: grid; gap: 2px; font: 500 14px Archivo, sans-serif; min-height: 44px; }
+.rsi-steps button b { font: 600 15px "Chakra Petch", sans-serif; color: var(--ink); }
+.rsi-steps button span { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+.rsi-steps button span.i { color: #6f7278; }
+.rsi-steps button[aria-current="step"] { border-color: var(--ink); color: var(--ink); }
+.rsi-steps button[aria-current="step"]::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: calc(var(--rsi-p, 0) * 100%); background: var(--red); }
+.hqs.still .rsi-steps { display: none; }
+.rsi-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 28px 0 0; border-top: 1px solid var(--line); }
+.rsi-stats div { padding: 16px 16px 0 0; }
+.rsi-stats div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+.rsi-stats dt { color: var(--mute); font-size: 14px; }
+.rsi-stats dd { margin: 6px 0 0; color: var(--silver); font-size: 15px; }
+.rsi-stats b { font: 700 clamp(28px, 3vw, 40px) "Chakra Petch", sans-serif; color: var(--ink); margin-right: 4px; }
+@media (max-width: 960px) { .rsi-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; } .rsi-stats div:nth-child(3) { padding-left: 0; border-left: 0; } }
+@media (max-width: 600px) { .rsi-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rsi-steps button b { font-size: 14px; } }
 
 /* 4. The power behind it: a sticky stage scrubbing the Blender layers. */
 .layers { display: block; min-height: 340vh; padding: 0; }
@@ -187,7 +203,8 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
 .scene { margin: 0; display: grid; gap: 12px; min-width: 0; }
 .scene canvas { display: block; width: 100%; background: #0b0b0c; border: 1px solid #1e1f23; touch-action: pan-y; }
 .scene .ill { justify-self: start; }
-.hqs canvas { height: clamp(420px, 44vw, 540px); }
+.hqs canvas { height: clamp(480px, 46vw, 560px); }
+.hqs.still canvas { height: 1000px; }
 .gts canvas { height: clamp(300px, 30vw, 380px); }
 .fls canvas { height: clamp(400px, 38vw, 520px); }
 .scene-ctl .btn[aria-disabled="true"] { opacity: 0.4; cursor: default; }
@@ -200,7 +217,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
 .scene-ctl { display: flex; gap: 8px; flex-wrap: wrap; }
 .scene-ctl .btn { min-height: 44px; font-size: 14px; padding: 8px 14px; }
 .scene-ctl .btn[hidden] { display: none; }
-@media (max-width: 600px) { .tcap { font-size: 16px; min-height: 4.4em; } .hqs canvas { height: 440px; } .gts canvas { height: 320px; } .fls canvas { height: 420px; } }
+@media (max-width: 600px) { .tcap { font-size: 16px; min-height: 4.4em; } .hqs canvas { height: 580px; } .hqs.still canvas { height: 2280px; } .gts canvas { height: 320px; } .fls canvas { height: 420px; } }
 @media (prefers-reduced-motion: reduce) { .tc-vis::after { display: none; } }
 
 .skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 14px; background: #fff; color: #0b0b0c; font: 600 15px Archivo, sans-serif; border: 2px solid #0b0b0c; }
@@ -261,12 +278,22 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
     <div class="col wide">
       <p class="eyebrow">Build your autonomous workforce</p>
       <h2>Assemble your intelligence.</h2>
-      <p class="lede">Choose the departments you want. Your organization draws itself below.</p>
+      <p class="lede">Choose the departments you want. Below: how fast the engine computes, how every answer is checked, and how each seat is designed to improve itself.</p>
       <div class="depts" id="depts"></div>
       <div class="chart" id="chart">
         <figure class="scene hqs">
-          <p class="ill">Illustration</p>
-          <canvas role="img" aria-label="Illustration: you set an objective; QISC plans the work and sends it to your departments; each result comes back and is checked before the verified answer goes to you."></canvas>
+          <!-- Every figure drawn on this canvas is set in /brand/hq.js next to its source. Measured: QIS benchmark
+               itinerary_2026-11-29.json (200 problems; QISC exact median 0.357 ms, p95 6.556 ms; CP-SAT median 15.378 ms;
+               annealing 72.894 ms; 200/200 match LetsNavi's independent planner; 600/600 pass qis.verification);
+               hosted API acceptance 29/29 live (SHIP_QISCP_GAP_LEDGER row 38); PROOF 01 155/192 against CP-SAT 175,
+               SCIP 173, HiGHS 172, NOT MET (research/frontier/proof01/results_main.json). Stages 03 and 04 are illustrations. -->
+          <ol class="rsi-steps">
+            <li><button type="button"><b>01 Speed</b><span>Measured</span></button></li>
+            <li><button type="button"><b>02 Checked</b><span>Measured</span></button></li>
+            <li><button type="button"><b>03 Self-improvement</b><span class="i">Illustration</span></button></li>
+            <li><button type="button"><b>04 Many companies</b><span class="i">Illustration</span></button></li>
+          </ol>
+          <canvas role="img" aria-label="Four stages: measured speed, measured checks, and an illustration of the self-improvement loop across many companies."></canvas>
           <p class="hq-empty fine" hidden>Choose at least one department.</p>
           <div class="scene-foot">
             <p class="tcap"><span class="tc-vis" aria-hidden="true"></span><span class="sr" aria-live="polite"></span></p>
@@ -274,7 +301,13 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
           </div>
         </figure>
       </div>
-      <p class="fine">Concept demonstration of the proposed QISCP HQ experience.</p>
+      <dl class="rsi-stats">
+        <div><dt>Tests passed in one full run of the QIS suite</dt><dd><!-- QIS main 19e66dd, one full pytest run of the suite: 2,053 passed in 640 s (7 Dec 2026) --><b>2,053</b> in 640 s</dd></div>
+        <div><dt>Hosted API acceptance checks, live</dt><dd><!-- ~/.qis/directives/SHIP_QISCP_GAP_LEDGER.md row 38; SHIP_QISCP_PATH_TESTS.md row 3: 29/29 --><b>29/29</b> passed</dd></div>
+        <div><dt>Day plans matching an independent planner</dt><dd><!-- benchmarks/results/itinerary_2026-11-29.json: exact agreement_pct 100.0 over 200 instances --><b>200/200</b> matched</dd></div>
+        <div><dt>Jobs run on IQM Garnet quantum hardware</dt><dd><!-- docs/reviews/fourth-review-proposal-2026-12-05.md line 57: 8 jobs, 30 Nov to 3 Dec UTC (~/.qis/iqm/usage.jsonl) --><b>8</b> jobs</dd></div>
+      </dl>
+      <p class="fine">Stages 01 and 02 and the figures above are measured on our own runs. Stages 03 and 04 are illustrations of how the self-improvement loop is designed to work: it is in development and has no results yet.</p>
       <div class="acts"><a class="btn" id="assemble" href="mailto:team@qiscp.com">Assemble your workforce<i class="arr" aria-hidden="true"></i></a></div>
       <p class="fine">Emails your chosen departments to <span>team@qiscp.com</span> and joins early access.</p>
     </div>
