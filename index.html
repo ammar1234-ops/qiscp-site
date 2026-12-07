@@ -18,7 +18,7 @@
 <style>
 /* qiscp.com, chapter two, in black (Ammar, 3 Dec 2026, APR-000190 / IMP-0018): QISCP puts the future into people's hands.
    Obsidian, white, metallic silver; red only where a person is needed. The metal is rendered in Blender: the lattice
-   that opens the page, and the four platform layers that separate as you scroll. */
+   that opens the page, and the four platform layers that separate and rejoin on their own, on a loop (APR-000599). */
 :root { --bg: #000000; --ink: #f5f5f5; --mute: #9c9fa5; --silver: #b9bcc2; --line: #2a2b30; --panel: #111214; --red: #ff3b5c; color-scheme: dark; }
 .eyebrow { text-transform: none; letter-spacing: 0.01em; font-size: 15px; color: var(--silver); }
 h2 { font-size: clamp(42px, 5.8vw, 92px); }
@@ -34,7 +34,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
 .open .lede { color: #c9cbd0; }
 .products-line { font: 600 16px Archivo, sans-serif; color: var(--silver); margin-bottom: 26px; }
 
-/* The command center, floating, then settling flat as you scroll to it. */
+/* The command center, floating: it settles from its tilt and then sways gently by itself while on screen (APR-000599). */
 .center-stage { flex-direction: column; align-items: stretch; gap: 40px; }
 .cc-scene { perspective: 1800px; }
 .cc { width: min(1040px, 100%); margin-inline: auto; background: var(--panel); border: 1px solid #2f3035; font-size: 15px;
@@ -94,9 +94,9 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
 @media (max-width: 960px) { .rsi-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; } .rsi-stats div:nth-child(3) { padding-left: 0; border-left: 0; } }
 @media (max-width: 600px) { .rsi-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rsi-steps button b { font-size: 14px; } }
 
-/* 4. The power behind it: a sticky stage scrubbing the Blender layers. */
-.layers { display: block; min-height: 340vh; padding: 0; }
-.layers .stick { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 3vw;
+/* 4. The power behind it: the Blender layers play by themselves on a loop (APR-000599), so no tall scroll track. */
+.layers { display: block; min-height: 0; padding: 0; }
+.layers .stick { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 3vw;
   padding: 80px max(5vw, 16px, env(safe-area-inset-right, 0px)) 40px max(5vw, 16px, env(safe-area-inset-left, 0px)); }
 .layers canvas { width: 100%; max-height: 82svh; aspect-ratio: 4 / 3; object-fit: contain; }
 .legend { list-style: none; padding: 0; margin: 34px 0 0; display: grid; gap: 4px; }
@@ -602,10 +602,27 @@ else {
 }
 
 // Command Center: a fast, live playthrough of the desktop app's own screens on a sample workspace (/brand/cc.js).
-// It floats tilted and settles flat as you scroll to it.
+// Always running (Ammar, 7 Dec 2026, APR-000599): on wide screens it settles from its tilt by itself and then sways
+// gently (0 to 8 degrees, every 9 s) while on screen; no scroll is needed. Flat on phones and under reduced motion.
 const cc = document.getElementById("cc");
+if (!reduce) {
+  let ccOn = false, rx = 24, ccT = 0, ccLast = 0;
+  const sway = (now) => {
+    if (!ccOn) { ccLast = 0; return; }
+    const dt = ccLast ? Math.min(0.05, (now - ccLast) / 1000) : 1 / 60; ccLast = now; ccT += dt;
+    if (innerWidth > 960) {
+      const target = 4 - 4 * Math.cos((ccT / 9) * Math.PI * 2);   // 0..8 degrees
+      rx += (target - rx) * Math.min(1, dt * 2.2);                  // eases in from the starting tilt
+      cc.style.setProperty("--rx", `${rx.toFixed(2)}deg`); cc.style.setProperty("--sc", `${(1 - (rx / 24) * 0.1).toFixed(4)}`);
+    }
+    requestAnimationFrame(sway);
+  };
+  new IntersectionObserver((e) => { const was = ccOn; ccOn = e[0].isIntersecting; if (ccOn && !was) requestAnimationFrame(sway); }).observe(cc);
+}
 
-// The power behind it: scroll scrubs 72 Blender frames of the platform's layers separating; the legend lights in step.
+// The power behind it: 72 Blender frames of the platform's layers separate and rejoin by themselves, on a loop while on
+// screen (Ammar, 7 Dec 2026, APR-000599; it used to be scrubbed by scroll). The legend lights in step. Under reduced
+// motion the layers show separated, still, with every legend line lit.
 const stack = document.getElementById("stack"), ctx = stack.getContext("2d"), power = document.getElementById("power");
 const legend = [...document.querySelectorAll("#legend li")];
 const frames = [];
@@ -615,9 +632,14 @@ function loadFrames() {
   if (loaded) return; loaded = true;
   for (let i = 0; i < 72; i++) { const im = new Image(); im.decoding = "async"; im.src = frameUrl(i); im.onload = paint; frames[i] = im; }
 }
+// One loop: separate (5 s), hold (2 s), rejoin (3 s), hold (1 s).
+const LOOP = [[5, 0, 1], [2, 1, 1], [3, 1, 0], [1, 0, 0]], LOOP_T = LOOP.reduce((a, [d]) => a + d, 0);
+const easeIO = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+let layT = 0, layOn = false, layLast = 0;
 function progress() {
-  const r = power.getBoundingClientRect();
-  return Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight)));
+  let t = layT % LOOP_T;
+  for (const [d, a, b] of LOOP) { if (t < d) return a + (b - a) * easeIO(t / d); t -= d; }
+  return 0;
 }
 function paint() {
   const p = reduce ? 1 : progress(), i = Math.round(p * 71);
@@ -625,14 +647,13 @@ function paint() {
   if (im && im.complete && im.naturalWidth) { ctx.clearRect(0, 0, 1280, 960); ctx.drawImage(im, 0, 0, 1280, 960); shown = i; }
   legend.forEach((li, k) => li.classList.toggle("on", reduce || p >= k * 0.22));
 }
+function layLoop(now) {
+  if (!layOn) { layLast = 0; return; }
+  layT += layLast ? Math.min(0.05, (now - layLast) / 1000) : 0; layLast = now;
+  paint(); requestAnimationFrame(layLoop);
+}
 new IntersectionObserver((e) => { if (e[0].isIntersecting) { loadFrames(); paint(); } }, { rootMargin: "120% 0px" }).observe(power);
-addEventListener("scroll", () => {
-  paint();
-  if (!reduce && innerWidth > 960) {
-    const r = cc.getBoundingClientRect(), t = Math.max(0, Math.min(1, 1 - (r.top - innerHeight * 0.18) / (innerHeight * 0.7)));
-    cc.style.setProperty("--rx", `${24 * (1 - t)}deg`); cc.style.setProperty("--sc", `${0.9 + 0.1 * t}`);
-  }
-}, { passive: true });
+if (!reduce) new IntersectionObserver((e) => { const was = layOn; layOn = e[0].isIntersecting; if (layOn && !was) requestAnimationFrame(layLoop); }).observe(power);
 
 // Assemble your intelligence: chosen departments draw an organization; the button carries them to an email.
 const DEPTS = [["Engineering", "Development and testing", ["Builder", "Tester"]], ["Operations", "Planning and scheduling", ["Planner", "Scheduler"]],
