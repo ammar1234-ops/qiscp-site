@@ -188,6 +188,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
 .scene .ill { justify-self: start; }
 .hqs canvas { height: clamp(420px, 44vw, 540px); }
 .gts canvas { height: clamp(300px, 30vw, 380px); }
+.fls canvas { height: clamp(400px, 38vw, 520px); }
 .scene-ctl .btn[aria-disabled="true"] { opacity: 0.4; cursor: default; }
 .scene-foot { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 20px; }
 .tcap { margin: 0; min-height: 2.9em; font: 500 18px/1.45 Archivo, sans-serif; color: var(--ink); flex: 1 1 20em; }
@@ -198,7 +199,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
 .scene-ctl { display: flex; gap: 8px; flex-wrap: wrap; }
 .scene-ctl .btn { min-height: 44px; font-size: 14px; padding: 8px 14px; }
 .scene-ctl .btn[hidden] { display: none; }
-@media (max-width: 600px) { .tcap { font-size: 16px; min-height: 4.4em; } .hqs canvas { height: 440px; } .gts canvas { height: 320px; } }
+@media (max-width: 600px) { .tcap { font-size: 16px; min-height: 4.4em; } .hqs canvas { height: 440px; } .gts canvas { height: 320px; } .fls canvas { height: 420px; } }
 @media (prefers-reduced-motion: reduce) { .tc-vis::after { display: none; } }
 
 .skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 14px; background: #fff; color: #0b0b0c; font: 600 15px Archivo, sans-serif; border: 2px solid #0b0b0c; }
@@ -296,9 +297,14 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
 
   <section id="flow">
     <div class="how">
-      <video id="flowv" class="autoplay" muted playsinline loop preload="none" poster="/media/how/flow-poster.jpg" aria-label="An objective drops into the workforce; QISC routes the work to CPU, GPU and QPU; a checked answer comes back to the objective">
-        <source src="/media/how/flow.webm" type="video/webm"><source src="/media/how/flow.mp4" type="video/mp4">
-      </video>
+      <figure class="scene fls" id="flowscene">
+        <p class="ill">Illustration</p>
+        <canvas role="img" aria-label="Illustration: an objective drops into the workforce; QISC routes the work to CPU and GPU, or to the QPU when the problem needs it; a checked answer comes back to the objective"></canvas>
+        <div class="scene-foot">
+          <p class="tcap"><span class="tc-vis" aria-hidden="true"></span><span class="sr" aria-live="polite"></span></p>
+          <div class="scene-ctl"><button class="btn ghost fl-pause" type="button" aria-pressed="false">Pause</button><button class="btn ghost hap-toggle" type="button" aria-pressed="true" hidden>Vibration on</button></div>
+        </div>
+      </figure>
       <div>
         <p class="eyebrow">Then it goes to work</p>
         <h2 style="font-size: clamp(36px, 4.2vw, 64px)">One objective. Every layer moves.</h2>
@@ -647,30 +653,11 @@ seg.addEventListener("click", (e) => {
 });
 showAud("Individuals");
 
-// How it works: the Blender chapters play only while on screen, and their captions follow the video's time.
-const synced = (v, items) => {
-  const tick = () => {
-    const t = v.currentTime;
-    let k = -1;
-    items.forEach((el, i) => { if (t >= +el.dataset.t) k = i; });
-    items.forEach((el, i) => el.classList.toggle("on", i === k));
-    if (!v.paused) requestAnimationFrame(tick);
-  };
-  v.addEventListener("play", tick);
-  v.addEventListener("seeked", tick);
-};
-synced(document.getElementById("flowv"), [...document.querySelectorAll("#flowsteps li")]);
-if (!reduce) {
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    const v = e.target;
-    if (e.isIntersecting) { if (v.preload === "none") { v.preload = "auto"; v.load(); } v.play().catch(() => {}); }
-    else v.pause();
-  }), { threshold: 0.35 });
-  document.querySelectorAll("video.autoplay").forEach((v) => io.observe(v));
-}
+// How it works and the approval gate are live scenes now (/brand/flow.js, /brand/gate.js); they light their own steps.
 </script>
 <script type="module" src="/brand/pitch.js"></script>
 <script type="module" src="/brand/hq.js"></script>
 <script type="module" src="/brand/gate.js"></script>
+<script type="module" src="/brand/flow.js"></script>
 </body>
 </html>

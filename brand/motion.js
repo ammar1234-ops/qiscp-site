@@ -42,7 +42,7 @@ export function hapticToggles() {
 // A typed caption bound to an element shaped like:
 //   <p class="tcap"><span class="tc-vis" aria-hidden="true"></span><span class="sr" aria-live="polite"></span></p>
 // Driven from the scene's own frame loop: call step(dt) each frame, say(text) when the scene moves on.
-export function typedCaption(el, { cps = 42, erase = 110 } = {}) {
+export function typedCaption(el, { cps = 56, erase = 160 } = {}) {
   const vis = el.querySelector(".tc-vis"), sr = el.querySelector(".sr");
   const still = reducedMotion();
   let shown = "", target = "", n = 0, mode = "idle"; // idle | erase | type | hold
