@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="/brand/site.css">
 <link rel="stylesheet" href="/brand/pitch.css">
 <link rel="stylesheet" href="/brand/caps.css">
+<link rel="stylesheet" href="/brand/cc.css">
 <style>
 /* qiscp.com, chapter two, in black (Ammar, 3 Dec 2026, APR-000190 / IMP-0018): QISCP puts the future into people's hands.
    Obsidian, white, metallic silver; red only where a person is needed. The metal is rendered in Blender: the lattice
@@ -55,10 +56,6 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
 .tiles div { border: 1px solid #2a2b30; padding: 14px; display: grid; gap: 2px; }
 .tiles b { font: 700 clamp(28px, 3vw, 40px) "Chakra Petch", sans-serif; }
 .tiles span { color: var(--mute); font-size: 13px; }
-.rows { display: grid; }
-.rows div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; border-bottom: 1px solid #1e1f22; padding: 10px 0; }
-.rows em { font-style: normal; color: var(--mute); }
-.rows em.ask { color: var(--red); font-weight: 600; }
 .concept { font-size: 13px; color: var(--mute); text-align: center; }
 
 /* 2. Asking versus operating. */
@@ -253,15 +250,25 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
       <h2>Your intelligence at work.</h2>
     </div>
     <div class="cc-scene">
-      <div class="cc" id="cc" role="group" aria-label="QISCP Command Center, an illustrative product concept">
-        <div class="cc-bar"><b>QISCP</b> Command Center<span class="ill">Illustration</span><i title="Working"></i></div>
+      <div class="cc" id="cc" role="region" aria-label="QISCP Command Center: a fast playthrough of the desktop app's own screens, on a sample workspace">
+        <div class="cc-bar"><b>QISCP</b><span class="cc-ttl">Command Center</span><span class="ill">Sample workspace</span><i class="cc-dot" title="Playing"></i></div>
+        <div class="cc-strip" aria-hidden="true"></div>
         <div class="cc-body">
-          <div class="cc-nav" role="tablist" aria-label="Command Center views"></div>
-          <div class="cc-main" id="cc-main" aria-live="polite"></div>
+          <div class="cc-nav" role="tablist" aria-label="Command Center screens"></div>
+          <div class="cc-main" id="cc-main" role="tabpanel"></div>
         </div>
+        <div class="cc-prog" aria-hidden="true"><i></i></div>
       </div>
     </div>
-    <p class="concept">Illustrative product concept, with sample figures. Choose a view to look around.</p>
+    <div class="scene-foot cc-foot">
+      <p class="tcap cc-ty"><span class="tc-vis" aria-hidden="true"></span><span class="sr" aria-live="polite"></span></p>
+      <div class="scene-ctl"><button class="btn ghost cc-pause" type="button" aria-pressed="false">Pause</button><button class="btn ghost hap-toggle" type="button" aria-pressed="true" hidden>Vibration on</button></div>
+    </div>
+    <p class="concept">A fast playthrough of the QISCP desktop app's own screens, on an invented sample workspace. Every name and number in it is a sample, not a measurement. It plays by itself; hover, tap or focus to hold it, then open an agent, expand a task or approve the request. Downloads are not open yet.</p>
+    <figure class="cc-shot">
+      <img src="/media/cc/qiscp-projects.jpg" width="1440" height="810" loading="lazy" decoding="async" alt="A real screen of the QISCP desktop app: Projects, with the sidebar of every screen, the project tabs Gift box design, Launch campaign and Delivery rounds, a To do, Doing and Done board of four tasks with hours, assignees, due dates and dependencies, the critical task marked, and a timeline of hours of work.">
+      <figcaption><span class="ill">Real screen</span>The Projects screen of the QISCP desktop app, captured on our own machine with an invented demo workspace. The header's readings are hidden.</figcaption>
+    </figure>
   </section>
 
   <section id="asking">
@@ -594,24 +601,9 @@ else {
   hero.play().catch(() => {});
 }
 
-// Command Center (illustrative product concept, sample figures). It floats tilted and settles flat as you scroll to it.
-const CC = {
-  Overview: `<h3>Your intelligence at work.</h3><div class="tiles"><div><b>16</b><span>Active agents</span></div><div><b>08</b><span>Objectives</span></div><div><b>24</b><span>Workloads</span></div><div><b>Hybrid</b><span>Compute</span></div></div>
-    <div class="rows"><div>Cut delivery costs 10%<em>On track</em></div><div>Launch the spring catalogue<em>Replanned today</em></div><div>Switch fuel supplier<em class="ask">Needs your OK</em></div></div>`,
-  Workforce: `<h3>Sixteen agents, five departments.</h3><div class="rows"><div>Operations: route planner<em>Working</em></div><div>Finance: budget analyst<em>Checking</em></div><div>Marketing: campaign writer<em>Drafting</em></div><div>Verification: reviewer<em>Reviewing 3 results</em></div></div>`,
-  Compute: `<h3>The right machine for each job.</h3><div class="rows"><div>Route plan, exact solver<em>CPU</em></div><div>Demand forecast, in parallel<em>GPU</em></div><div>Portfolio test, quantum method<em>QPU, only if it wins</em></div><div>Every supported answer<em>Verified before you see it</em></div></div>`,
-  Projects: `<h3>Objectives, broken into work.</h3><div class="rows"><div>Spring catalogue<em>12 of 18 tasks</em></div><div>Warehouse move<em>Scheduled</em></div><div>Quarterly report<em>Draft ready</em></div></div>`,
-  Research: `<h3>Questions to work on.</h3><div class="rows"><div>Which supplier mix costs least?<em>Testing 4 options</em></div><div>Best delivery windows<em>Learning weekly</em></div></div>`,
-};
-const ccNav = document.querySelector(".cc-nav"), ccMain = document.getElementById("cc-main"), cc = document.getElementById("cc");
-ccNav.innerHTML = Object.keys(CC).map((k, i) => `<button role="tab" aria-selected="${i === 0}">${k}</button>`).join("");
-ccMain.innerHTML = CC.Overview;
-ccNav.addEventListener("click", (e) => {
-  const b = e.target.closest("button"); if (!b) return;
-  haptic(8);
-  ccNav.querySelectorAll("button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
-  ccMain.innerHTML = CC[b.textContent];
-});
+// Command Center: a fast, live playthrough of the desktop app's own screens on a sample workspace (/brand/cc.js).
+// It floats tilted and settles flat as you scroll to it.
+const cc = document.getElementById("cc");
 
 // The power behind it: scroll scrubs 72 Blender frames of the platform's layers separating; the legend lights in step.
 const stack = document.getElementById("stack"), ctx = stack.getContext("2d"), power = document.getElementById("power");
@@ -724,5 +716,6 @@ showAud("Individuals");
 <script type="module" src="/brand/gate.js"></script>
 <script type="module" src="/brand/flow.js"></script>
 <script type="module" src="/brand/caps.js"></script>
+<script type="module" src="/brand/cc.js"></script>
 </body>
 </html>
