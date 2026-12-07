@@ -187,6 +187,8 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
 .scene canvas { display: block; width: 100%; background: #0b0b0c; border: 1px solid #1e1f23; touch-action: pan-y; }
 .scene .ill { justify-self: start; }
 .hqs canvas { height: clamp(420px, 44vw, 540px); }
+.gts canvas { height: clamp(300px, 30vw, 380px); }
+.scene-ctl .btn[aria-disabled="true"] { opacity: 0.4; cursor: default; }
 .scene-foot { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 20px; }
 .tcap { margin: 0; min-height: 2.9em; font: 500 18px/1.45 Archivo, sans-serif; color: var(--ink); flex: 1 1 20em; }
 .tc-vis::after { content: ""; display: inline-block; width: 2px; height: 1.05em; margin-left: 3px; vertical-align: -0.15em; background: var(--red); animation: caret 1.05s steps(1) infinite; }
@@ -196,7 +198,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
 .scene-ctl { display: flex; gap: 8px; flex-wrap: wrap; }
 .scene-ctl .btn { min-height: 44px; font-size: 14px; padding: 8px 14px; }
 .scene-ctl .btn[hidden] { display: none; }
-@media (max-width: 600px) { .tcap { font-size: 16px; min-height: 4.4em; } .hqs canvas { height: 440px; } }
+@media (max-width: 600px) { .tcap { font-size: 16px; min-height: 4.4em; } .hqs canvas { height: 440px; } .gts canvas { height: 320px; } }
 @media (prefers-reduced-motion: reduce) { .tc-vis::after { display: none; } }
 
 .skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 14px; background: #fff; color: #0b0b0c; font: 600 15px Archivo, sans-serif; border: 2px solid #0b0b0c; }
@@ -424,9 +426,14 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
       <p class="eyebrow">You hold the keys</p>
       <h2>It asks before anything that matters.</h2>
       <div class="wide-render">
-        <video id="guardv" class="autoplay" muted playsinline loop preload="none" poster="/media/how/guard-poster.jpg" aria-label="A task stops at an approval gate, passes once approved, and a new block joins the linked record">
-          <source src="/media/how/guard.webm" type="video/webm"><source src="/media/how/guard.mp4" type="video/mp4">
-        </video>
+        <figure class="scene gts" id="gate">
+          <p class="ill">Illustration</p>
+          <canvas role="img" aria-label="Illustration: an action from your workforce stops at an approval gate and waits for your yes, passes once you approve, and a new block joins the record."></canvas>
+          <div class="scene-foot">
+            <p class="tcap"><span class="tc-vis" aria-hidden="true"></span><span class="sr" aria-live="polite"></span></p>
+            <div class="scene-ctl"><button class="btn gt-approve" type="button" aria-disabled="true">Approve</button><button class="btn ghost gt-pause" type="button" aria-pressed="false">Pause</button><button class="btn ghost hap-toggle" type="button" aria-pressed="true" hidden>Vibration on</button></div>
+          </div>
+        </figure>
         <div class="gate-cues" id="gatecues">
           <div data-t="1.1"><b>It waits for you</b><span>Actions taken through the app wait for your yes.</span></div>
           <div data-t="2.8"><b>You approve</b><span>One click in your inbox.</span></div>
@@ -653,7 +660,6 @@ const synced = (v, items) => {
   v.addEventListener("seeked", tick);
 };
 synced(document.getElementById("flowv"), [...document.querySelectorAll("#flowsteps li")]);
-synced(document.getElementById("guardv"), [...document.querySelectorAll("#gatecues div")]);
 if (!reduce) {
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     const v = e.target;
@@ -665,5 +671,6 @@ if (!reduce) {
 </script>
 <script type="module" src="/brand/pitch.js"></script>
 <script type="module" src="/brand/hq.js"></script>
+<script type="module" src="/brand/gate.js"></script>
 </body>
 </html>
