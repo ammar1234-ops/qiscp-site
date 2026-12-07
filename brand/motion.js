@@ -8,7 +8,7 @@
 // Haptics: a short navigator.vibrate tick on taps of interactive controls only. Feature-detected, touch screens only
 // (Android Chrome; iPhone Safari has no vibrate), off under reduced motion, and an on/off switch (.hap-toggle) that is
 // only shown where it can do something. The choice is kept in this browser.
-import { reducedMotion } from "./kit.js";
+import { reducedMotion } from "./kit.js?v=20261207b";
 
 const KEY = "qiscp.haptics";
 const coarse = () => matchMedia("(pointer: coarse)").matches;

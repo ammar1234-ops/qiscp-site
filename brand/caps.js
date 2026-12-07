@@ -6,8 +6,8 @@
 // Same language as "How QISC thinks" and the week: dark stage, white and metal, red only for an active pathway and the
 // verified moment. Drawn live in Canvas 2D (brand/kit.js). On qiscp.com (Ammar, 7 Dec 2026, APR-000573) it sits on the
 // home page as "What QISCP can do"; typed captions and haptics come from the site's one helper, brand/motion.js.
-import { C, clamp, lerp, ease, fitCanvas, onScreenLoop, check, cross, verifiedBadge, mark, tag, reducedMotion } from "./kit.js";
-import { tick, doubleTick, hapticToggles, typedCaption } from "./motion.js";
+import { C, clamp, lerp, ease, fitCanvas, onScreenLoop, check, cross, verifiedBadge, mark, tag, reducedMotion } from "./kit.js?v=20261207b";
+import { tick, doubleTick, hapticToggles, typedCaption } from "./motion.js?v=20261207b";
 
 export const CAPS = [
   ["Personal Data Center", "Turn your computer into a private environment for models, databases, agents, software and computational jobs."],
