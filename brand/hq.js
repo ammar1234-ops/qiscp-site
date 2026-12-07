@@ -2,7 +2,9 @@
 // QISC core, in the style of qisct.com's "How QISC thinks". You set an objective at the top; QISC plans; work flows out
 // along pathways that light red to each department and its two seats; results flow back and are checked at the core's
 // check ring; only then does the verified answer go to you. It loops while on screen, re-forms when you change the
-// departments, and holds on hover, on a tap, or with Pause. Under reduced motion it is one finished still.
+// departments, and the drawing holds on hover, on a tap, or with Pause. The typed captions never pause (Ammar, 7 Dec 2026,
+// APR-000578/579): while the drawing holds they keep typing and cycling through the section's sentences. Under reduced
+// motion it is one finished still with the full sentences.
 // An illustration only: no figures, no timings that stand for anything real.
 import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, check, verifiedBadge, mark, tag, reducedMotion } from "./kit.js";
 import { typedCaption, haptic, hapticToggles } from "./motion.js";
@@ -191,7 +193,7 @@ function start(chart) {
   }
 
   // ---- control ------------------------------------------------------------------------------------------------------
-  let t = 0, userPaused = false, hover = false, tapUntil = 0, capOn = -1, sayAfter = 0;
+  let t = 0, userPaused = false, hover = false, tapUntil = 0, capOn = -1, sayAfter = 0, capDwell = 0;
   const paused = () => userPaused || hover || tapUntil > performance.now();
   const view = fitCanvas(cv, (s) => { layout(s.w, s.h); if (still) paintStill(); });
   function paintStill() { if (!T) return; draw(T.got + 1, 2.3); cap.set(CAPS().join(" ")); }
@@ -225,12 +227,19 @@ function start(chart) {
   onScreenLoop(fig, (dt, now) => {
     const p = paused();
     if (p !== held) { held = p; fig.classList.toggle("held", p); }
-    if (p) return;                   // the last frame stays on screen
-    glide(dt); t += dt; sayAfter -= dt;
-    if (T && t >= T.end) { t = 0; firstPass = false; }
-    const k = phase(t);
-    if (k !== capOn && sayAfter <= 0) { capOn = k; cap.say(CAPS()[k], { announce: firstPass }); }
+    sayAfter -= dt; capDwell += dt;
+    if (!p) {                        // while held, the last frame stays on screen
+      glide(dt); t += dt;
+      if (T && t >= T.end) { t = 0; firstPass = false; }
+      const k = phase(t);
+      if (k !== capOn && sayAfter <= 0) { capOn = k; capDwell = 0; cap.say(CAPS()[k], { announce: firstPass }); }
+    } else if (sayAfter <= 0) {
+      // The text never pauses: while the drawing holds, the caption keeps cycling through the section's sentences
+      // (typed, held, erased, next). Not announced again, so a screen reader hears each sentence once.
+      const list = CAPS(), cur = list[capOn] || "";
+      if (capOn < 0 || capDwell >= cur.length / 56 + cur.length / 160 + 2.6) { capOn = (capOn + 1) % list.length; capDwell = 0; cap.say(list[capOn], { announce: false }); }
+    }
     cap.step(dt);
-    draw(t, now);
+    if (!p) draw(t, now);
   });
 }
