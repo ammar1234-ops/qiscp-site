@@ -19,6 +19,8 @@ export function haptic(pattern = 8) {
   if (!canVibrate() || !hapticsOn()) return;
   try { navigator.vibrate(pattern); } catch { /* no-op: some browsers refuse without a gesture */ }
 }
+export const tick = () => haptic(8);                 // a tap, a select, a step
+export const doubleTick = () => haptic([8, 60, 8]);  // "opened" and "verified"
 
 // Wire every .hap-toggle on the page: hidden where vibration is unavailable, all switches kept in step.
 export function hapticToggles() {

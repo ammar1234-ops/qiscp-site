@@ -1,0 +1,47 @@
+/* What QISCP can do (qiscp.com home page; the tile border is lifted to #2a2c31 so the dark tiles read on the black page): twelve boxes, 4 x 3 (3 x 4, then 2 x 6 on narrow screens). Dark tiles in the language of
+   "How QISC thinks"; the page's own type. Colours come from the page (--ink --mute --line --panel --bg). */
+.cp-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 36px 0 14px; }
+.cp-head p { margin: 0; font-size: 14px; color: var(--mute, #6b6e74); }
+.cp-ctl { display: flex; gap: 8px; }
+.cp-ctl .btn { min-height: 44px; padding: 0 16px; font-size: 15px; }
+.cp-ctl .btn[hidden] { display: none; }   /* the vibration switch only where the device can vibrate */
+.cp-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.cp-grid li { display: flex; }
+.cp-box { position: relative; flex: 1; display: grid; grid-template-rows: auto auto auto; align-content: start; gap: 8px; text-align: left;
+  padding: 12px 12px 16px; background: #0b0b0c; color: #c9cbd3; border: 1.5px solid #2a2c31; cursor: pointer; font: inherit; overflow: hidden;
+  transition: border-color 0.2s ease, color 0.2s ease; }
+.cp-box:hover { border-color: #6e7178; }
+.cp-box:focus-visible { outline: 3px solid var(--ink, #0b0b0c); outline-offset: 3px; }
+.cp-box canvas { opacity: 0.5; transition: opacity 0.25s ease; }
+.cp-box.on canvas, .cp-box:hover canvas, .cp-box:focus-visible canvas { opacity: 1; }
+.cp-box.on { border-color: #f4f4f4; color: #f4f4f4; }
+.still .cp-box canvas { opacity: 1; }
+.cp-n { font: 700 13px "Chakra Petch", sans-serif; color: #a3a5aa; letter-spacing: 0.04em; }
+.cp-box canvas { display: block; width: 100%; aspect-ratio: 200 / 120; }
+.cp-t { font: 700 17px/1.2 "Chakra Petch", sans-serif; color: inherit; }
+.cp-d { display: none; font-size: 14px; line-height: 1.45; color: #c9cbd3; }
+.cp-pg { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: transparent; }
+.cp-pg i { display: block; height: 100%; background: #f4f4f4; transform-origin: left; transform: scaleX(0); }
+.cp-note-s { font-size: 14px; color: var(--mute, #6b6e74); margin-top: 14px; max-width: 52em; }
+@media (max-width: 980px) { .cp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .cp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } .cp-box { padding: 10px 10px 13px; gap: 6px; } .cp-t { font-size: 15px; } }
+
+/* The opened box: a modal dialog with a larger vignette and the plain explanation. */
+.cp-dlg { width: min(720px, calc(100vw - 32px)); max-height: calc(100svh - 32px); padding: 0; border: 0; background: #0b0b0c; color: #f4f4f4; overflow: auto; }
+.cp-dlg::backdrop { background: rgba(11, 11, 12, 0.6); }
+.cp-dlg > div { padding: clamp(16px, 3vw, 28px); display: grid; gap: 14px; }
+.cp-dtop { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.cp-dn { font: 700 15px "Chakra Petch", sans-serif; color: #a3a5aa; }
+.cp-dlg h3 { font: 700 clamp(26px, 4vw, 38px)/1.05 "Chakra Petch", sans-serif; margin: 0; color: #f4f4f4; }
+.cp-dlg canvas { display: block; width: 100%; aspect-ratio: 200 / 120; }
+.cp-dt { font-size: 18px; line-height: 1.5; color: #c9cbd3; margin: 0; }
+.cp-note { font-size: 15px; color: #f4f4f4; border-left: 2px solid #f4f4f4; padding-left: 12px; margin: 0; }
+.cp-tag { font: 600 11px Archivo, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #a3a5aa; border: 1px solid #3a3c42; padding: 4px 8px; }
+.cp-close { min-height: 44px; padding: 0 18px; font: 600 15px Archivo, sans-serif; background: #f4f4f4; color: #0b0b0c; border: 0; cursor: pointer; justify-self: start; }
+.cp-close:focus-visible { outline: 3px solid #f4f4f4; outline-offset: 3px; }
+
+/* Reduced motion: no autoplay; a still grid with every box's words showing. */
+.still .cp-d { display: block; }
+.still .cp-pause, .still .cp-auto, .still .cp-ty { display: none; }
+.cp-ty { margin: 0 0 10px; }
+@media (prefers-reduced-motion: reduce) { .cp-box, .cp-box canvas { transition: none; opacity: 1; } .cp-d { display: block; } .cp-pause, .cp-auto { display: none; } }

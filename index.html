@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/brand/site.css">
 <link rel="stylesheet" href="/brand/pitch.css">
+<link rel="stylesheet" href="/brand/caps.css">
 <style>
 /* qiscp.com, chapter two, in black (Ammar, 3 Dec 2026, APR-000190 / IMP-0018): QISCP puts the future into people's hands.
    Obsidian, white, metallic silver; red only where a person is needed. The metal is rendered in Blender: the lattice
@@ -405,6 +406,32 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
     </div>
   </section>
 
+  <!-- What QISCP can do: the twelve capabilities (Ammar, 7 Dec 2026, APR-000573). Drawn by /brand/caps.js. -->
+  <section id="caps" aria-labelledby="caps-h">
+    <div class="col wide" style="width: min(1240px, 100%)">
+      <p class="eyebrow">Illustration of what QISCP can do</p>
+      <h2 id="caps-h">What QISCP can do</h2>
+      <p class="lede">The grid plays through all twelve, one at a time. Open any box to see it larger, with the plain explanation.</p>
+      <div class="cp-head">
+        <p>Illustration.<span class="cp-auto"> Plays by itself; opening a box, focusing one or Pause holds it.</span></p>
+        <div class="cp-ctl"><button class="btn ghost cp-pause" type="button" aria-pressed="false">Pause</button><button class="btn ghost hap-toggle" type="button" aria-pressed="true" hidden>Vibration on</button></div>
+      </div>
+      <p class="tcap cp-ty"><span class="tc-vis" aria-hidden="true"></span><span class="sr" aria-live="off"></span></p>
+      <ul class="cp-grid" aria-label="QISCP capabilities"></ul>
+      <p class="cp-note-s">Illustrations of each capability, drawn to explain it; they are not recordings of runs. Quantum hardware runs only when a problem needs it, within the plan's monthly quantum allowance.</p>
+      <dialog class="cp-dlg" aria-labelledby="cp-dh">
+        <div>
+          <div class="cp-dtop"><span class="cp-dn"></span><span class="cp-tag">Illustration</span></div>
+          <h3 id="cp-dh"></h3>
+          <canvas aria-hidden="true"></canvas>
+          <p class="cp-dt"></p>
+          <p class="cp-note" hidden></p>
+          <button class="cp-close" type="button">Close</button>
+        </div>
+      </dialog>
+    </div>
+  </section>
+
   <section class="pv-white" id="core-render">
     <div class="pv-wide corev">
       <div>
@@ -663,5 +690,6 @@ showAud("Individuals");
 <script type="module" src="/brand/hq.js"></script>
 <script type="module" src="/brand/gate.js"></script>
 <script type="module" src="/brand/flow.js"></script>
+<script type="module" src="/brand/caps.js"></script>
 </body>
 </html>
