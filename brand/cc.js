@@ -96,7 +96,7 @@ const SCENES = [
         <div class="cw-node c${id === "1" ? 1 : id === "4" ? 3 : 2}" data-node="${id}" data-done="${w[3]}"><button type="button" class="cw-nb" aria-expanded="false" aria-controls="cw-node-${id}">
           <b>#${id} ${esc(t)}</b><span data-seq="${nodeSeq(w)}"></span><span class="cw-tick" data-at="${w[3]}" aria-hidden="true"></span></button>
           <small>${deps.length ? `after #${deps.join(", #")}` : "starts first"} · author <b>${esc(a)}</b></small>
-          <div class="cw-more" id="cw-node-${id}" hidden><span>Reviewer <b>${esc(r)}</b> on <b>gemma4:e4b</b> · up to N rounds</span>
+          <div class="cw-more" id="cw-node-${id}" hidden><span>Reviewer <b>${esc(r)}</b> on <b>gemma4:e4b</b> · up to 4 rounds</span>
             <span>Round 1: check passed on qwen3.5:2b · review: <b>approve</b></span>
             <span>Verification: <b>passed</b>, 48 generated inputs, 0 disagreements with the independent oracle ${SAMPLE}</span></div></div>`).join("")}</div>
       <p class="cw-ver"><span class="cw-vt" aria-hidden="true"></span><span>Verifier: <b data-count="2.3|7|0|4|0">0</b> of 4 tasks accepted · reviews by local models are opinions, not your review</span></p>` },
