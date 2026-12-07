@@ -34,11 +34,15 @@ const turn = document.getElementById("pv-turn");
 if (turn) {
   const cv = turn.querySelector("canvas"), cx = cv.getContext("2d"), base = turn.dataset.frames, imgs = [];
   let count = 0, f = 0, vis = false, drag = null, last = 0;
+  // Twelve rendered frames a turn: neighbouring frames are cross-faded so the turn reads as smooth motion (preview).
   const draw = () => {
-    const im = imgs[((Math.round(f) % count) + count) % count];
-    if (!im || !im.complete || !im.naturalWidth) return;
-    if (cv.width !== im.naturalWidth) { cv.width = im.naturalWidth; cv.height = im.naturalHeight; }
-    cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(im, 0, 0); turn.classList.add("live");
+    const at = (i) => imgs[((i % count) + count) % count], i0 = Math.floor(f), mix = f - i0;
+    const a = at(i0), b = at(i0 + 1);
+    if (!a || !a.complete || !a.naturalWidth) return;
+    if (cv.width !== a.naturalWidth) { cv.width = a.naturalWidth; cv.height = a.naturalHeight; }
+    cx.globalAlpha = 1; cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(a, 0, 0);
+    if (mix > 0.01 && b && b.complete && b.naturalWidth) { cx.globalAlpha = mix; cx.drawImage(b, 0, 0); cx.globalAlpha = 1; }
+    turn.classList.add("live");
   };
   const load = () => fetch(`${base}frames.json`).then((r) => (r.ok ? r.json() : null)).then((j) => {
     if (!j || !j.count) return;
