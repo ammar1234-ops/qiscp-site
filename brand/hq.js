@@ -12,8 +12,8 @@
 // button, and hover or a tap never holds the drawing; the typed captions keep typing and cycling (APR-000578/579). The
 // step buttons and the department choice jump to a stage, which plays on from there. Under reduced motion (the
 // visitor's own OS setting) all four stages are drawn once, finished, with the full sentences as text.
-import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, check, cross, verifiedBadge, reducedMotion } from "./kit.js?v=20261207b";
-import { typedCaption, haptic, hapticToggles } from "./motion.js?v=20261207b";
+import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, check, cross, verifiedBadge, reducedMotion } from "./kit.js?v=20261212a";
+import { typedCaption, haptic, hapticToggles } from "./motion.js?v=20261212a";
 
 // ---- MEASURED DATA -------------------------------------------------------------------------------------------------
 // Source: quant-intelligence-systems benchmarks/results/itinerary_2026-11-29.json (commit a31092f), written by

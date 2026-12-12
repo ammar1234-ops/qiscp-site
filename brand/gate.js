@@ -4,8 +4,8 @@
 // your behalf after a pause, as an illustration; the Approve button lets the visitor do it. Always running (Ammar,
 // 7 Dec 2026, APR-000599): no Pause button, and hover or a tap never holds it. Reduced motion (the visitor's own OS
 // setting) shows one still of the action waiting at the gate.
-import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, check, verifiedBadge, mark, tag, reducedMotion } from "./kit.js?v=20261207b";
-import { typedCaption, haptic, hapticToggles } from "./motion.js?v=20261207b";
+import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, check, verifiedBadge, mark, tag, reducedMotion } from "./kit.js?v=20261212a";
+import { typedCaption, haptic, hapticToggles } from "./motion.js?v=20261212a";
 
 const fig = document.getElementById("gate");
 if (fig) start(fig);

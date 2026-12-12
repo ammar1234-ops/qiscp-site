@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QISCP · How it works</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="How QISCP works, step by step: one objective moving through your workforce, QISC and the computing beneath it, QISC Optimize, what QISCP can do, and what we built this week.">
+<link rel="icon" href="/brand/mark.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/brand/mark-white.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/brand/site.css?v=20261212a">
+<link rel="stylesheet" href="/brand/pitch.css?v=20261212a">
+<link rel="stylesheet" href="/brand/caps.css?v=20261212a">
+<link rel="stylesheet" href="/brand/cc.css?v=20261212a">
+<style>
+/* qiscp.com, chapter two, in black (Ammar, 3 Dec 2026, APR-000190 / IMP-0018): QISCP puts the future into people's hands.
+   Obsidian, white, metallic silver; red only where a person is needed. The metal is rendered in Blender: the lattice
+   that opens the page, and the four platform layers that separate and rejoin on their own, on a loop (APR-000599). */
+:root { --bg: #000000; --ink: #f5f5f5; --mute: #9c9fa5; --silver: #b9bcc2; --line: #2a2b30; --panel: #111214; --red: #ff3b5c; color-scheme: dark; }
+.eyebrow { text-transform: none; letter-spacing: 0.01em; font-size: 15px; color: var(--silver); }
+h2 { font-size: clamp(42px, 5.8vw, 92px); }
+
+/* 1. Opening: the Blender lattice, full bleed; the promise bottom-left. */
+.open { min-height: 100svh; align-items: flex-end; padding-bottom: clamp(56px, 9vh, 110px); overflow: hidden; }
+.open video, .open .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; z-index: 0; }
+.open video { opacity: 0; transition: opacity 0.6s ease; }
+.open video.playing { opacity: 1; }
+.open::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.72) 38%, rgba(0, 0, 0, 0) 70%); z-index: 0; }
+.open .col { position: relative; z-index: 1; width: min(720px, 100%); }
+.open h1 { font-size: clamp(40px, 8.4vw, 138px); }
+.open .lede { color: #c9cbd0; }
+.products-line { font: 600 16px Archivo, sans-serif; color: var(--silver); margin-bottom: 26px; }
+
+/* The command center, floating: it settles from its tilt and then sways gently by itself while on screen (APR-000599). */
+.center-stage { flex-direction: column; align-items: stretch; gap: 40px; }
+.cc-scene { perspective: 1800px; }
+.cc { width: min(1040px, 100%); margin-inline: auto; background: var(--panel); border: 1px solid #2f3035; font-size: 15px;
+  transform: rotateX(var(--rx, 24deg)) scale(var(--sc, 0.9)); transform-origin: 50% 0; box-shadow: 0 60px 160px rgba(185, 188, 194, 0.08); }
+.cc-bar { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid #26272b; color: var(--mute); font-size: 14px; }
+.cc-bar b { color: var(--ink); font: 700 15px "Chakra Petch", sans-serif; }
+.ill { display: inline-block; border: 1px solid var(--mute); padding: 2px 8px; font: 600 11px Archivo, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+.cc-bar .ill { margin-left: auto; }
+.gantt .ill, #chart .ill { justify-self: start; margin-bottom: 4px; }
+.cc-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); margin-left: 10px; box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.08); }
+.cc-body { display: grid; grid-template-columns: 180px minmax(0, 1fr); min-height: 380px; }
+.cc-nav { border-right: 1px solid #26272b; padding: 12px 8px; display: grid; align-content: start; gap: 2px; }
+.cc-nav button { text-align: left; background: none; border: 0; color: var(--mute); font: 500 15px Archivo, sans-serif; padding: 10px 12px; cursor: pointer; }
+.cc-nav button:hover { color: var(--ink); }
+.cc-nav button[aria-selected="true"] { color: #000; background: var(--ink); }
+.cc-main { padding: 26px; display: grid; gap: 18px; align-content: start; }
+.cc-main h3 { font-size: clamp(24px, 2.4vw, 34px); letter-spacing: -0.01em; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.tiles div { border: 1px solid #2a2b30; padding: 14px; display: grid; gap: 2px; }
+.tiles b { font: 700 clamp(28px, 3vw, 40px) "Chakra Petch", sans-serif; }
+.tiles span { color: var(--mute); font-size: 13px; }
+.concept { font-size: 13px; color: var(--mute); text-align: center; }
+
+/* 2. Asking versus operating. */
+.versus { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 56px; border-top: 1px solid var(--line); }
+.versus div { padding: 30px 30px 0 0; }
+.versus div + div { padding-left: 30px; border-left: 1px solid var(--line); }
+.versus small { font-size: 15px; color: var(--mute); }
+.versus b { display: block; font: 700 clamp(28px, 3vw, 44px)/1.05 "Chakra Petch", sans-serif; margin: 14px 0 12px; }
+.versus span { color: var(--mute); font-size: 18px; }
+.versus .us b { color: var(--ink); }
+.versus .them b { color: #5d5f64; }
+
+/* 3. Assemble your intelligence. */
+.depts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 40px; }
+.depts button { text-align: left; background: transparent; color: var(--ink); border: 1.5px solid var(--line); padding: 16px; cursor: pointer; display: grid; gap: 4px; transition: background 0.2s, border-color 0.2s; }
+.depts button:hover { border-color: var(--silver); }
+.depts button b { font: 700 19px "Chakra Petch", sans-serif; }
+.depts button span { color: var(--mute); font-size: 14px; }
+.depts button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #000; }
+.depts button[aria-pressed="true"] span { color: #4a4b50; }
+.chart { margin-top: 30px; }
+.rsi-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.rsi-steps button { position: relative; width: 100%; text-align: left; background: transparent; color: var(--mute); border: 1px solid var(--line); padding: 10px 12px 12px; cursor: pointer; display: grid; gap: 2px; font: 500 14px Archivo, sans-serif; min-height: 44px; }
+.rsi-steps button b { font: 600 15px "Chakra Petch", sans-serif; color: var(--ink); }
+.rsi-steps button span { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+.rsi-steps button span.i { color: #6f7278; }
+.rsi-steps button[aria-current="step"] { border-color: var(--ink); color: var(--ink); }
+.rsi-steps button[aria-current="step"]::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: calc(var(--rsi-p, 0) * 100%); background: var(--red); }
+.hqs.still .rsi-steps { display: none; }
+.rsi-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 28px 0 0; border-top: 1px solid var(--line); }
+.rsi-stats div { padding: 16px 16px 0 0; }
+.rsi-stats div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+.rsi-stats dt { color: var(--mute); font-size: 14px; }
+.rsi-stats dd { margin: 6px 0 0; color: var(--silver); font-size: 15px; }
+.rsi-stats b { font: 700 clamp(28px, 3vw, 40px) "Chakra Petch", sans-serif; color: var(--ink); margin-right: 4px; }
+@media (max-width: 960px) { .rsi-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; } .rsi-stats div:nth-child(3) { padding-left: 0; border-left: 0; } }
+@media (max-width: 600px) { .rsi-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rsi-steps button b { font-size: 14px; } }
+
+/* 4. The power behind it: the Blender layers play by themselves on a loop (APR-000599), so no tall scroll track. */
+.layers { display: block; min-height: 0; padding: 0; }
+.layers .stick { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 3vw;
+  padding: 80px max(5vw, 16px, env(safe-area-inset-right, 0px)) 40px max(5vw, 16px, env(safe-area-inset-left, 0px)); }
+.layers canvas { width: 100%; max-height: 82svh; aspect-ratio: 4 / 3; object-fit: contain; }
+.legend { list-style: none; padding: 0; margin: 34px 0 0; display: grid; gap: 4px; }
+.legend li { padding: 14px 0 14px 18px; border-left: 2px solid var(--line); opacity: 0.35; transition: opacity 0.4s, border-color 0.4s; }
+.legend li.on { opacity: 1; border-color: var(--ink); }
+.legend b { display: block; font: 700 21px/1.2 "Chakra Petch", sans-serif; }
+.legend span { color: var(--mute); font-size: 15px; }
+.legend li.goal b::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--red); margin-right: 10px; vertical-align: 2px; }
+
+/* 5. Four ways in. */
+.products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 56px; border-top: 1.5px solid var(--ink); width: 100%; }
+.products > div { padding: 28px 24px 0 0; display: grid; gap: 12px; align-content: start; }
+.products > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+.products h3 { font-size: clamp(24px, 2.2vw, 32px); }
+.products .lead { font-weight: 600; font-size: 18px; }
+.products p { color: var(--mute); font-size: 16px; }
+.products .btn { justify-self: start; margin-top: 10px; white-space: normal; text-align: left; min-height: 48px; padding: 10px 16px; font-size: 15px; }
+.dev { display: inline-block; font-size: 13px; color: var(--silver); border: 1px solid var(--line); padding: 4px 8px; justify-self: start; }
+
+/* Watch it replan. */
+.gantt { display: grid; gap: 8px; margin-top: 26px; }
+.gantt .row { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 12px; align-items: center; font-size: 15px; }
+.gantt .lane { position: relative; height: 30px; background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), var(--line) calc(20% - 1px) 20%); border-left: 1px solid var(--line); }
+.gantt .bar { position: absolute; top: 4px; bottom: 4px; background: var(--ink); color: #000; font-size: 12px; font-weight: 600; padding: 0 6px; display: flex; align-items: center; overflow: hidden; white-space: nowrap;
+  transition: left 0.7s cubic-bezier(.2, .7, .2, 1), width 0.7s cubic-bezier(.2, .7, .2, 1); }
+.gantt .bar.late { background: var(--red); color: #fff; }
+.gantt .axis { display: grid; grid-template-columns: 7.5em repeat(5, minmax(0, 1fr)); gap: 0 12px; color: var(--mute); font-size: 13px; }
+.events { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.events .btn { min-height: 46px; font-size: 15px; }
+.log { margin-top: 16px; color: var(--silver); min-height: 3em; font-size: 18px; }
+
+/* Intelligence for everyone. */
+.aud h3 { font-size: clamp(34px, 4vw, 60px); margin-top: 36px; }
+.aud p { color: var(--mute); margin-top: 16px; max-width: 34em; font-size: 20px; }
+
+@media (max-width: 1100px) {
+  .products { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  .products > div:nth-child(3) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 960px) {
+  .open::after { background: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0.75) 45%, rgba(0, 0, 0, 0.15) 100%); }
+  .open video, .open .poster { object-position: 78% 30%; }
+  .versus { grid-template-columns: minmax(0, 1fr); }
+  .versus div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 30px; }
+  .depts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .layers .stick { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 10px; }
+  .layers canvas { max-height: 44svh; order: -1; }
+  .legend { margin-top: 10px; }
+  .legend li { padding-block: 8px; }
+  .cc { transform: none; }
+}
+@media (max-width: 600px) {
+  .cc-body { grid-template-columns: minmax(0, 1fr); }
+  .cc-nav { display: flex; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid #26272b; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .depts, .products { grid-template-columns: minmax(0, 1fr); }
+  .products > div + div { padding-left: 0; border-left: 0; }
+  .legend b { font-size: 17px; }
+  .legend span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .layers { min-height: 0; }
+  .layers .stick { position: static; height: auto; }
+  .legend li { opacity: 1; }
+  .cc { transform: none; }
+}
+
+/* How it works (Ammar, 4 Dec 2026, APR-000340/349: more animation, 3D renderings).
+   Blender chapters play only while on screen. */
+.how { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 4vw; align-items: center; width: min(1240px, 100%); }
+.how video, .wide-render video { width: 100%; height: auto; display: block; background: #000; }
+.steps { list-style: none; padding: 0; margin: 30px 0 0; display: grid; gap: 2px; counter-reset: st; }
+.steps li { counter-increment: st; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 2px 10px; padding: 12px 0 12px 16px; border-left: 2px solid var(--line); opacity: 0.38; transition: opacity 0.35s, border-color 0.35s; }
+.steps li::before { content: counter(st); font: 700 18px "Chakra Petch", sans-serif; color: var(--mute); grid-row: span 2; }
+.steps li.on { opacity: 1; border-color: var(--ink); }
+.steps li.on.red { border-color: var(--red); }
+.steps b { font: 700 19px/1.25 "Chakra Petch", sans-serif; }
+.steps span { color: var(--mute); font-size: 15px; }
+.wide-render { width: min(1240px, 100%); margin-top: 40px; position: relative; }
+.gate-cues { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1.5px solid var(--ink); margin-top: 18px; }
+.gate-cues div { padding: 18px 18px 0 0; opacity: 0.38; transition: opacity 0.35s; }
+.gate-cues div + div { padding-left: 18px; border-left: 1px solid var(--line); }
+.gate-cues div.on { opacity: 1; }
+.gate-cues b { display: block; font: 700 21px "Chakra Petch", sans-serif; margin-bottom: 6px; }
+.gate-cues span { color: var(--mute); font-size: 15px; }
+.gate-cues div:first-child b::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--red); margin-right: 10px; vertical-align: 2px; }
+@media (max-width: 960px) {
+  .how { grid-template-columns: minmax(0, 1fr); }
+  .gate-cues { grid-template-columns: minmax(0, 1fr); }
+  .gate-cues div + div { padding-left: 0; border-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .steps li, .gate-cues div { opacity: 1; } }
+
+/* New in the app (Ammar, 7 Dec 2026, APR-000544/545): this week's features, marked Available as the pricing page marks
+   states (a text label plus a filled square, never colour alone), with the download status kept as it is. */
+.list .stt { display: flex; align-items: center; gap: 8px; margin-top: 8px; font: 600 12px Archivo, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+.list .stt .mk { flex: none; width: 10px; height: 10px; background: var(--ink); }
+
+/* Live scenes (preview, 6 Dec 2026): drawn in code with /brand/kit.js in the language of qisct.com's "How QISC thinks",
+   labelled Illustration, with typed captions (real text for screen readers in .sr), always running and never paused (APR-000599). */
+.scene { margin: 0; display: grid; gap: 12px; min-width: 0; }
+.scene canvas { display: block; width: 100%; background: #0b0b0c; border: 1px solid #1e1f23; touch-action: pan-y; }
+.scene .ill { justify-self: start; }
+.hqs canvas { height: clamp(480px, 46vw, 560px); }
+.hqs.still canvas { height: 1000px; }
+.gts canvas { height: clamp(300px, 30vw, 380px); }
+.fls canvas { height: clamp(400px, 38vw, 520px); }
+.scene-ctl .btn[aria-disabled="true"] { opacity: 0.4; cursor: default; }
+.scene-foot { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 20px; }
+.tcap { margin: 0; min-height: 2.9em; font: 500 18px/1.45 Archivo, sans-serif; color: var(--ink); flex: 1 1 20em; }
+.tc-vis::after { content: ""; display: inline-block; width: 2px; height: 1.05em; margin-left: 3px; vertical-align: -0.15em; background: var(--red); animation: caret 1.05s steps(1) infinite; }
+.tcap.typing .tc-vis::after { animation: none; }
+@keyframes caret { 50% { opacity: 0; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.scene-ctl { display: flex; gap: 8px; flex-wrap: wrap; }
+.scene-ctl .btn { min-height: 44px; font-size: 14px; padding: 8px 14px; }
+.scene-ctl .btn[hidden] { display: none; }
+@media (max-width: 600px) { .tcap { font-size: 16px; min-height: 4.4em; } .hqs canvas { height: 580px; } .hqs.still canvas { height: 2280px; } .gts canvas { height: 320px; } .fls canvas { height: 420px; } }
+@media (prefers-reduced-motion: reduce) { .tc-vis::after { display: none; } }
+
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 14px; background: #fff; color: #0b0b0c; font: 600 15px Archivo, sans-serif; border: 2px solid #0b0b0c; }
+.skip:focus { top: 12px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header class="top">
+  <a class="mark" href="/" aria-label="QISCP home"><img src="/brand/qiscp-white.svg" alt="QISCP" width="120" height="36"></a>
+  <nav aria-label="Sections"><a href="/how">How it works</a><a href="/#platform">Platform</a><a href="/#hq">HQ</a><a href="/pricing">Pricing</a><a href="https://qisct.com">QISCT</a></nav>
+  <a class="btn small" href="/pricing">See plans<i class="arr" aria-hidden="true"></i></a>
+</header>
+
+<main id="top">
+  <section class="center" id="how-top" style="min-height: 60svh">
+    <div class="col wide">
+      <p class="eyebrow">How it works</p>
+      <h1 style="font-size: clamp(48px, 7vw, 112px)">One objective, all the way down and back.</h1>
+      <p class="lede">The walkthrough behind the QISCP home page: how an objective moves through your workforce, QISC and the computing beneath it, how you set what matters more, what QISCP can do, and what we built this week.</p>
+    </div>
+  </section>
+
+  <section id="flow">
+    <div class="how">
+      <figure class="scene fls" id="flowscene">
+        <p class="ill">Illustration</p>
+        <canvas role="img" aria-label="Illustration: an objective drops into the workforce; QISC routes the work to CPU and GPU, or to the QPU when the problem needs it; a checked answer comes back to the objective"></canvas>
+        <div class="scene-foot">
+          <p class="tcap"><span class="tc-vis" aria-hidden="true"></span><span class="sr" aria-live="polite"></span></p>
+        </div>
+      </figure>
+      <div>
+        <p class="eyebrow">Then it goes to work</p>
+        <h2 style="font-size: clamp(36px, 4.2vw, 64px)">One objective. Every layer moves.</h2>
+        <ol class="steps" id="flowsteps">
+          <li class="red" data-t="0"><b>You set an objective</b><span>What you want done, with your limits.</span></li>
+          <li data-t="0.9"><b>Your workforce takes it</b><span>The agents suited to it plan the work.</span></li>
+          <li data-t="2.1"><b>QISC routes it</b><span>Each supported problem goes to an exact or proven solver.</span></li>
+          <li data-t="3.1"><b>Computing runs it</b><span>CPU and GPU, or quantum hardware when the problem needs it, within a monthly quantum allowance.</span></li>
+          <li data-t="4.3"><b>A checked answer comes back</b><span>Re-checked against your rules, with its record.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="stackflow">
+    <div class="pv-wide">
+      <p class="pv-label">Illustration of the design</p>
+      <h2 style="font-size: clamp(36px, 4.2vw, 64px); max-width: 16ch">Tasks go down. Checked answers come up.</h2>
+      <p class="lede">Your objective becomes tasks for your workforce. QISC turns each task into maths and sends it to the computing that suits it. Answers to supported problems are re-checked on their way back up, before you see them.</p>
+      <div class="stk" role="img" aria-label="Four layers stacked: Objectives, Workforce, QISC, and CPU, GPU and QPU at the base. Square tasks travel down the left side; round checked answers travel up the right side.">
+        <div class="stk-ch dn" aria-hidden="true"><i></i><i></i><i></i></div>
+        <ol class="stk-l">
+          <li class="goal"><b>Objectives</b><span>What you want done, and the limits it must keep.</span></li>
+          <li><b>Workforce</b><span>Agents plan the work and break it into tasks.</span></li>
+          <li class="qisc"><b>QISC</b><span>Models each task as maths, picks the method and re-checks supported answers.</span></li>
+          <li><b>CPU · GPU · QPU</b><span>CPU and GPU run most work. Quantum hardware runs automatically when a problem needs it, within a monthly quantum allowance; otherwise QISC uses the classical answer.</span></li>
+        </ol>
+        <div class="stk-ch up" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <p class="stk-key"><span>Left: tasks, on their way down</span><span>Right: checked answers, on their way up</span></p>
+    </div>
+  </section>
+
+  <section id="optimize">
+    <div class="pv-wide">
+      <p class="pv-label">Design prototype, sample figures</p>
+      <h2 style="font-size: clamp(36px, 4.2vw, 64px); max-width: 15ch">QISC Optimize. You choose what matters more.</h2>
+      <p class="lede">Weigh performance against computational cost, choose where the work may run, and compare what your HQ measures today with what QISC predicts. A prediction stays a prediction until the work is done and verified.</p>
+      <div class="opt" id="pv-opt" role="group" aria-label="QISC Optimize, a design prototype with sample figures">
+        <div class="opt-bar"><b>QISCP</b> QISC Optimize<em>Design prototype · sample figures</em></div>
+        <div class="opt-body">
+          <p class="opt-banner"><b>Forecasts are never shown as savings; improvements count only after execution and verification.</b></p>
+          <div class="opt-grid">
+            <div>
+              <h3>Optimization objectives</h3>
+              <label class="sl" for="pv-perf">Performance <small>quality, productivity and completion speed</small></label>
+              <div class="opt-range"><input id="pv-perf" type="range" min="0" max="100" step="1" value="70" aria-describedby="pv-sum"><output for="pv-perf" id="pv-perf-v">70%</output></div>
+              <label class="sl" for="pv-cost">Computational cost <small>model usage, energy and compute efficiency</small></label>
+              <div class="opt-range"><input id="pv-cost" type="range" min="0" max="100" step="1" value="30" aria-describedby="pv-sum"><output for="pv-cost" id="pv-cost-v">30%</output></div>
+              <p class="opt-sum" id="pv-sum" role="status" aria-live="polite">Performance 70%, computational cost 30% (always 100% together).</p>
+              <fieldset><legend>Computational mode</legend>
+                <label class="mode"><input type="radio" name="pv-mode" value="auto" checked><b>Auto</b><small>QISC selects the appropriate backend.</small></label>
+                <label class="mode"><input type="radio" name="pv-mode" value="local"><b>Local only</b><small>No external computation.</small></label>
+                <label class="mode"><input type="radio" name="pv-mode" value="classical"><b>Classical</b><small>Approved CPU, GPU and classical services.</small></label>
+                <label class="mode"><input type="radio" name="pv-mode" value="hybrid" aria-describedby="pv-hybrid"><b>Hybrid</b><small>Classical and eligible quantum workloads: <em id="pv-hybrid">quantum hardware runs when needed, within a monthly quantum allowance; otherwise QISC uses the classical answer</em>.</small></label>
+              </fieldset>
+            </div>
+            <div>
+              <h3>Current HQ and optimized HQ</h3>
+              <div class="opt-wrap"><table>
+                <caption class="pv-note" style="caption-side: top; text-align: left; margin: 0 0 10px"><b>Illustration: sample figures, not measurements.</b> Every number in this table is a sample. The forecast column moves with your choices.</caption>
+                <thead><tr><th scope="col">Metric</th><th scope="col">Current HQ</th><th scope="col">Optimized HQ</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Tasks completed<small>per day</small></th><td><span class="v">42</span><span class="bdg m">Sample</span></td><td><span class="v pred" data-p="tasks">≈ 46</span><span class="bdg p">Sample forecast</span></td></tr>
+                  <tr><th scope="row">Accepted on first review</th><td><span class="v">81%</span><span class="bdg m">Sample</span></td><td><span class="v pred" data-p="accept">≈ 85%</span><span class="bdg p">Sample forecast</span></td></tr>
+                  <tr><th scope="row">Model usage cost<small>per day</small></th><td><span class="v">$3.40</span><span class="bdg m">Sample</span></td><td><span class="v pred" data-p="cost">≈ $3.25</span><span class="bdg p">Sample forecast</span></td></tr>
+                  <tr><th scope="row">Compute time<small>CPU-seconds per day</small></th><td><span class="v">5,900</span><span class="bdg m">Sample</span></td><td><span class="v pred" data-p="cpu">≈ 5,782</span><span class="bdg p">Sample forecast</span></td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </div>
+          <p class="opt-foot">In the app today, QISC Optimize observes only: it shows what your HQ measures, and its optimized column stays empty until the solver is built and verified.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="caps" aria-labelledby="caps-h">
+    <div class="col wide" style="width: min(1240px, 100%)">
+      <p class="eyebrow">Illustration of what QISCP can do</p>
+      <h2 id="caps-h">What QISCP can do</h2>
+      <p class="lede">The grid plays through all twelve, one at a time. Open any box to see it larger, with the plain explanation.</p>
+      <div class="cp-head">
+        <p>Illustration.<span class="cp-auto"> Plays by itself and never stops; open any box to see it larger.</span></p>
+      </div>
+      <p class="tcap cp-ty"><span class="tc-vis" aria-hidden="true"></span><span class="sr" aria-live="off"></span></p>
+      <ul class="cp-grid" aria-label="QISCP capabilities"></ul>
+      <p class="cp-note-s">Illustrations of each capability, drawn to explain it; they are not recordings of runs. Quantum hardware runs only when a problem needs it, within the plan's monthly quantum allowance.</p>
+      <dialog class="cp-dlg" aria-labelledby="cp-dh">
+        <div>
+          <div class="cp-dtop"><span class="cp-dn"></span><span class="cp-tag">Illustration</span></div>
+          <h3 id="cp-dh"></h3>
+          <canvas aria-hidden="true"></canvas>
+          <p class="cp-dt"></p>
+          <p class="cp-note" hidden></p>
+          <button class="cp-close" type="button">Close</button>
+        </div>
+      </dialog>
+    </div>
+  </section>
+
+  <section id="new">
+    <div class="col wide" style="width: min(1240px, 100%)">
+      <p class="eyebrow">New in the app, 6 to 7 December 2026</p>
+      <h2 style="font-size: clamp(36px, 4.2vw, 64px)">What we built this week.</h2>
+      <p class="lede">These are built and working in the QISCP desktop app. Downloads are not open yet, so you can't install it
+        yet; we show it on our own machine.</p>
+      <ul class="list" aria-label="New in the app">
+        <li><b>Customer workspaces<span class="stt"><span class="mk" aria-hidden="true"></span>Available</span></b><span>Each
+          workspace is kept apart, with its own store and its own secrets. Setting one up creates the workspace, then an agent
+          that is tested with a real call to a local model, then your first objective.</span></li>
+        <li><b>One health view<span class="stt"><span class="mk" aria-hidden="true"></span>Available</span></b><span>One view
+          across the app shows the worker, the queue, approvals waiting and how fresh the usage figures are. Work you accepted
+          is shown apart from work marked done and from measured outcomes.</span></li>
+        <li><b>Approvals in the app<span class="stt"><span class="mk" aria-hidden="true"></span>Available</span></b><span>Each
+          approval is tied to the request it answers. Many requests that can be shown done are closed with the
+          evidence. Only the owner decides.</span></li>
+        <li><b>Multi-agent projects<span class="stt"><span class="mk" aria-hidden="true"></span>Available</span></b><span>A
+          planner, a tester, an implementer and an adversarial verifier work on a project, each on a different local model. A
+          separate oracle and a differential check test the work, and the owner approves the result. No result from it has
+          been accepted yet.</span></li>
+      </ul>
+      <p class="fine">Plans and prices are unchanged. <a href="/pricing#today">Where it stands today</a>.</p>
+    </div>
+  </section>
+
+  <section class="center" id="how-end" style="min-height: 60svh">
+    <div class="col wide">
+      <h2>Ready when you are.</h2>
+      <div class="acts"><a class="btn" href="/pricing">See plans and pricing<i class="arr" aria-hidden="true"></i></a><a class="btn ghost" href="/">Back to QISCP</a></div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div>
+    <img src="/brand/qiscp-white.svg" alt="QISCP" width="200" height="60">
+    <p>Powered by QISC.</p>
+    <p class="fine">A QISCT company. © 2026 QISCP. <a href="/pricing">Pricing</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
+  </div>
+  <div>
+    <p class="eyebrow">Chapter one</p>
+    <a class="btn ghost" href="https://qisct.com">Discover the next era at QISCT<i class="arr" aria-hidden="true"></i></a>
+    <p class="fine"><button class="btn ghost small hap-toggle" type="button" aria-pressed="true" hidden>Vibration on</button></p>
+  </div>
+</footer>
+<script type="module" src="/brand/pitch.js?v=20261212a"></script>
+<script type="module" src="/brand/flow.js?v=20261212a"></script>
+<script type="module" src="/brand/caps.js?v=20261212a"></script>
+</body>
+</html>

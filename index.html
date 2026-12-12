@@ -11,10 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="/brand/site.css?v=20261207b">
-<link rel="stylesheet" href="/brand/pitch.css?v=20261207b">
-<link rel="stylesheet" href="/brand/caps.css?v=20261207b">
-<link rel="stylesheet" href="/brand/cc.css?v=20261207b">
+<link rel="stylesheet" href="/brand/site.css?v=20261212a">
+<link rel="stylesheet" href="/brand/pitch.css?v=20261212a">
+<link rel="stylesheet" href="/brand/caps.css?v=20261212a">
+<link rel="stylesheet" href="/brand/cc.css?v=20261212a">
 <style>
 /* qiscp.com, chapter two, in black (Ammar, 3 Dec 2026, APR-000190 / IMP-0018): QISCP puts the future into people's hands.
    Obsidian, white, metallic silver; red only where a person is needed. The metal is rendered in Blender: the lattice
@@ -225,7 +225,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
 <a class="skip" href="#top">Skip to content</a>
 <header class="top">
   <a class="mark" href="#top" aria-label="QISCP home"><img src="/brand/qiscp-white.svg" alt="QISCP" width="120" height="36"></a>
-  <nav aria-label="Sections"><a href="#platform">Platform</a><a href="#hq">HQ</a><a href="/pricing">Pricing</a><a href="https://qisct.com">QISCT</a></nav>
+  <nav aria-label="Sections"><a href="/how">How it works</a><a href="#platform">Platform</a><a href="#hq">HQ</a><a href="/pricing">Pricing</a><a href="https://qisct.com">QISCT</a></nav>
   <a class="btn small" href="/pricing">See plans<i class="arr" aria-hidden="true"></i></a>
 </header>
 
@@ -262,7 +262,6 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
     </div>
     <div class="scene-foot cc-foot">
       <p class="tcap cc-ty"><span class="tc-vis" aria-hidden="true"></span><span class="sr" aria-live="polite"></span></p>
-      <div class="scene-ctl"><button class="btn ghost hap-toggle" type="button" aria-pressed="true" hidden>Vibration on</button></div>
     </div>
     <p class="concept">A fast playthrough of the QISCP desktop app's own screens, on an invented sample workspace. Every name and number in it is a sample, not a measurement. It plays by itself and never stops; switch screens, open an agent, expand a task or approve the request while it runs. Downloads are not open yet.</p>
     <figure class="cc-shot">
@@ -304,7 +303,6 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
           <p class="hq-empty fine" hidden>Choose at least one department.</p>
           <div class="scene-foot">
             <p class="tcap"><span class="tc-vis" aria-hidden="true"></span><span class="sr" aria-live="polite"></span></p>
-            <div class="scene-ctl"><button class="btn ghost hap-toggle" type="button" aria-pressed="true" hidden>Vibration on</button></div>
           </div>
         </figure>
       </div>
@@ -336,92 +334,8 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
     </div>
   </section>
 
-  <section id="flow">
-    <div class="how">
-      <figure class="scene fls" id="flowscene">
-        <p class="ill">Illustration</p>
-        <canvas role="img" aria-label="Illustration: an objective drops into the workforce; QISC routes the work to CPU and GPU, or to the QPU when the problem needs it; a checked answer comes back to the objective"></canvas>
-        <div class="scene-foot">
-          <p class="tcap"><span class="tc-vis" aria-hidden="true"></span><span class="sr" aria-live="polite"></span></p>
-          <div class="scene-ctl"><button class="btn ghost hap-toggle" type="button" aria-pressed="true" hidden>Vibration on</button></div>
-        </div>
-      </figure>
-      <div>
-        <p class="eyebrow">Then it goes to work</p>
-        <h2 style="font-size: clamp(36px, 4.2vw, 64px)">One objective. Every layer moves.</h2>
-        <ol class="steps" id="flowsteps">
-          <li class="red" data-t="0"><b>You set an objective</b><span>What you want done, with your limits.</span></li>
-          <li data-t="0.9"><b>Your workforce takes it</b><span>The agents suited to it plan the work.</span></li>
-          <li data-t="2.1"><b>QISC routes it</b><span>Each supported problem goes to an exact or proven solver.</span></li>
-          <li data-t="3.1"><b>Computing runs it</b><span>CPU and GPU, or quantum hardware when the problem needs it, within a monthly quantum allowance.</span></li>
-          <li data-t="4.3"><b>A checked answer comes back</b><span>Re-checked against your rules, with its record.</span></li>
-        </ol>
-      </div>
-    </div>
-  </section>
 
-  <section class="pv-white" id="stackflow">
-    <div class="pv-wide">
-      <p class="pv-label">Illustration of the design</p>
-      <h2 style="font-size: clamp(36px, 4.2vw, 64px); max-width: 16ch">Tasks go down. Checked answers come up.</h2>
-      <p class="lede">Your objective becomes tasks for your workforce. QISC turns each task into maths and sends it to the computing that suits it. Answers to supported problems are re-checked on their way back up, before you see them.</p>
-      <div class="stk" role="img" aria-label="Four layers stacked: Objectives, Workforce, QISC, and CPU, GPU and QPU at the base. Square tasks travel down the left side; round checked answers travel up the right side.">
-        <div class="stk-ch dn" aria-hidden="true"><i></i><i></i><i></i></div>
-        <ol class="stk-l">
-          <li class="goal"><b>Objectives</b><span>What you want done, and the limits it must keep.</span></li>
-          <li><b>Workforce</b><span>Agents plan the work and break it into tasks.</span></li>
-          <li class="qisc"><b>QISC</b><span>Models each task as maths, picks the method and re-checks supported answers.</span></li>
-          <li><b>CPU · GPU · QPU</b><span>CPU and GPU run most work. Quantum hardware runs automatically when a problem needs it, within a monthly quantum allowance; otherwise QISC uses the classical answer.</span></li>
-        </ol>
-        <div class="stk-ch up" aria-hidden="true"><i></i><i></i><i></i></div>
-      </div>
-      <p class="stk-key"><span>Left: tasks, on their way down</span><span>Right: checked answers, on their way up</span></p>
-    </div>
-  </section>
 
-  <section class="pv-white" id="optimize">
-    <div class="pv-wide">
-      <p class="pv-label">Design prototype, sample figures</p>
-      <h2 style="font-size: clamp(36px, 4.2vw, 64px); max-width: 15ch">QISC Optimize. You choose what matters more.</h2>
-      <p class="lede">Weigh performance against computational cost, choose where the work may run, and compare what your HQ measures today with what QISC predicts. A prediction stays a prediction until the work is done and verified.</p>
-      <div class="opt" id="pv-opt" role="group" aria-label="QISC Optimize, a design prototype with sample figures">
-        <div class="opt-bar"><b>QISCP</b> QISC Optimize<em>Design prototype · sample figures</em></div>
-        <div class="opt-body">
-          <p class="opt-banner"><b>Forecasts are never shown as savings; improvements count only after execution and verification.</b></p>
-          <div class="opt-grid">
-            <div>
-              <h3>Optimization objectives</h3>
-              <label class="sl" for="pv-perf">Performance <small>quality, productivity and completion speed</small></label>
-              <div class="opt-range"><input id="pv-perf" type="range" min="0" max="100" step="1" value="70" aria-describedby="pv-sum"><output for="pv-perf" id="pv-perf-v">70%</output></div>
-              <label class="sl" for="pv-cost">Computational cost <small>model usage, energy and compute efficiency</small></label>
-              <div class="opt-range"><input id="pv-cost" type="range" min="0" max="100" step="1" value="30" aria-describedby="pv-sum"><output for="pv-cost" id="pv-cost-v">30%</output></div>
-              <p class="opt-sum" id="pv-sum" role="status" aria-live="polite">Performance 70%, computational cost 30% (always 100% together).</p>
-              <fieldset><legend>Computational mode</legend>
-                <label class="mode"><input type="radio" name="pv-mode" value="auto" checked><b>Auto</b><small>QISC selects the appropriate backend.</small></label>
-                <label class="mode"><input type="radio" name="pv-mode" value="local"><b>Local only</b><small>No external computation.</small></label>
-                <label class="mode"><input type="radio" name="pv-mode" value="classical"><b>Classical</b><small>Approved CPU, GPU and classical services.</small></label>
-                <label class="mode"><input type="radio" name="pv-mode" value="hybrid" aria-describedby="pv-hybrid"><b>Hybrid</b><small>Classical and eligible quantum workloads: <em id="pv-hybrid">quantum hardware runs when needed, within a monthly quantum allowance; otherwise QISC uses the classical answer</em>.</small></label>
-              </fieldset>
-            </div>
-            <div>
-              <h3>Current HQ and optimized HQ</h3>
-              <div class="opt-wrap"><table>
-                <caption class="pv-note" style="caption-side: top; text-align: left; margin: 0 0 10px"><b>Illustration: sample figures, not measurements.</b> Every number in this table is a sample. The forecast column moves with your choices.</caption>
-                <thead><tr><th scope="col">Metric</th><th scope="col">Current HQ</th><th scope="col">Optimized HQ</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">Tasks completed<small>per day</small></th><td><span class="v">42</span><span class="bdg m">Sample</span></td><td><span class="v pred" data-p="tasks">≈ 46</span><span class="bdg p">Sample forecast</span></td></tr>
-                  <tr><th scope="row">Accepted on first review</th><td><span class="v">81%</span><span class="bdg m">Sample</span></td><td><span class="v pred" data-p="accept">≈ 85%</span><span class="bdg p">Sample forecast</span></td></tr>
-                  <tr><th scope="row">Model usage cost<small>per day</small></th><td><span class="v">$3.40</span><span class="bdg m">Sample</span></td><td><span class="v pred" data-p="cost">≈ $3.25</span><span class="bdg p">Sample forecast</span></td></tr>
-                  <tr><th scope="row">Compute time<small>CPU-seconds per day</small></th><td><span class="v">5,900</span><span class="bdg m">Sample</span></td><td><span class="v pred" data-p="cpu">≈ 5,782</span><span class="bdg p">Sample forecast</span></td></tr>
-                </tbody>
-              </table></div>
-            </div>
-          </div>
-          <p class="opt-foot">In the app today, QISC Optimize observes only: it shows what your HQ measures, and its optimized column stays empty until the solver is built and verified.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section id="platform">
     <div class="col wide" style="width: min(1240px, 100%)">
@@ -443,36 +357,13 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
           <a class="btn ghost" href="mailto:team@qiscp.com?subject=QISCP%20CORE%20(be%20part%20of%20what's%20next)">Be part of what's next<i class="arr" aria-hidden="true"></i></a></div>
       </div>
       <p class="fine">Each email button writes to <span>team@qiscp.com</span> and joins early access.</p>
+      <div class="acts"><a class="btn ghost" href="/how">See how it works, step by step<i class="arr" aria-hidden="true"></i></a></div>
     </div>
   </section>
 
   <!-- What QISCP can do: the twelve capabilities (Ammar, 7 Dec 2026, APR-000573). Drawn by /brand/caps.js. -->
-  <section id="caps" aria-labelledby="caps-h">
-    <div class="col wide" style="width: min(1240px, 100%)">
-      <p class="eyebrow">Illustration of what QISCP can do</p>
-      <h2 id="caps-h">What QISCP can do</h2>
-      <p class="lede">The grid plays through all twelve, one at a time. Open any box to see it larger, with the plain explanation.</p>
-      <div class="cp-head">
-        <p>Illustration.<span class="cp-auto"> Plays by itself and never stops; open any box to see it larger.</span></p>
-        <div class="cp-ctl"><button class="btn ghost hap-toggle" type="button" aria-pressed="true" hidden>Vibration on</button></div>
-      </div>
-      <p class="tcap cp-ty"><span class="tc-vis" aria-hidden="true"></span><span class="sr" aria-live="off"></span></p>
-      <ul class="cp-grid" aria-label="QISCP capabilities"></ul>
-      <p class="cp-note-s">Illustrations of each capability, drawn to explain it; they are not recordings of runs. Quantum hardware runs only when a problem needs it, within the plan's monthly quantum allowance.</p>
-      <dialog class="cp-dlg" aria-labelledby="cp-dh">
-        <div>
-          <div class="cp-dtop"><span class="cp-dn"></span><span class="cp-tag">Illustration</span></div>
-          <h3 id="cp-dh"></h3>
-          <canvas aria-hidden="true"></canvas>
-          <p class="cp-dt"></p>
-          <p class="cp-note" hidden></p>
-          <button class="cp-close" type="button">Close</button>
-        </div>
-      </dialog>
-    </div>
-  </section>
 
-  <section class="pv-white" id="core-render">
+  <section id="core-render">
     <div class="pv-wide corev">
       <div>
         <p class="pv-label">Design render, hardware in development</p>
@@ -485,7 +376,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
         </ul>
       </div>
       <figure>
-        <div class="turn" id="pv-turn" data-frames="/media/pitch/" role="img" aria-label="Design render of the QISCP CORE desktop machine turning on a white background: a tall satin-aluminium box with a dark slotted top, a side grille and a power button with a red light">
+        <div class="turn" id="pv-turn" data-frames="/media/pitch/" role="img" aria-label="Design render of the QISCP CORE desktop machine turning on a black background: a tall satin-aluminium box with a dark slotted top, a side grille and a power button with a red light">
           <img src="/media/pitch/core-poster.webp" alt="" width="1200" height="900" loading="lazy">
           <canvas width="1200" height="900" aria-hidden="true"></canvas>
         </div>
@@ -504,7 +395,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
           <canvas role="img" aria-label="Illustration: an action from your workforce stops at an approval gate and waits for your yes, passes once you approve, and a new block joins the record."></canvas>
           <div class="scene-foot">
             <p class="tcap"><span class="tc-vis" aria-hidden="true"></span><span class="sr" aria-live="polite"></span></p>
-            <div class="scene-ctl"><button class="btn gt-approve" type="button" aria-disabled="true">Approve</button><button class="btn ghost hap-toggle" type="button" aria-pressed="true" hidden>Vibration on</button></div>
+            <div class="scene-ctl"><button class="btn gt-approve" type="button" aria-disabled="true">Approve</button></div>
           </div>
         </figure>
         <div class="gate-cues" id="gatecues">
@@ -516,30 +407,6 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
     </div>
   </section>
 
-  <section id="new">
-    <div class="col wide" style="width: min(1240px, 100%)">
-      <p class="eyebrow">New in the app, 6 to 7 December 2026</p>
-      <h2 style="font-size: clamp(36px, 4.2vw, 64px)">What we built this week.</h2>
-      <p class="lede">These are built and working in the QISCP desktop app. Downloads are not open yet, so you can't install it
-        yet; we show it on our own machine.</p>
-      <ul class="list" aria-label="New in the app">
-        <li><b>Customer workspaces<span class="stt"><span class="mk" aria-hidden="true"></span>Available</span></b><span>Each
-          workspace is kept apart, with its own store and its own secrets. Setting one up creates the workspace, then an agent
-          that is tested with a real call to a local model, then your first objective.</span></li>
-        <li><b>One health view<span class="stt"><span class="mk" aria-hidden="true"></span>Available</span></b><span>One view
-          across the app shows the worker, the queue, approvals waiting and how fresh the usage figures are. Work you accepted
-          is shown apart from work marked done and from measured outcomes.</span></li>
-        <li><b>Approvals in the app<span class="stt"><span class="mk" aria-hidden="true"></span>Available</span></b><span>Each
-          approval is tied to the request it answers. Many requests that can be shown done are closed with the
-          evidence. Only the owner decides.</span></li>
-        <li><b>Multi-agent projects<span class="stt"><span class="mk" aria-hidden="true"></span>Available</span></b><span>A
-          planner, a tester, an implementer and an adversarial verifier work on a project, each on a different local model. A
-          separate oracle and a differential check test the work, and the owner approves the result. No result from it has
-          been accepted yet.</span></li>
-      </ul>
-      <p class="fine">Plans and prices are unchanged. <a href="/pricing#today">Where it stands today</a>.</p>
-    </div>
-  </section>
 
   <section id="adapt">
     <div class="col wide">
@@ -585,11 +452,12 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
   <div>
     <p class="eyebrow">Chapter one</p>
     <a class="btn ghost" href="https://qisct.com">Discover the next era at QISCT<i class="arr" aria-hidden="true"></i></a>
+    <p class="fine"><button class="btn ghost small hap-toggle" type="button" aria-pressed="true" hidden>Vibration on</button></p>
   </div>
 </footer>
 
 <script type="module">
-import { haptic } from "/brand/motion.js?v=20261207b";   // a light tick on taps (Android only; off with reduced motion or the switch)
+import { haptic } from "/brand/motion.js?v=20261212a";   // a light tick on taps (Android only; off with reduced motion or the switch)
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Opening: the lattice forms once (3 s), then its seamless 90-degree turn loops. Still poster under reduced motion.
@@ -732,11 +600,9 @@ showAud("Individuals");
 
 // How it works and the approval gate are live scenes now (/brand/flow.js, /brand/gate.js); they light their own steps.
 </script>
-<script type="module" src="/brand/pitch.js?v=20261207b"></script>
-<script type="module" src="/brand/hq.js?v=20261207b"></script>
-<script type="module" src="/brand/gate.js?v=20261207b"></script>
-<script type="module" src="/brand/flow.js?v=20261207b"></script>
-<script type="module" src="/brand/caps.js?v=20261207b"></script>
-<script type="module" src="/brand/cc.js?v=20261207b"></script>
+<script type="module" src="/brand/pitch.js?v=20261212a"></script>
+<script type="module" src="/brand/hq.js?v=20261212a"></script>
+<script type="module" src="/brand/gate.js?v=20261212a"></script>
+<script type="module" src="/brand/cc.js?v=20261212a"></script>
 </body>
 </html>

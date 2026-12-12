@@ -40,7 +40,7 @@ if (turn) {
     const a = at(i0), b = at(i0 + 1);
     if (!a || !a.complete || !a.naturalWidth) return;
     if (cv.width !== a.naturalWidth) { cv.width = a.naturalWidth; cv.height = a.naturalHeight; }
-    cx.globalAlpha = 1; cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(a, 0, 0);
+    cx.globalAlpha = 1; cx.fillStyle = getComputedStyle(turn).getPropertyValue("--bg").trim() || "#000"; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(a, 0, 0);
     if (mix > 0.01 && b && b.complete && b.naturalWidth) { cx.globalAlpha = mix; cx.drawImage(b, 0, 0); cx.globalAlpha = 1; }
     turn.classList.add("live");
   };

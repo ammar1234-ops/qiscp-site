@@ -15,8 +15,8 @@
 // carries on from the chosen screen), open an agent, expand a project task, choose a compute mode and approve the
 // sample request. Under reduced motion (the visitor's own OS setting) every screen shows its finished state and nothing
 // plays on its own.
-import { onScreenLoop, reducedMotion } from "./kit.js?v=20261207b";
-import { typedCaption, hapticToggles, tick, doubleTick } from "./motion.js?v=20261207b";
+import { onScreenLoop, reducedMotion } from "./kit.js?v=20261212a";
+import { typedCaption, hapticToggles, tick, doubleTick } from "./motion.js?v=20261212a";
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const RECENT = 5;        // seconds after a touch in which a new screen is announced to screen readers
