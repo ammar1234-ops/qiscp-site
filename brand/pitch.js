@@ -34,7 +34,7 @@ const turn = document.getElementById("pv-turn");
 if (turn) {
   const cv = turn.querySelector("canvas"), cx = cv.getContext("2d"), base = turn.dataset.frames, imgs = [];
   let count = 0, f = 0, vis = false, drag = null, last = 0;
-  // Twelve rendered frames a turn: neighbouring frames are cross-faded so the turn reads as smooth motion (preview).
+  // Forty-eight rendered frames a turn (full render, 12 Dec 2026): neighbouring frames are cross-faded so the turn reads as smooth motion.
   const draw = () => {
     const at = (i) => imgs[((i % count) + count) % count], i0 = Math.floor(f), mix = f - i0;
     const a = at(i0), b = at(i0 + 1);
@@ -44,10 +44,11 @@ if (turn) {
     if (mix > 0.01 && b && b.complete && b.naturalWidth) { cx.globalAlpha = mix; cx.drawImage(b, 0, 0); cx.globalAlpha = 1; }
     turn.classList.add("live");
   };
-  const load = () => fetch(`${base}frames.json`).then((r) => (r.ok ? r.json() : null)).then((j) => {
+  const FV = "20261212e";   // cache tag for the 48-frame render: a browser never mixes in the old 12
+  const load = () => fetch(`${base}frames.json?v=${FV}`).then((r) => (r.ok ? r.json() : null)).then((j) => {
     if (!j || !j.count) return;
     count = j.count;
-    for (let i = 0; i < count; i++) { const im = new Image(); im.decoding = "async"; im.onload = draw; im.src = `${base}${j.scene}_${String(i + 1).padStart(2, "0")}.webp`; imgs[i] = im; }
+    for (let i = 0; i < count; i++) { const im = new Image(); im.decoding = "async"; im.onload = draw; im.src = `${base}${j.scene}_${String(i + 1).padStart(2, "0")}.webp?v=${FV}`; imgs[i] = im; }
   }).catch(() => {});
   if (!reduce && "IntersectionObserver" in window) {
     let loaded = false;
