@@ -1,4 +1,4 @@
-// Assemble your intelligence (preview, 7 Dec 2026, APR-000580): four stages, drawn live on one canvas.
+// Assemble your intelligence (preview, 7 Dec 2026): four stages, drawn live on one canvas.
 //   01 Speed           MEASURED      200 day-plan problems: solve times drawn as curves, medians counted in.
 //   02 Checked         MEASURED      answers re-checked by an independent planner and verifier, a tick per check;
 //                                    the hosted API acceptance run; and PROOF 01, which was NOT met, shown as it is.
@@ -8,29 +8,28 @@
 //                                    offered to the same seat elsewhere and each company tests it before adopting it.
 // Stages 03 and 04 are labelled Illustration on the canvas and in the step list: the loop is in development and has
 // no results yet, so they carry no figures that stand for anything measured.
-// Always running (Ammar, 7 Dec 2026, APR-000599: "Make all animations always running and can not be paused"): no Pause
-// button, and hover or a tap never holds the drawing; the typed captions keep typing and cycling (APR-000578/579). The
+// Always running (Ammar, 7 Dec 2026: "Make all animations always running and can not be paused"): no Pause
+// button, and hover or a tap never holds the drawing; the typed captions keep typing and cycling. The
 // step buttons and the department choice jump to a stage, which plays on from there. Under reduced motion (the
 // visitor's own OS setting) all four stages are drawn once, finished, with the full sentences as text.
 import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, check, cross, verifiedBadge, reducedMotion } from "./kit.js?v=20261212a";
 import { typedCaption, haptic, hapticToggles } from "./motion.js?v=20261212a";
 
 // ---- MEASURED DATA -------------------------------------------------------------------------------------------------
-// Source: quant-intelligence-systems benchmarks/results/itinerary_2026-11-29.json (commit a31092f), written by
-// benchmarks/itinerary_bench.py: 200 seeded day-plan problems (3 to 8 stops), one Windows PC, Python 3.12.10.
+// Source: our itinerary benchmark of 29 Nov 2026: 200 seeded day-plan problems (3 to 8 stops), one Windows PC,
+// Python 3.12.10.
 // "ms" is in-process solve time for one problem; verification is excluded. Each answer is re-checked by
-// qis.verification (never by the solver that made it) and compared with LetsNavi's separately written planner.py.
+// an independent verifier (never by the solver that made it) and compared with LetsNavi's separately written planner.
 // The 200 per-problem solve times, sorted, for the QISC exact solver ("exact") and for CP-SAT (8 workers):
 const EXACT = [0.044,0.049,0.049,0.056,0.06,0.06,0.061,0.064,0.064,0.065,0.066,0.067,0.068,0.069,0.07,0.072,0.074,0.075,0.076,0.078,0.083,0.084,0.085,0.086,0.086,0.087,0.088,0.092,0.092,0.093,0.094,0.095,0.096,0.096,0.097,0.098,0.098,0.101,0.102,0.108,0.109,0.111,0.112,0.115,0.116,0.118,0.123,0.124,0.125,0.126,0.129,0.135,0.135,0.136,0.138,0.139,0.139,0.139,0.139,0.14,0.14,0.14,0.141,0.141,0.142,0.143,0.143,0.149,0.159,0.168,0.17,0.174,0.175,0.176,0.182,0.195,0.198,0.198,0.202,0.203,0.205,0.207,0.209,0.209,0.209,0.212,0.216,0.247,0.25,0.251,0.255,0.259,0.282,0.286,0.303,0.305,0.318,0.32,0.341,0.356,0.357,0.362,0.368,0.386,0.4,0.407,0.41,0.431,0.441,0.455,0.471,0.476,0.484,0.486,0.492,0.527,0.587,0.625,0.64,0.652,0.679,0.709,0.756,0.786,0.802,0.804,0.811,0.825,0.833,0.851,0.854,0.992,1.019,1.027,1.035,1.061,1.117,1.145,1.156,1.162,1.18,1.205,1.242,1.263,1.273,1.296,1.297,1.319,1.324,1.333,1.362,1.369,1.44,1.497,1.506,1.521,1.557,1.74,1.761,1.792,1.926,1.943,1.99,2.031,2.172,2.513,2.649,2.719,2.723,2.997,3.053,3.175,3.246,3.311,3.503,3.507,3.748,3.788,3.87,4.023,4.357,4.618,4.859,5.092,5.229,5.36,5.372,5.989,6.079,6.556,6.73,7.082,7.6,8.921,9.003,15.513,15.636,17.444,17.839,40.501];
 const CPSAT = [4.49,4.97,5.39,5.42,5.48,5.85,6.37,6.51,6.84,6.96,7.11,7.2,7.31,7.36,7.55,7.66,7.72,8.15,8.15,8.41,8.46,8.61,8.65,8.68,8.68,8.86,8.97,9.05,9.13,9.19,9.25,9.46,9.7,9.72,9.77,9.79,9.94,10.02,10.18,10.35,10.45,10.59,10.6,10.82,10.82,10.88,10.93,10.99,11.06,11.15,11.2,11.25,11.44,11.48,11.59,11.61,11.73,11.83,11.86,11.86,12.02,12.07,12.12,12.16,12.27,12.35,12.36,12.38,12.49,12.66,12.7,12.74,12.76,12.84,12.91,12.96,12.98,13.22,13.27,13.34,13.36,13.46,13.53,13.55,13.67,13.73,13.85,13.92,13.94,14.01,14.05,14.23,14.32,14.34,14.41,14.77,14.79,14.9,15.15,15.23,15.38,15.61,15.67,15.77,15.87,15.89,15.98,16.01,16.07,16.12,16.38,16.43,16.78,16.83,16.93,17.01,17.27,17.3,17.45,17.51,17.57,17.64,17.66,17.67,17.7,17.75,17.93,18.01,18.06,18.07,18.14,18.14,18.15,18.57,18.66,18.72,18.75,18.8,18.8,19,19.09,19.18,19.22,19.32,19.38,19.49,19.77,19.79,19.93,19.99,20.08,20.42,20.64,21.27,21.3,21.6,21.66,21.71,22.25,22.41,22.6,22.86,22.88,22.93,23.22,23.31,23.36,23.53,23.84,24.19,24.63,24.75,24.81,24.89,25.17,25.19,25.36,25.55,25.74,26.09,26.18,27.24,29.38,29.77,30.3,30.96,31.23,32.73,33.37,33.38,34.54,37.09,37.45,39.88,41.16,42.41,42.45,59.81,62.97,68.26];
-// Same file, "summary" block: p50 per method, p95 for exact; agreement_pct and verified_pct 100 for all three methods.
+// The same run's summary: p50 per method, p95 for exact; agreement_pct and verified_pct 100 for all three methods.
 const M = {
-  exactP50: 0.357, exactP95: 6.556, cpsatP50: 15.378, annealP50: 72.894,   // itinerary_2026-11-29.json summary
-  agree: 200, of: 200,                // rows[].exact.agrees with LetsNavi planner.py: 200 of 200
-  verified: 600, verifiedOf: 600,     // rows[].{exact,cpsat,anneal}.verified: 3 x 200, all true
-  api: 29, apiOf: 29,                 // ~/.qis/directives/SHIP_QISCP_GAP_LEDGER.md row 38: hosted acceptance 29/29 live
-  // PROOF 01, pre-registered, NOT MET: research/frontier/proof01/results_main.json, as reported in
-  // docs/reviews/fourth-review-proposal-2026-12-05.md line 71: QISC 155/192, HiGHS 172, SCIP 173, CP-SAT 175.
+  exactP50: 0.357, exactP95: 6.556, cpsatP50: 15.378, annealP50: 72.894,   // that run's summary
+  agree: 200, of: 200,                // agrees with LetsNavi's planner: 200 of 200
+  verified: 600, verifiedOf: 600,     // every answer verified: 3 x 200, all true
+  api: 29, apiOf: 29,                 // hosted acceptance checks: 29/29 live
+  // A pre-registered comparison, not met: QISC 155/192, HiGHS 172, SCIP 173, CP-SAT 175.
   p01: 155, p01Of: 192, p01Cpsat: 175, p01Highs: 172, p01Scip: 173,
 };
 const P95_AT = EXACT.indexOf(M.exactP95), P50_AT = 100;

@@ -11,14 +11,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="/brand/site.css?v=20261212a">
-<link rel="stylesheet" href="/brand/pitch.css?v=20261212a">
+<link rel="stylesheet" href="/brand/site.css?v=20261212c">
+<link rel="stylesheet" href="/brand/pitch.css?v=20261212c">
 <link rel="stylesheet" href="/brand/caps.css?v=20261212a">
 <link rel="stylesheet" href="/brand/cc.css?v=20261212a">
 <style>
-/* qiscp.com, chapter two, in black (Ammar, 3 Dec 2026, APR-000190 / IMP-0018): QISCP puts the future into people's hands.
+/* qiscp.com, chapter two, in black (Ammar, 3 Dec 2026): QISCP puts the future into people's hands.
    Obsidian, white, metallic silver; red only where a person is needed. The metal is rendered in Blender: the lattice
-   that opens the page, and the four platform layers that separate and rejoin on their own, on a loop (APR-000599). */
+   that opens the page, and the four platform layers that separate and rejoin on their own, on a loop. */
 :root { --bg: #000000; --ink: #f5f5f5; --mute: #9c9fa5; --silver: #b9bcc2; --line: #2a2b30; --panel: #111214; --red: #ff3b5c; color-scheme: dark; }
 .eyebrow { text-transform: none; letter-spacing: 0.01em; font-size: 15px; color: var(--silver); }
 h2 { font-size: clamp(42px, 5.8vw, 92px); }
@@ -34,7 +34,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
 .open .lede { color: #c9cbd0; }
 .products-line { font: 600 16px Archivo, sans-serif; color: var(--silver); margin-bottom: 26px; }
 
-/* The command center, floating: it settles from its tilt and then sways gently by itself while on screen (APR-000599). */
+/* The command center, floating: it settles from its tilt and then sways gently by itself while on screen. */
 .center-stage { flex-direction: column; align-items: stretch; gap: 40px; }
 .cc-scene { perspective: 1800px; }
 .cc { width: min(1040px, 100%); margin-inline: auto; background: var(--panel); border: 1px solid #2f3035; font-size: 15px;
@@ -94,7 +94,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
 @media (max-width: 960px) { .rsi-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; } .rsi-stats div:nth-child(3) { padding-left: 0; border-left: 0; } }
 @media (max-width: 600px) { .rsi-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rsi-steps button b { font-size: 14px; } }
 
-/* 4. The power behind it: the Blender layers play by themselves on a loop (APR-000599), so no tall scroll track. */
+/* 4. The power behind it: the Blender layers play by themselves on a loop, so no tall scroll track. */
 .layers { display: block; min-height: 0; padding: 0; }
 .layers .stick { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 3vw;
   padding: 80px max(5vw, 16px, env(safe-area-inset-right, 0px)) 40px max(5vw, 16px, env(safe-area-inset-left, 0px)); }
@@ -164,7 +164,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
   .cc { transform: none; }
 }
 
-/* How it works (Ammar, 4 Dec 2026, APR-000340/349: more animation, 3D renderings).
+/* How it works (Ammar, 4 Dec 2026: more animation, 3D renderings).
    Blender chapters play only while on screen. */
 .how { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 4vw; align-items: center; width: min(1240px, 100%); }
 .how video, .wide-render video { width: 100%; height: auto; display: block; background: #000; }
@@ -190,13 +190,13 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
 }
 @media (prefers-reduced-motion: reduce) { .steps li, .gate-cues div { opacity: 1; } }
 
-/* New in the app (Ammar, 7 Dec 2026, APR-000544/545): this week's features, marked Available as the pricing page marks
+/* New in the app (Ammar, 7 Dec 2026): this week's features, marked Available as the pricing page marks
    states (a text label plus a filled square, never colour alone), with the download status kept as it is. */
 .list .stt { display: flex; align-items: center; gap: 8px; margin-top: 8px; font: 600 12px Archivo, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
 .list .stt .mk { flex: none; width: 10px; height: 10px; background: var(--ink); }
 
 /* Live scenes (preview, 6 Dec 2026): drawn in code with /brand/kit.js in the language of qisct.com's "How QISC thinks",
-   labelled Illustration, with typed captions (real text for screen readers in .sr), always running and never paused (APR-000599). */
+   labelled Illustration, with typed captions (real text for screen readers in .sr), always running and never paused. */
 .scene { margin: 0; display: grid; gap: 12px; min-width: 0; }
 .scene canvas { display: block; width: 100%; background: #0b0b0c; border: 1px solid #1e1f23; touch-action: pan-y; }
 .scene .ill { justify-self: start; }
@@ -392,8 +392,8 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
     <p class="fine"><button class="btn ghost small hap-toggle" type="button" aria-pressed="true" hidden>Vibration on</button></p>
   </div>
 </footer>
-<script type="module" src="/brand/pitch.js?v=20261212a"></script>
-<script type="module" src="/brand/flow.js?v=20261212a"></script>
-<script type="module" src="/brand/caps.js?v=20261212a"></script>
+<script type="module" src="/brand/pitch.js?v=20261212c"></script>
+<script type="module" src="/brand/flow.js?v=20261212c"></script>
+<script type="module" src="/brand/caps.js?v=20261212c"></script>
 </body>
 </html>

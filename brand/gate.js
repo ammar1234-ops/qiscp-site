@@ -2,7 +2,7 @@
 // in qisct.com's language: an action from your workforce travels to a gate, stops and waits for your yes, passes once
 // you approve, and a new block joins the record. The three cues under the scene light in step. Autoplay approves on
 // your behalf after a pause, as an illustration; the Approve button lets the visitor do it. Always running (Ammar,
-// 7 Dec 2026, APR-000599): no Pause button, and hover or a tap never holds it. Reduced motion (the visitor's own OS
+// 7 Dec 2026): no Pause button, and hover or a tap never holds it. Reduced motion (the visitor's own OS
 // setting) shows one still of the action waiting at the gate.
 import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, check, verifiedBadge, mark, tag, reducedMotion } from "./kit.js?v=20261212a";
 import { typedCaption, haptic, hapticToggles } from "./motion.js?v=20261212a";

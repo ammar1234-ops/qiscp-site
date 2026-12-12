@@ -1,10 +1,10 @@
 // What QISC can do: twelve capabilities in a 4 x 3 grid (preview, 6 Dec 2026). Autoplay is always running: each box is
 // lit in turn for about 1.7 s with a quick vignette of what QISC does there, one full cycle in about 20 s. Clicking a box
 // opens it: a larger, looping vignette and the plain explanation. The cycle never pauses (Ammar, 7 Dec 2026,
-// APR-000599: "Make all animations always running and can not be paused"): no Pause button, and opening or focusing a
+// "Make all animations always running and can not be paused"): no Pause button, and opening or focusing a
 // box only moves the cycle to that box. Reduced motion (the visitor's own OS setting) still shows every box finished.
 // Same language as "How QISC thinks" and the week: dark stage, white and metal, red only for an active pathway and the
-// verified moment. Drawn live in Canvas 2D (brand/kit.js). On qiscp.com (Ammar, 7 Dec 2026, APR-000573) it sits on the
+// verified moment. Drawn live in Canvas 2D (brand/kit.js). On qiscp.com (Ammar, 7 Dec 2026) it sits on the
 // home page as "What QISCP can do"; typed captions and haptics come from the site's one helper, brand/motion.js.
 import { C, clamp, lerp, ease, fitCanvas, onScreenLoop, check, cross, verifiedBadge, mark, tag, reducedMotion } from "./kit.js?v=20261212a";
 import { tick, doubleTick, hapticToggles, typedCaption } from "./motion.js?v=20261212a";

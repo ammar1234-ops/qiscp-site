@@ -3,14 +3,12 @@
 // objective, agent seats claim the tasks, a multi-agent project runs and the verifier checks each task, one approval
 // arrives and is approved, the result is accepted and health stays green.
 //
-// The screens follow real screens of apps/desktop in the QIS repository (onboarding.ts, intent.ts, workspace.ts,
-// tasks.ts, agentprojects.ts, approvals.ts, health.ts, optimize.ts, latency.ts), with two illustrations that are not
+// The screens follow real screens of the QISCP desktop app, with two illustrations that are not
 // real screens and are labelled so on the page: the "Quantum allowance this month" tile (labelled "Concept · coming to
 // the app": the app has no quantum allowance screen yet) and the live "Where the time goes" latency sparkline
-// (simulated; the real app shows a per-model table). The workspace is invented (Harbor & Pine, the demo company of
-// scripts/demo_workspace.py) and every number is a sample, labelled so on the page. Nothing here is measured.
+// (simulated; the real app shows a per-model table). The workspace is invented (Harbor & Pine, a demo company) and every number is a sample, labelled so on the page. Nothing here is measured.
 //
-// Always running (Ammar, 7 Dec 2026, APR-000599: "Make all animations always running and can not be paused"): there is
+// Always running (Ammar, 7 Dec 2026: "Make all animations always running and can not be paused"): there is
 // no Pause button, and hovering, tapping or focusing never holds it. A visitor can switch screens (the playthrough
 // carries on from the chosen screen), open an agent, expand a project task, choose a compute mode and approve the
 // sample request. Under reduced motion (the visitor's own OS setting) every screen shows its finished state and nothing

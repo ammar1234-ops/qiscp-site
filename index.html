@@ -11,14 +11,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="/brand/site.css?v=20261212a">
-<link rel="stylesheet" href="/brand/pitch.css?v=20261212a">
+<link rel="stylesheet" href="/brand/site.css?v=20261212c">
+<link rel="stylesheet" href="/brand/pitch.css?v=20261212c">
 <link rel="stylesheet" href="/brand/caps.css?v=20261212a">
 <link rel="stylesheet" href="/brand/cc.css?v=20261212a">
 <style>
-/* qiscp.com, chapter two, in black (Ammar, 3 Dec 2026, APR-000190 / IMP-0018): QISCP puts the future into people's hands.
+/* qiscp.com, chapter two, in black (Ammar, 3 Dec 2026): QISCP puts the future into people's hands.
    Obsidian, white, metallic silver; red only where a person is needed. The metal is rendered in Blender: the lattice
-   that opens the page, and the four platform layers that separate and rejoin on their own, on a loop (APR-000599). */
+   that opens the page, and the four platform layers that separate and rejoin on their own, on a loop. */
 :root { --bg: #000000; --ink: #f5f5f5; --mute: #9c9fa5; --silver: #b9bcc2; --line: #2a2b30; --panel: #111214; --red: #ff3b5c; color-scheme: dark; }
 .eyebrow { text-transform: none; letter-spacing: 0.01em; font-size: 15px; color: var(--silver); }
 h2 { font-size: clamp(42px, 5.8vw, 92px); }
@@ -34,7 +34,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
 .open .lede { color: #c9cbd0; }
 .products-line { font: 600 16px Archivo, sans-serif; color: var(--silver); margin-bottom: 26px; }
 
-/* The command center, floating: it settles from its tilt and then sways gently by itself while on screen (APR-000599). */
+/* The command center, floating: it settles from its tilt and then sways gently by itself while on screen. */
 .center-stage { flex-direction: column; align-items: stretch; gap: 40px; }
 .cc-scene { perspective: 1800px; }
 .cc { width: min(1040px, 100%); margin-inline: auto; background: var(--panel); border: 1px solid #2f3035; font-size: 15px;
@@ -94,7 +94,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
 @media (max-width: 960px) { .rsi-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; } .rsi-stats div:nth-child(3) { padding-left: 0; border-left: 0; } }
 @media (max-width: 600px) { .rsi-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rsi-steps button b { font-size: 14px; } }
 
-/* 4. The power behind it: the Blender layers play by themselves on a loop (APR-000599), so no tall scroll track. */
+/* 4. The power behind it: the Blender layers play by themselves on a loop, so no tall scroll track. */
 .layers { display: block; min-height: 0; padding: 0; }
 .layers .stick { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 3vw;
   padding: 80px max(5vw, 16px, env(safe-area-inset-right, 0px)) 40px max(5vw, 16px, env(safe-area-inset-left, 0px)); }
@@ -164,7 +164,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
   .cc { transform: none; }
 }
 
-/* How it works (Ammar, 4 Dec 2026, APR-000340/349: more animation, 3D renderings).
+/* How it works (Ammar, 4 Dec 2026: more animation, 3D renderings).
    Blender chapters play only while on screen. */
 .how { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 4vw; align-items: center; width: min(1240px, 100%); }
 .how video, .wide-render video { width: 100%; height: auto; display: block; background: #000; }
@@ -190,13 +190,13 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
 }
 @media (prefers-reduced-motion: reduce) { .steps li, .gate-cues div { opacity: 1; } }
 
-/* New in the app (Ammar, 7 Dec 2026, APR-000544/545): this week's features, marked Available as the pricing page marks
+/* New in the app (Ammar, 7 Dec 2026): this week's features, marked Available as the pricing page marks
    states (a text label plus a filled square, never colour alone), with the download status kept as it is. */
 .list .stt { display: flex; align-items: center; gap: 8px; margin-top: 8px; font: 600 12px Archivo, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
 .list .stt .mk { flex: none; width: 10px; height: 10px; background: var(--ink); }
 
 /* Live scenes (preview, 6 Dec 2026): drawn in code with /brand/kit.js in the language of qisct.com's "How QISC thinks",
-   labelled Illustration, with typed captions (real text for screen readers in .sr), always running and never paused (APR-000599). */
+   labelled Illustration, with typed captions (real text for screen readers in .sr), always running and never paused. */
 .scene { margin: 0; display: grid; gap: 12px; min-width: 0; }
 .scene canvas { display: block; width: 100%; background: #0b0b0c; border: 1px solid #1e1f23; touch-action: pan-y; }
 .scene .ill { justify-self: start; }
@@ -288,11 +288,11 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
       <div class="depts" id="depts"></div>
       <div class="chart" id="chart">
         <figure class="scene hqs">
-          <!-- Every figure drawn on this canvas is set in /brand/hq.js next to its source. Measured: QIS benchmark
-               itinerary_2026-11-29.json (200 problems; QISC exact median 0.357 ms, p95 6.556 ms; CP-SAT median 15.378 ms;
-               annealing 72.894 ms; 200/200 match LetsNavi's independent planner; 600/600 pass qis.verification);
-               hosted API acceptance 29/29 live (SHIP_QISCP_GAP_LEDGER row 38); PROOF 01 155/192 against CP-SAT 175,
-               SCIP 173, HiGHS 172, NOT MET (research/frontier/proof01/results_main.json). Stages 03 and 04 are illustrations. -->
+          <!-- Every figure drawn on this canvas is set in /brand/hq.js next to its source. Measured: the itinerary benchmark
+               of 29 Nov 2026 (200 problems; QISC exact median 0.357 ms, p95 6.556 ms; CP-SAT median 15.378 ms;
+               annealing 72.894 ms; 200/200 match LetsNavi's independent planner; 600/600 pass independent verification);
+               hosted API acceptance 29/29 live; a pre-registered comparison, 155/192 against CP-SAT 175, SCIP 173,
+               HiGHS 172, not met. Stages 03 and 04 are illustrations. -->
           <ol class="rsi-steps">
             <li><button type="button"><b>01 Speed</b><span>Measured</span></button></li>
             <li><button type="button"><b>02 Checked</b><span>Measured</span></button></li>
@@ -308,9 +308,9 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
       </div>
       <dl class="rsi-stats">
         <div><dt>Tests passed in one full run of the QIS suite</dt><dd><!-- QIS main 3cc49c0 (merge train 11; suite run on 3dfcb56, main adds research files only), one full pytest run through suite_lock (7 Dec 2026, QIS ENGINEER): 2,430 passed, 8 skipped, 1 xfailed, 0 failed --><b>2,430</b> passed, 0 failed</dd></div>
-        <div><dt>Hosted API acceptance checks, live</dt><dd><!-- ~/.qis/directives/SHIP_QISCP_GAP_LEDGER.md row 38; SHIP_QISCP_PATH_TESTS.md row 3: 29/29 --><b>29/29</b> passed</dd></div>
-        <div><dt>Day plans matching an independent planner</dt><dd><!-- benchmarks/results/itinerary_2026-11-29.json: exact agreement_pct 100.0 over 200 instances --><b>200/200</b> matched</dd></div>
-        <div><dt>Jobs run on IQM Garnet quantum hardware</dt><dd><!-- ~/.qis/iqm/usage.jsonl: 15 distinct completed job ids, 30 Nov to 7 Dec 2026 UTC (7 on 30 Nov, 1 on 3 Dec, 1 on 5 Dec, 6 PLAN25 on 7 Dec) --><b>15</b> jobs</dd></div>
+        <div><dt>Hosted API acceptance checks, live</dt><dd><!-- hosted acceptance checks: 29/29 --><b>29/29</b> passed</dd></div>
+        <div><dt>Day plans matching an independent planner</dt><dd><!-- itinerary benchmark, 29 Nov 2026: exact agreement 100% over 200 instances --><b>200/200</b> matched</dd></div>
+        <div><dt>Jobs run on IQM Garnet quantum hardware</dt><dd><!-- 15 distinct completed jobs, 30 Nov to 7 Dec 2026 UTC (7 on 30 Nov, 1 on 3 Dec, 1 on 5 Dec, 6 PLAN25 on 7 Dec) --><b>15</b> jobs</dd></div>
       </dl>
       <p class="fine">Stages 01 and 02 and the figures above are measured on our own runs. Stages 03 and 04 are illustrations of how the self-improvement loop is designed to work: it is in development and has no results yet.</p>
       <div class="acts"><a class="btn" id="assemble" href="mailto:team@qiscp.com">Assemble your workforce<i class="arr" aria-hidden="true"></i></a></div>
@@ -361,7 +361,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
     </div>
   </section>
 
-  <!-- What QISCP can do: the twelve capabilities (Ammar, 7 Dec 2026, APR-000573). Drawn by /brand/caps.js. -->
+  <!-- What QISCP can do: the twelve capabilities (Ammar, 7 Dec 2026). Drawn by /brand/caps.js. -->
 
   <section id="core-render">
     <div class="pv-wide corev">
@@ -470,7 +470,7 @@ else {
 }
 
 // Command Center: a fast, live playthrough of the desktop app's own screens on a sample workspace (/brand/cc.js).
-// Always running (Ammar, 7 Dec 2026, APR-000599): on wide screens it settles from its tilt by itself and then sways
+// Always running (Ammar, 7 Dec 2026): on wide screens it settles from its tilt by itself and then sways
 // gently (0 to 8 degrees, every 9 s) while on screen; no scroll is needed. Flat on phones and under reduced motion.
 const cc = document.getElementById("cc");
 if (!reduce) {
@@ -489,7 +489,7 @@ if (!reduce) {
 }
 
 // The power behind it: 72 Blender frames of the platform's layers separate and rejoin by themselves, on a loop while on
-// screen (Ammar, 7 Dec 2026, APR-000599; it used to be scrubbed by scroll). The legend lights in step. Under reduced
+// screen (Ammar, 7 Dec 2026; it used to be scrubbed by scroll). The legend lights in step. Under reduced
 // motion the layers show separated, still, with every legend line lit.
 const stack = document.getElementById("stack"), ctx = stack.getContext("2d"), power = document.getElementById("power");
 const legend = [...document.querySelectorAll("#legend li")];
@@ -600,9 +600,9 @@ showAud("Individuals");
 
 // How it works and the approval gate are live scenes now (/brand/flow.js, /brand/gate.js); they light their own steps.
 </script>
-<script type="module" src="/brand/pitch.js?v=20261212a"></script>
-<script type="module" src="/brand/hq.js?v=20261212a"></script>
-<script type="module" src="/brand/gate.js?v=20261212a"></script>
-<script type="module" src="/brand/cc.js?v=20261212a"></script>
+<script type="module" src="/brand/pitch.js?v=20261212c"></script>
+<script type="module" src="/brand/hq.js?v=20261212c"></script>
+<script type="module" src="/brand/gate.js?v=20261212c"></script>
+<script type="module" src="/brand/cc.js?v=20261212c"></script>
 </body>
 </html>

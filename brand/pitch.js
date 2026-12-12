@@ -1,4 +1,4 @@
-// Pitch visuals on qiscp.com (APR-000444, APR-000446): the QISC Optimize prototype and the CORE turntable. The stack
+// Pitch visuals on qiscp.com: the QISC Optimize prototype and the CORE turntable. The stack
 // and the data diagram are pure CSS. Under reduced motion everything shows a finished, static frame.
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 

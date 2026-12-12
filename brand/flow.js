@@ -3,7 +3,7 @@
 // the agents suited to it, down to QISC, which routes it to CPU and GPU, or to quantum hardware when the problem needs it;
 // results come back up, are checked at QISC's ring, and a checked answer returns to the objective. The five numbered
 // steps beside it light in step. Alternate passes show a classical route and a quantum one. Always running (Ammar,
-// 7 Dec 2026, APR-000599): no Pause button, and hover or a tap never holds it. Reduced motion (the visitor's own OS
+// 7 Dec 2026): no Pause button, and hover or a tap never holds it. Reduced motion (the visitor's own OS
 // setting) shows one finished still.
 import { C, FONT, clamp, lerp, ease, fitCanvas, onScreenLoop, check, verifiedBadge, mark, tag, reducedMotion } from "./kit.js?v=20261212a";
 import { typedCaption, haptic, hapticToggles } from "./motion.js?v=20261212a";

@@ -1,5 +1,5 @@
-/* Pitch visuals on qiscp.com (Ammar, 5 Dec 2026, APR-000444 and APR-000446). Since 12 Dec (QISCP Designer, APR-000696)
-   qiscp.com is black throughout, as Ammar set it ("QISCP is black", APR-000190); .pv-white is kept for qisct.com-style
+/* Pitch visuals on qiscp.com (Ammar, 5 Dec 2026). Since 12 Dec (QISCP Designer)
+   qiscp.com is black throughout, as Ammar set it ("QISCP is black"); .pv-white is kept for qisct.com-style
    plates elsewhere but no qiscp.com section uses it. Originally the visuals sat on white plates inside
    the black chapter, the way qisct.com's white chapter ends on a black band: same type, same spacing, one red, and
    every concept visual labelled. Red on white is qisct.com's #d51e29 (7:1 on white); text greys are 4.5:1 or better. */
@@ -83,7 +83,7 @@
 .opt-foot { font-size: 14px; color: var(--mute); }
 @media (max-width: 900px) { .opt-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 480px) { .opt table { font-size: 14px; } .opt .v { font-size: 17px; } .opt .v.pred { font-size: 16px; } .opt th, .opt td { padding-right: 6px; } }
-/* Phones (APR-000585): while a slider moves, the forecasts it changes stay in the same screen. The forecast table moves up
+/* Phones: while a slider moves, the forecasts it changes stay in the same screen. The forecast table moves up
    under the sliders, spacing tightens, and the four modes become a 2x2 segmented control that shows the chosen mode's
    description (the others stay in the page for screen readers). Desktop and tablet are unchanged. */
 @media (max-width: 600px) {
