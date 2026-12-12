@@ -11,10 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="/brand/site.css?v=20261212b">
-<link rel="stylesheet" href="/brand/pitch.css?v=20261212b">
-<link rel="stylesheet" href="/brand/caps.css?v=20261212b">
-<link rel="stylesheet" href="/brand/cc.css?v=20261212b">
+<link rel="stylesheet" href="/brand/site.css?v=20261212d">
+<link rel="stylesheet" href="/brand/pitch.css?v=20261212d">
+<link rel="stylesheet" href="/brand/caps.css?v=20261212d">
+<link rel="stylesheet" href="/brand/cc.css?v=20261212d">
 <style>
 /* qiscp.com, chapter two, in black (Ammar, 3 Dec 2026): QISCP puts the future into people's hands.
    Obsidian, white, metallic silver; red only where a person is needed. The metal is rendered in Blender: the lattice
@@ -239,7 +239,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
     <div class="col">
       <p class="products-line">QISCP · Platform · API · HQ</p>
       <h1>Your own intelligence infrastructure.</h1>
-      <p class="lede">Planning and checked computation on your own computer, with quantum hardware when a problem needs it. Autonomous workforces are in development.</p>
+      <p class="lede">Planning and checked computation on your own computer and, with your approval, quantum hardware when a problem needs it. Autonomous workforces are in development.</p>
       <div class="acts"><a class="btn" href="/pricing">See plans and pricing<i class="arr" aria-hidden="true"></i></a><a class="btn ghost" href="#command">See it work</a></div>
     </div>
   </section>
@@ -288,11 +288,11 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
       <div class="depts" id="depts"></div>
       <div class="chart" id="chart">
         <figure class="scene hqs">
-          <!-- Every figure drawn on this canvas is set in /brand/hq.js next to its source. Measured: QIS benchmark
-               itinerary_2026-11-29.json (200 problems; QISC exact median 0.357 ms, p95 6.556 ms; CP-SAT median 15.378 ms;
-               annealing 72.894 ms; 200/200 match LetsNavi's independent planner; 600/600 pass qis.verification);
-               hosted API acceptance 29/29 live (SHIP_QISCP_GAP_LEDGER row 38); PROOF 01 155/192 against CP-SAT 175,
-               SCIP 173, HiGHS 172, NOT MET (research/frontier/proof01/results_main.json). Stages 03 and 04 are illustrations. -->
+          <!-- Every figure drawn on this canvas is set in /brand/hq.js next to its source. Measured: the itinerary benchmark
+               of 29 Nov 2026 (200 problems; QISC exact median 0.357 ms, p95 6.556 ms; CP-SAT median 15.378 ms;
+               annealing 72.894 ms; 200/200 match LetsNavi's independent planner; 600/600 pass independent verification);
+               hosted API acceptance 29/29 live; a pre-registered comparison, 155/192 against CP-SAT 175, SCIP 173,
+               HiGHS 172, not met. Stages 03 and 04 are illustrations. -->
           <ol class="rsi-steps">
             <li><button type="button"><b>01 Speed</b><span>Measured</span></button></li>
             <li><button type="button"><b>02 Checked</b><span>Measured</span></button></li>
@@ -457,7 +457,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
 </footer>
 
 <script type="module">
-import { haptic } from "/brand/motion.js?v=20261212b";   // a light tick on taps (Android only; off with reduced motion or the switch)
+import { haptic } from "/brand/motion.js?v=20261212d";   // a light tick on taps (Android only; off with reduced motion or the switch)
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Opening: the lattice forms once (3 s), then its seamless 90-degree turn loops. Still poster under reduced motion.
@@ -600,9 +600,9 @@ showAud("Individuals");
 
 // How it works and the approval gate are live scenes now (/brand/flow.js, /brand/gate.js); they light their own steps.
 </script>
-<script type="module" src="/brand/pitch.js?v=20261212b"></script>
-<script type="module" src="/brand/hq.js?v=20261212b"></script>
-<script type="module" src="/brand/gate.js?v=20261212b"></script>
-<script type="module" src="/brand/cc.js?v=20261212b"></script>
+<script type="module" src="/brand/pitch.js?v=20261212d"></script>
+<script type="module" src="/brand/hq.js?v=20261212d"></script>
+<script type="module" src="/brand/gate.js?v=20261212d"></script>
+<script type="module" src="/brand/cc.js?v=20261212d"></script>
 </body>
 </html>
