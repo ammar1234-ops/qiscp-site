@@ -1,4 +1,4 @@
-// What QISC can do: twelve capabilities in a 4 x 3 grid (preview, 6 Dec 2026). Autoplay is always running: each box is
+// What QISC can do: twelve capabilities in a 4 x 3 grid (6 Dec 2026; final 12 Dec 2026). Autoplay is always running: each box is
 // lit in turn for about 1.7 s with a quick vignette of what QISC does there, one full cycle in about 20 s. Clicking a box
 // opens it: a larger, looping vignette and the plain explanation. The cycle never pauses (Ammar, 7 Dec 2026,
 // "Make all animations always running and can not be paused"): no Pause button, and opening or focusing a
