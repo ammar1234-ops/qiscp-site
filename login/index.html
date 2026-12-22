@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QISCP · Employee Seat Login &amp; Onboarding</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/brand/mark-white.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap">
+<style>
+  :root{--bg:#000;--ink:#f5f5f5;--mute:#9c9fa5;--silver:#b9bcc2;--line:#2a2b30;--panel:#111214;--red:#ff3b5c;color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,-apple-system,BlinkMacSystemFont,sans-serif}
+  header{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,48px);border-bottom:1px solid var(--line)}
+  header a{color:var(--silver);text-decoration:none;font-size:14px;margin-left:18px}
+  header a:hover{color:var(--ink)}
+  header .mark{margin-left:0;display:flex;align-items:center}
+  main{max-width:1080px;margin:0 auto;padding:clamp(32px,5vw,64px) clamp(18px,4vw,32px)}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--silver);margin:0 0 10px}
+  h1{font:700 clamp(32px,5vw,56px)/1.05 "Chakra Petch",sans-serif;margin:0 0 14px}
+  .lede{color:var(--mute);max-width:68ch;margin:0 0 28px}
+  .notice{border-left:3px solid var(--red);background:var(--panel);padding:12px 16px;color:#d6d7db;font-size:14px;margin-bottom:28px}
+  .auth-box{background:var(--panel);border:1px solid var(--line);padding:20px;margin-bottom:36px;display:grid;gap:12px;max-width:640px}
+  .auth-box label{font-size:13px;color:var(--silver);display:grid;gap:6px}
+  .auth-box input,.auth-box select{background:#09090b;border:1px solid var(--line);color:var(--ink);padding:10px 12px;font:inherit;width:100%}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--ink);color:#000;border:0;padding:10px 18px;font:600 14px Archivo,sans-serif;cursor:pointer;text-decoration:none}
+  .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn.red{background:var(--red);color:#fff}
+  .status{font-size:13px;color:var(--mute);margin:0}
+  h2{font:700 clamp(22px,3vw,30px)/1.15 "Chakra Petch",sans-serif;margin:40px 0 14px}
+  .seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:10px}
+  .tag{font:600 11px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+  .card h3{font:700 22px "Chakra Petch",sans-serif;margin:0}
+  .card p{margin:0;color:var(--mute);font-size:14px}
+  .card ul{margin:4px 0 8px;padding-left:18px;color:#d6d7db;font-size:13.5px;display:grid;gap:4px}
+  .card .actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:8px}
+  footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+  footer a{color:var(--silver)}
+</style>
+</head>
+<body>
+<header>
+  <a class="mark" href="/" aria-label="QISCP home"><img src="/brand/qiscp-white.svg" alt="QISCP" width="110" height="33"></a>
+  <nav>
+    <a href="/how">How it works</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/onboarding/DOCUMENTS_MANIFEST.json">Manifest</a>
+  </nav>
+</header>
+<main>
+  <p class="eyebrow">QISCP · Internal Officer Portal</p>
+  <h1>Employee Seat Login</h1>
+  <p class="lede">Sign in to your local QISCP HQ gateway and pull your seat-scoped onboarding brief directly into your AI coding agent. Company media, chats, credentials, and review authority stay strictly isolated per seat.</p>
+
+  <div class="notice">
+    <strong>Security note:</strong> This static portal never stores passwords or API keys in the browser. Live seat authentication connects directly to your local or private QISCP HQ auth gateway with your issued seat token.
+  </div>
+
+  <form class="auth-box" id="seatForm">
+    <div class="row">
+      <label style="flex:1;min-width:200px">Officer seat
+        <select id="seatId">
+          <option value="hassan-cmo">Hassan — CMO (Marketing &amp; AI Agency)</option>
+          <option value="syed-cso">Syed — CSO (Sales &amp; Partnerships)</option>
+          <option value="benkos-coo">Benkos — COO (Operations &amp; Data Moat)</option>
+        </select>
+      </label>
+      <label style="flex:1;min-width:220px">QISCP HQ Gateway URL
+        <input id="gwUrl" type="url" value="http://127.0.0.1:8787" placeholder="http://127.0.0.1:8787">
+      </label>
+    </div>
+    <label>Seat Token (issued separately by Ammar — never commit or share)
+      <input id="seatToken" type="password" autocomplete="off" placeholder="Paste your seat token">
+    </label>
+    <div class="row">
+      <button type="submit" class="btn">Connect seat gateway</button>
+      <button type="button" class="btn alt" id="copyBriefBtn">Copy selected agent brief</button>
+    </div>
+    <p class="status" id="authStatus">Status: Ready. No token transmitted until you click Connect.</p>
+  </form>
+
+  <h2>Officer Seats &amp; AI Agent Onboarding Briefs</h2>
+  <p class="lede" style="margin-bottom:18px">Paste your brief directly into your AI coding agent (Antigravity, Claude Code, Cursor, or local QISCP worker). It clones the approved repos, checks local tools, verifies your seat manifest, and downloads only the documents authorized for your seat.</p>
+
+  <div class="seats">
+    <article class="card">
+      <span class="tag">Seat 01 · Priority Start</span>
+      <h3>Hassan — CMO</h3>
+      <p>Marketing, brand, growth, and QISCP AI Marketing Agency preset + LetsNavi HQ shared content engine.</p>
+      <ul>
+        <li>Preset: <code>ai-marketing-agency.json</code> (2/2 tests PASS)</li>
+        <li>Engine: Python, FFmpeg, FFprobe, Blender, Node/Three.js, Ollama</li>
+        <li>Review mandate: QISCT / QISCP / NAVAURIC (owner APR for release)</li>
+        <li>Publishing: Review board only (zero auto-publish)</li>
+      </ul>
+      <div class="actions">
+        <a class="btn red" href="/onboarding/hassan-cmo.md" download>Download brief</a>
+        <button type="button" class="btn alt" data-copy="/onboarding/hassan-cmo.md">Copy brief</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="tag">Seat 02 · Revenue</span>
+      <h3>Syed — CSO</h3>
+      <p>Sales, local business onboarding, investor/partner outreach, and Claims-Ledger-verified pitching.</p>
+      <ul>
+        <li>Rule: Only claims in <code>CLAIMS_LEDGER.md</code> may be pitched</li>
+        <li>Zero upfront fees for fundraising; no intermediaries</li>
+        <li>Ticketmaster re-contact bar: 5k monthly visits or 10k downloads</li>
+        <li>Business onboarding: free listing, verification, owner corrections</li>
+      </ul>
+      <div class="actions">
+        <a class="btn" href="/onboarding/syed-cso.md" download>Download brief</a>
+        <button type="button" class="btn alt" data-copy="/onboarding/syed-cso.md">Copy brief</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <span class="tag">Seat 03 · Execution</span>
+      <h3>Benkos — COO</h3>
+      <p>Operations, Houston data moat, hourly events pipeline, QA/eval crown gates, and governance.</p>
+      <ul>
+        <li>Local stack: PostgreSQL 5433, <code>navi_backend</code> 8000, NATS JetStream</li>
+        <li>Hourly cron: <code>LETSNAVI-Events-Hourly</code> (30 cities)</li>
+        <li>Eval gate: sealed sets are never training data</li>
+        <li>IQM policy: $25 cap, fixed angles, credit ledger before spend</li>
+      </ul>
+      <div class="actions">
+        <a class="btn" href="/onboarding/benkos-coo.md" download>Download brief</a>
+        <button type="button" class="btn alt" data-copy="/onboarding/benkos-coo.md">Copy brief</button>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <p>Manifest: <a href="/onboarding/DOCUMENTS_MANIFEST.json">DOCUMENTS_MANIFEST.json</a> · Zero secrets, API keys, personal files, or sealed eval sets are distributed via this portal.</p>
+  </footer>
+</main>
+<script>
+(function(){
+  const status = document.getElementById('authStatus');
+  const form = document.getElementById('seatForm');
+  async function copyFile(url) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const txt = await res.text();
+      await navigator.clipboard.writeText(txt);
+      status.textContent = 'Copied onboarding brief from ' + url + '. Paste it into your AI coding agent.';
+    } catch (e) {
+      status.textContent = 'Could not auto-copy (' + e.message + '). Use Download brief instead.';
+    }
+  }
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copyFile(b.dataset.copy)));
+  document.getElementById('copyBriefBtn').addEventListener('click', () => copyFile('/onboarding/' + document.getElementById('seatId').value + '.md'));
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const seat = document.getElementById('seatId').value;
+    const gw = document.getElementById('gwUrl').value.replace(/\/$/, '');
+    const tok = document.getElementById('seatToken').value.trim();
+    if (!tok) { status.textContent = 'Enter your issued seat token first, or copy/download your onboarding brief below.'; return; }
+    status.textContent = 'Checking gateway ' + gw + '/health …';
+    try {
+      const r = await fetch(gw + '/health', { headers: { 'Authorization': 'Bearer ' + tok, 'X-QISCP-Seat': seat } });
+      if (r.ok) {
+        status.textContent = 'Connected to gateway for seat ' + seat + ' (HTTP ' + r.status + '). Proceed with your onboarding brief.';
+      } else {
+        status.textContent = 'Gateway responded HTTP ' + r.status + '. Verify your seat token with Ammar.';
+      }
+    } catch (err) {
+      status.textContent = 'Gateway unreachable from browser (expected if local QISCP HQ server is not started yet). Copy your brief below to finish setup locally.';
+    }
+  });
+})();
+</script>
+</body>
+</html>
