@@ -11,38 +11,46 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap">
 <style>
-  :root{--bg:#000;--ink:#f5f5f5;--mute:#9c9fa5;--silver:#b9bcc2;--line:#2a2b30;--panel:#111214;--red:#ff3b5c;color-scheme:dark}
+  :root{--bg:#000;--ink:#f5f5f5;--mute:#b0b3b9;--silver:#c9cbd0;--line:#2a2b30;--panel:#111214;--red:#ff3b5c;color-scheme:dark}
   *{box-sizing:border-box}
+  html{scroll-padding-top:84px}
   body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,-apple-system,BlinkMacSystemFont,sans-serif}
-  header{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,48px);border-bottom:1px solid var(--line)}
-  header a{color:var(--silver);text-decoration:none;font-size:14px;margin-left:18px}
+  header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px clamp(18px,4vw,48px);background:rgba(0,0,0,.92);border-bottom:1px solid var(--line)}
+  header nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  header a{color:var(--silver);text-decoration:none;font-size:14px}
   header a:hover{color:var(--ink)}
-  header .mark{margin-left:0}
   main{max-width:940px;margin:0 auto;padding:clamp(36px,6vw,72px) clamp(18px,4vw,32px)}
   .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
-  h1{font:700 clamp(34px,5.5vw,58px)/1.05 "Chakra Petch",sans-serif;margin:0 0 16px}
+  h1,h2{font-family:"Chakra Petch",sans-serif;scroll-margin-top:84px}
+  h1{font-size:clamp(34px,5.5vw,58px);line-height:1.05;margin:0 0 16px}
   .lede{color:#d4d5d9;font-size:18px;max-width:65ch;margin:0 0 28px}
   .price-band{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:22px 24px;margin:0 0 36px}
   .price{font:700 clamp(28px,4vw,42px)/1 "Chakra Petch",sans-serif}
   .price small{display:block;font:500 14px Archivo,sans-serif;color:var(--mute);margin-top:6px}
-  .btn{display:inline-flex;align-items:center;padding:12px 22px;background:var(--red);color:#fff;font:600 15px Archivo,sans-serif;text-decoration:none;margin-left:auto}
+  .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;background:var(--red);color:#fff;font:600 15px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer}
+  .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin:24px 0}
   .card{background:var(--panel);border:1px solid var(--line);padding:20px}
-  .card h2{font:700 20px "Chakra Petch",sans-serif;margin:0 0 10px}
+  .card h2{font-size:20px;margin:0 0 10px}
   .card ul{margin:0;padding-left:18px;color:#d4d5d9;font-size:14.5px;display:grid;gap:6px}
   .notice{border-left:3px solid var(--red);background:var(--panel);padding:14px 18px;color:#d4d5d9;font-size:14.5px;margin:28px 0}
-  h2.sec{font:700 clamp(24px,3.2vw,32px)/1.15 "Chakra Petch",sans-serif;margin:40px 0 12px}
-  p.muted{color:var(--mute)}
+  form#applyForm{background:var(--panel);border:1px solid var(--line);padding:24px;display:grid;gap:14px;margin-top:16px}
+  .frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  form label{font-size:13.5px;color:var(--silver);display:grid;gap:6px}
+  form input,form select,form textarea{background:#09090b;border:1px solid var(--line);color:var(--ink);padding:10px 12px;font:inherit;width:100%}
+  .fstatus{font-size:14px;color:var(--silver);margin:4px 0 0}
   footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
   footer a{color:var(--silver)}
 </style>
 </head>
 <body>
 <header>
-  <a class="mark" href="/" aria-label="QISCP home"><img src="/brand/qiscp-white.svg" alt="QISCP" width="110" height="33"></a>
-  <nav>
+  <a href="/" aria-label="QISCP home"><img src="/brand/qiscp-white.svg" alt="QISCP" width="110" height="33"></a>
+  <nav aria-label="Primary">
     <a href="/how">How it works</a>
+    <a href="/pilot/">Pilot</a>
     <a href="/pricing">Pricing</a>
+    <a href="https://qisct.com/research">Research</a>
     <a href="/login/">Seat login</a>
   </nav>
 </header>
@@ -53,7 +61,7 @@
 
   <div class="price-band">
     <div class="price">$499 setup + $199/mo<small>Founding pilot · month-to-month · limited Houston slots</small></div>
-    <a class="btn" href="mailto:ammar@letsnavi.com?subject=QISCP%20Houston%20Founding%20Pilot">Request a pilot slot →</a>
+    <a class="btn" href="#apply">Apply for pilot →</a>
   </div>
 
   <div class="grid">
@@ -65,30 +73,27 @@
         <li>Owners reachable directly — no enterprise procurement cycles.</li>
       </ul>
     </section>
-
     <section class="card">
       <h2>The one job</h2>
       <ul>
         <li>Local content &amp; operations workflow: <strong>ingestion → local editing/rendering → review board → owner release</strong>.</li>
-        <li>Single proof metric: <strong>verified tasks completed per week per dollar</strong>, with human interventions counted.</li>
+        <li>Proof metric: <strong>verified tasks completed per week per dollar</strong>, with human interventions counted.</li>
       </ul>
     </section>
-
     <section class="card">
-      <h2>What is included</h2>
+      <h2>Included</h2>
       <ul>
-        <li>Local seat setup &amp; company-isolated data directories.</li>
+        <li>Local seat setup &amp; company-isolated workspace.</li>
         <li>AI Marketing Agency preset (Python, FFmpeg, FFprobe; optional Blender/Node/Ollama).</li>
         <li>Review board workflow with mandatory owner approval before release.</li>
         <li>Weekly measured proof report (verified tasks, interventions, cost, latency, review rejections).</li>
         <li>7-day onboarding from signed pilot to first verified task.</li>
       </ul>
     </section>
-
     <section class="card">
-      <h2>What is NOT included yet</h2>
+      <h2>Not included yet</h2>
       <ul>
-        <li>No social media auto-publishing (TikTok, Instagram, X, or LetsNavi OAuth remain gated).</li>
+        <li>No social media auto-publishing (TikTok, Instagram, X, or LetsNavi OAuth gated).</li>
         <li>No automated audio transcription (pending local-model gate).</li>
         <li>No paid trend-scanning feeds (requires API key and separate budget cap).</li>
         <li>No guaranteed follower, revenue, or ROI outcomes.</li>
@@ -96,17 +101,63 @@
     </section>
   </div>
 
-  <div class="notice">
-    <strong>Owner Approval &amp; Local Data Guarantee:</strong> Nothing leaves your machine or publishes externally without explicit owner sign-off. Media, chats, credentials, and review authority stay strictly isolated per company. No client results are claimed here — every founding pilot is measured transparently via its own weekly proof report.
-  </div>
-
-  <h2 class="sec">7-Day Pilot Path</h2>
-  <p class="muted">Day 1–2: Seat setup &amp; data isolation · Day 3–4: Review roles &amp; approval rules · Day 5–6: First real asset batch run through ingestion, edit, render &amp; review board · Day 7: Owner approval &amp; first weekly proof report delivered.</p>
+  <h2 id="apply">Apply for the Founding Pilot</h2>
+  <p class="notice" style="margin:8px 0 12px">Applications submit directly to our local HQ intake server (zero third-party form brokers). If the local intake server is offline, your browser will tell you honestly — nothing is ever faked as submitted.</p>
+  <form id="applyForm">
+    <div class="frow">
+      <label>Your name *<input name="name" required autocomplete="name"></label>
+      <label>Business name *<input name="business" required autocomplete="organization"></label>
+    </div>
+    <div class="frow">
+      <label>Business type *
+        <select name="business_type" required>
+          <option value="agency">Small marketing agency</option>
+          <option value="multi-location">Local multi-location business</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <label>Number of locations *<input name="locations_count" type="number" min="1" value="1" required></label>
+    </div>
+    <label>Current content workflow *<textarea name="current_content_workflow" rows="3" required placeholder="How do you cut, review, and approve content today?"></textarea></label>
+    <div class="frow">
+      <label>Owner contact email *<input name="email" type="email" required autocomplete="email"></label>
+      <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <button type="submit" class="btn">Submit application</button>
+      <span class="fstatus" id="fStatus">Ready. Stored in local seat-scoped HQ intake only.</span>
+    </div>
+  </form>
 
   <footer>
-    <p>Questions or ready to book a 15-minute live demo? Email <a href="mailto:ammar@letsnavi.com?subject=QISCP%20Houston%20Founding%20Pilot">ammar@letsnavi.com</a> · <a href="/">qiscp.com</a> · <a href="/login/">Employee Seat Login</a></p>
-    <p>Founding pilot offer locked 2026-12-22. Honest status: no external customer case studies claimed yet.</p>
+    <p>Operating name: QISCT · Houston, Texas · <a href="/">qiscp.com</a> · <a href="/pricing">Pricing</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · Legal contact: <a href="mailto:team@qiscp.com">team@qiscp.com</a></p>
   </footer>
 </main>
+<script>
+document.getElementById('applyForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const st = document.getElementById('fStatus');
+  const fd = new FormData(e.target);
+  const payload = Object.fromEntries(fd.entries());
+  payload.locations_count = Number(payload.locations_count || 1);
+  st.textContent = 'Sending to local HQ intake…';
+  try {
+    const r = await fetch('http://127.0.0.1:8788/api/pilot-apply', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.ok) {
+      st.textContent = 'Application recorded locally at ' + (j.received_at || 'now') + '.';
+      e.target.reset();
+    } else {
+      st.textContent = 'Not submitted (' + (j.error || ('HTTP ' + r.status)) + '). Nothing was recorded.';
+    }
+  } catch (err) {
+    st.textContent = 'Local HQ intake server is offline from this browser right now. Nothing was submitted or faked — email legal/pilot contact only after intake is exposed privately.';
+  }
+});
+</script>
 </body>
 </html>

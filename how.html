@@ -264,7 +264,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
           <li class="red" data-t="0"><b>You set an objective</b><span>What you want done, with your limits.</span></li>
           <li data-t="0.9"><b>Your workforce takes it</b><span>The agents suited to it plan the work.</span></li>
           <li data-t="2.1"><b>QISC routes it</b><span>Each supported problem goes to an exact or proven solver.</span></li>
-          <li data-t="3.1"><b>Computing runs it</b><span>CPU and GPU, or quantum hardware when the problem needs it, within a monthly quantum allowance.</span></li>
+          <li data-t="3.1"><b>Computing runs it</b><span>CPU and GPU handle live work. Quantum optimization is currently simulation / Phase A only.</span></li>
           <li data-t="4.3"><b>A checked answer comes back</b><span>Re-checked against your rules, with its record.</span></li>
         </ol>
       </div>
@@ -282,7 +282,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
           <li class="goal"><b>Objectives</b><span>What you want done, and the limits it must keep.</span></li>
           <li><b>Workforce</b><span>Agents plan the work and break it into tasks.</span></li>
           <li class="qisc"><b>QISC</b><span>Models each task as maths, picks the method and re-checks supported answers.</span></li>
-          <li><b>CPU · GPU · QPU</b><span>CPU and GPU run most work. Quantum hardware runs automatically when a problem needs it, within a monthly quantum allowance; otherwise QISC uses the classical answer.</span></li>
+          <li><b>CPU · GPU · QPU</b><span>CPU and GPU run all live work. Quantum optimization is currently offline simulation / Phase A only; the classical baseline ships by default.</span></li>
         </ol>
         <div class="stk-ch up" aria-hidden="true"><i></i><i></i><i></i></div>
       </div>
@@ -311,7 +311,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
                 <label class="mode"><input type="radio" name="pv-mode" value="auto" checked><b>Auto</b><small>QISC selects the appropriate backend.</small></label>
                 <label class="mode"><input type="radio" name="pv-mode" value="local"><b>Local only</b><small>No external computation.</small></label>
                 <label class="mode"><input type="radio" name="pv-mode" value="classical"><b>Classical</b><small>Approved CPU, GPU and classical services.</small></label>
-                <label class="mode"><input type="radio" name="pv-mode" value="hybrid" aria-describedby="pv-hybrid"><b>Hybrid</b><small>Classical and eligible quantum workloads: <em id="pv-hybrid">quantum hardware runs when needed, within a monthly quantum allowance; otherwise QISC uses the classical answer</em>.</small></label>
+                <label class="mode"><input type="radio" name="pv-mode" value="hybrid" aria-describedby="pv-hybrid"><b>Hybrid</b><small>Classical plus offline research: <em id="pv-hybrid">quantum optimization is currently simulation / Phase A only; classical solvers run all live work</em>.</small></label>
               </fieldset>
             </div>
             <div>
@@ -344,7 +344,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
       </div>
       <p class="tcap cp-ty"><span class="tc-vis" aria-hidden="true"></span><span class="sr" aria-live="off"></span></p>
       <ul class="cp-grid" aria-label="QISCP capabilities"></ul>
-      <p class="cp-note-s">Illustrations of each capability, drawn to explain it; they are not recordings of runs. Quantum hardware runs only when a problem needs it, within the plan's monthly quantum allowance.</p>
+      <p class="cp-note-s">Illustrations of each capability, drawn to explain it; they are not recordings of runs. Quantum optimization is currently simulation / Phase A only; classical solvers run all live work.</p>
       <dialog class="cp-dlg" aria-labelledby="cp-dh">
         <div>
           <div class="cp-dtop"><span class="cp-dn"></span><span class="cp-tag">Illustration</span></div>
