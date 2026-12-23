@@ -102,7 +102,7 @@
   </div>
 
   <h2 id="apply">Apply for the Founding Pilot</h2>
-  <p class="notice" style="margin:8px 0 12px">Applications submit directly to our local HQ intake server (zero third-party form brokers). If the local intake server is offline, your browser will tell you honestly — nothing is ever faked as submitted.</p>
+  <p class="notice" style="margin:8px 0 12px">Submit directly to our approved contact (<strong>team@qiscp.com</strong>) with zero third-party form brokers. Clicking <strong>Prepare email application</strong> opens a pre-filled draft to <code>team@qiscp.com</code> — or click <strong>Submit to local HQ</strong> when connected to our local HQ intake server.</p>
   <form id="applyForm">
     <div class="frow">
       <label>Your name *<input name="name" required autocomplete="name"></label>
@@ -123,23 +123,60 @@
       <label>Owner contact email *<input name="email" type="email" required autocomplete="email"></label>
       <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
     </div>
-    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-      <button type="submit" class="btn">Submit application</button>
-      <span class="fstatus" id="fStatus">Ready. Stored in local seat-scoped HQ intake only.</span>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <button type="submit" class="btn">Prepare email application →</button>
+      <button type="button" class="btn alt" id="copyBtn">Copy summary</button>
+      <button type="button" class="btn alt" id="hqBtn">Submit to local HQ</button>
     </div>
+    <p class="fstatus" id="fStatus">Ready. Zero third-party form brokers — nothing is ever faked as submitted.</p>
   </form>
 
   <footer>
-    <p>Operating name: QISCT · Houston, Texas · <a href="/">qiscp.com</a> · <a href="/pricing">Pricing</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · Legal contact: <a href="mailto:team@qiscp.com">team@qiscp.com</a></p>
+    <p>Operator: Ammar Mosleh · Operating name: QISCT · Houston, Texas · <a href="/">qiscp.com</a> · <a href="/pricing">Pricing</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · Contact: <a href="mailto:team@qiscp.com">team@qiscp.com</a></p>
   </footer>
 </main>
 <script>
-document.getElementById('applyForm').addEventListener('submit', async e => {
+function buildSummary(form) {
+  const fd = new FormData(form);
+  const d = Object.fromEntries(fd.entries());
+  d.locations_count = Number(d.locations_count || 1);
+  const body = [
+    'QISCP Houston Founding Pilot Application ($499 setup + $199/mo)',
+    'Name: ' + (d.name || ''),
+    'Business: ' + (d.business || ''),
+    'Type: ' + (d.business_type || ''),
+    'Locations: ' + d.locations_count,
+    'Email: ' + (d.email || ''),
+    'Phone: ' + (d.phone || '—'),
+    'Workflow: ' + (d.current_content_workflow || ''),
+    'Source: qiscp.com/pilot/#apply'
+  ].join('\n');
+  return { payload: d, subject: 'QISCP Pilot Application — ' + (d.business || d.name || 'Houston'), body };
+}
+document.getElementById('applyForm').addEventListener('submit', e => {
   e.preventDefault();
   const st = document.getElementById('fStatus');
-  const fd = new FormData(e.target);
-  const payload = Object.fromEntries(fd.entries());
-  payload.locations_count = Number(payload.locations_count || 1);
+  const s = buildSummary(e.target);
+  const href = 'mailto:team@qiscp.com?subject=' + encodeURIComponent(s.subject) + '&body=' + encodeURIComponent(s.body);
+  window.location.href = href;
+  st.textContent = 'Email draft opened for team@qiscp.com. Hit Send in your mail app (or use Copy summary if no mail app is configured).';
+});
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  const form = document.getElementById('applyForm');
+  const st = document.getElementById('fStatus');
+  if (!form.reportValidity()) return;
+  try {
+    await navigator.clipboard.writeText(buildSummary(form).body);
+    st.textContent = 'Application summary copied — paste and send to team@qiscp.com.';
+  } catch (err) {
+    st.textContent = 'Clipboard blocked by browser. Select and copy manually after opening draft.';
+  }
+});
+document.getElementById('hqBtn').addEventListener('click', async () => {
+  const form = document.getElementById('applyForm');
+  const st = document.getElementById('fStatus');
+  if (!form.reportValidity()) return;
+  const { payload } = buildSummary(form);
   st.textContent = 'Sending to local HQ intake…';
   try {
     const r = await fetch('http://127.0.0.1:8788/api/pilot-apply', {
@@ -150,12 +187,12 @@ document.getElementById('applyForm').addEventListener('submit', async e => {
     const j = await r.json().catch(() => ({}));
     if (r.ok && j.ok) {
       st.textContent = 'Application recorded locally at ' + (j.received_at || 'now') + '.';
-      e.target.reset();
+      form.reset();
     } else {
       st.textContent = 'Not submitted (' + (j.error || ('HTTP ' + r.status)) + '). Nothing was recorded.';
     }
   } catch (err) {
-    st.textContent = 'Local HQ intake server is offline from this browser right now. Nothing was submitted or faked — email legal/pilot contact only after intake is exposed privately.';
+    st.textContent = 'Local HQ intake server is unreachable from this browser. Use "Prepare email application" to send to team@qiscp.com.';
   }
 });
 </script>
