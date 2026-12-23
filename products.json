@@ -1,211 +1,36 @@
 {
- "schema": "qiscp-products/0.2",
- "updated": "2026-12-06",
- "source": "",
- "rule": "Nothing is on sale or downloadable yet; every plan's button joins the waitlist. Each plan feature is available (built and working in QISCP; downloads are not open yet), experimental (works, but unproven or shown only on our own machine) or upcoming (planned). Prices are launch prices that may change after pilots.",
- "products": [
-  {
-   "id": "community",
-   "name": "QISCP Community",
-   "status": "waitlist",
-   "price": {
-    "amount": 0,
-    "currency": "USD",
-    "period": "month"
-   },
-   "for": "learning, local examples and evaluation",
-   "local_only": true,
-   "available": [
-    "your own empty workspace",
-    "a tested agent and objectives",
-    "one health view",
-    "approvals in the app",
-    "multi-agent projects"
-   ],
-   "experimental": [
-    "local intelligence on your own computer",
-    "guided QISC Optimize examples with verified answers"
-   ],
-   "upcoming": [],
-   "cta": "Join the waitlist",
-   "quantum": "paid plans only"
-  },
-  {
-   "id": "starter",
-   "name": "QISCP Starter",
-   "status": "waitlist",
-   "price": {
-    "amount": 19,
-    "currency": "USD",
-    "period": "month"
-   },
-   "for": "individuals",
-   "quantum": "included: quantum hardware runs when a problem needs it, within a monthly quantum allowance (sizes not published yet)",
-   "available": [
-    "your own workspace",
-    "a tested agent and objectives",
-    "one health view",
-    "approvals in the app",
-    "multi-agent projects"
-   ],
-   "experimental": [],
-   "upcoming": [],
-   "cta": "Join the waitlist"
-  },
-  {
-   "id": "professional",
-   "name": "QISCP Professional",
-   "status": "waitlist",
-   "price": {
-    "amount": 49,
-    "currency": "USD",
-    "period": "month"
-   },
-   "for": "developers, creators and individual professionals",
-   "available": [
-    "your own workspace",
-    "a tested agent and objectives",
-    "one health view",
-    "approvals in the app",
-    "multi-agent projects"
-   ],
-   "experimental": [
-    "permissions and usage budgets",
-    "authorized external models within your budget"
-   ],
-   "upcoming": [
-    "your own HQ and agents, created without code",
-    "QISC Optimize on your own projects",
-    "personal data center"
-   ],
-   "cta": "Join the waitlist",
-   "quantum": "included: quantum hardware runs when a problem needs it, within a monthly quantum allowance (sizes not published yet)"
-  },
-  {
-   "id": "team",
-   "name": "QISCP Team",
-   "status": "waitlist",
-   "price": {
-    "amount": 249,
-    "currency": "USD",
-    "period": "month"
-   },
-   "for": "small teams running shared workflows",
-   "available": [
-    "your own workspace",
-    "a tested agent and objectives",
-    "one health view",
-    "approvals in the app",
-    "multi-agent projects"
-   ],
-   "experimental": [],
-   "upcoming": [
-    "shared workspace and roles",
-    "departments and workflows",
-    "integrations",
-    "weekly team report"
-   ],
-   "cta": "Join the waitlist",
-   "quantum": "included: quantum hardware runs when a problem needs it, within a monthly quantum allowance (sizes not published yet)"
-  },
-  {
-   "id": "business",
-   "name": "QISCP Business",
-   "status": "waitlist",
-   "price": {
-    "amount": 750,
-    "currency": "USD",
-    "period": "month"
-   },
-   "for": "businesses deploying operational intelligence and managed HQ workflows",
-   "available": [
-    "your own workspace",
-    "a tested agent and objectives",
-    "one health view",
-    "approvals in the app",
-    "multi-agent projects"
-   ],
-   "experimental": [
-    "computational budgets and permissions"
-   ],
-   "upcoming": [
-    "private company intelligence system",
-    "customizable autonomous departments",
-    "continuous project and workforce optimization",
-    "local and authorized external computing",
-    "persistent organizational memory",
-    "business integrations and automated workflows",
-    "verified deliverables and performance reporting",
-    "dedicated onboarding and business support"
-   ],
-   "cta": "Join the waitlist",
-   "quantum": "included: quantum hardware runs when a problem needs it, within a monthly quantum allowance (sizes not published yet)"
-  },
-  {
-   "id": "enterprise",
-   "name": "QISCP Enterprise",
-   "status": "quoted",
-   "price": null,
-   "for": "larger organizations requiring dedicated deployment and additional support",
-   "available": [
-    "your own workspace",
-    "a tested agent and objectives",
-    "one health view",
-    "approvals in the app",
-    "multi-agent projects"
-   ],
-   "experimental": [],
-   "upcoming": [
-    "dedicated deployment",
-    "custom limits and support",
-    "security review on request"
-   ],
-   "cta": "Talk to us",
-   "quantum": "included: quantum hardware runs when a problem needs it, within a monthly quantum allowance (sizes not published yet)"
-  },
-  {
-   "id": "api",
-   "name": "QISCP API",
-   "status": "coming",
-   "price": {
-    "amount": 29,
-    "currency": "USD",
-    "period": "month",
-    "from": true
-   },
-   "for": "Developers",
-   "line": "Send a problem from your own software and get back a checked answer with its record.",
-   "waits_on": [
-    "a hosted API with keys, rate limits and metering"
-   ],
-   "cta": "Join the waitlist"
-  },
-  {
-   "id": "solutions",
-   "name": "QISCP Solutions",
-   "status": "conversation",
-   "price": {
-    "amount": 750,
-    "currency": "USD",
-    "period": "month",
-    "from": true
-   },
-   "for": "Businesses that want it set up for them",
-   "line": "We study your operations, then agree in writing what to try and how it will be measured.",
-   "note": "Every engagement starts with a free conversation; nothing is charged until the scope is agreed in writing.",
-   "cta": "Book a conversation"
-  },
-  {
-   "id": "core",
-   "name": "QISCP CORE",
-   "status": "coming",
-   "price": null,
-   "for": "Everyone, later",
-   "line": "A dedicated machine for persistent local computation.",
-   "waits_on": [
-    "hardware development"
-   ],
-   "cta": "Join the waitlist"
-  }
- ]
+  "schema": "qiscp-products/0.3",
+  "updated": "2026-12-22",
+  "rule": "Unified pilot offer locked Dec 22, 2026. All prior tiered plans (Starter, Professional, Team, Business, API, Solutions) are superseded. No automatic renewal promise, no guaranteed ROI, no discount without founder approval.",
+  "products": [
+    {
+      "id": "replay-step-1",
+      "name": "Step 1 — Free 15-Minute Replay",
+      "status": "open",
+      "price": { "amount": 0, "currency": "USD", "period": "one-time" },
+      "for": "Houston creative, video, and social agencies (5–25 staff) and local multi-location businesses",
+      "summary": "Replay one messy week with anonymous or redacted tasks. No logins, no client names, no account access.",
+      "cta": "Request free replay",
+      "url": "https://qiscp.com/pilot/#apply"
+    },
+    {
+      "id": "founding-pilot-step-2",
+      "name": "Step 2 — Founding Pilot",
+      "status": "open",
+      "price": { "setup": 499, "monthly": 199, "currency": "USD", "period": "month" },
+      "for": "Houston creative, video, and social agencies (5–25 staff) and local multi-location businesses",
+      "lead_problem": "Rush job scheduling plus local content and operations workflow",
+      "proof_metric": "Verified tasks completed per week per dollar, human interventions counted",
+      "terms": [
+        "Owner approves every release",
+        "Weekly measured proof report",
+        "No automatic renewal promise",
+        "No guaranteed ROI or savings",
+        "No discount without Ammar approval"
+      ],
+      "quantum": "Offline simulation / Phase A research only; live work runs on classical software.",
+      "cta": "Apply after free replay",
+      "url": "https://qiscp.com/pilot/#apply"
+    }
+  ]
 }
