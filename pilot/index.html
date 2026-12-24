@@ -3,202 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>QISCP · Houston Founding Pilot — Request a Quote</title>
-<meta name="description" content="Local AI content and operations workflow for Houston marketing agencies and multi-location businesses. Ingestion to review board. Owner approves every release.">
+<title>QISCP · Houston founding pilot</title>
+<meta name="description" content="For Houston marketing agencies and multi-location businesses. A workspace on your computer, checked work and owner approval on every release.">
+
 <link rel="canonical" href="https://qiscp.com/pilot/">
-<link rel="icon" href="/brand/mark-white.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website"><meta property="og:site_name" content="QISCP"><meta property="og:url" content="https://qiscp.com/pilot/">
+<meta property="og:title" content="QISCP · Houston founding pilot"><meta property="og:description" content="For Houston marketing agencies and multi-location businesses. A workspace on your computer, checked work and owner approval on every release.">
+<meta property="og:image" content="https://qiscp.com/media/v2/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The QISCP machine, with one red light."><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/brand/mark.svg" type="image/svg+xml" media="(prefers-color-scheme: light)"><link rel="icon" href="/brand/mark-white.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap">
-<style>
-  :root{--bg:#000;--ink:#f5f5f5;--mute:#b0b3b9;--silver:#c9cbd0;--line:#2a2b30;--panel:#111214;--red:#ff3b5c;color-scheme:dark}
-  *{box-sizing:border-box}
-  html{scroll-padding-top:84px}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,-apple-system,BlinkMacSystemFont,sans-serif}
-  header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px clamp(18px,4vw,48px);background:rgba(0,0,0,.92);border-bottom:1px solid var(--line)}
-  header nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-  header a{color:var(--silver);text-decoration:none;font-size:14px}
-  header a:hover{color:var(--ink)}
-  main{max-width:940px;margin:0 auto;padding:clamp(36px,6vw,72px) clamp(18px,4vw,32px)}
-  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
-  h1,h2{font-family:"Chakra Petch",sans-serif;scroll-margin-top:84px}
-  h1{font-size:clamp(34px,5.5vw,58px);line-height:1.05;margin:0 0 16px}
-  .lede{color:#d4d5d9;font-size:18px;max-width:65ch;margin:0 0 28px}
-  .price-band{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:22px 24px;margin:0 0 36px}
-  .price{font:700 clamp(28px,4vw,42px)/1 "Chakra Petch",sans-serif}
-  .price small{display:block;font:500 14px Archivo,sans-serif;color:var(--mute);margin-top:6px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;background:var(--red);color:#fff;font:600 15px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer}
-  .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin:24px 0}
-  .card{background:var(--panel);border:1px solid var(--line);padding:20px}
-  .card h2{font-size:20px;margin:0 0 10px}
-  .card ul{margin:0;padding-left:18px;color:#d4d5d9;font-size:14.5px;display:grid;gap:6px}
-  .notice{border-left:3px solid var(--red);background:var(--panel);padding:14px 18px;color:#d4d5d9;font-size:14.5px;margin:28px 0}
-  form#applyForm{background:var(--panel);border:1px solid var(--line);padding:24px;display:grid;gap:14px;margin-top:16px}
-  .frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-  form label{font-size:13.5px;color:var(--silver);display:grid;gap:6px}
-  form input,form select,form textarea{background:#09090b;border:1px solid var(--line);color:var(--ink);padding:10px 12px;font:inherit;width:100%}
-  .fstatus{font-size:14px;color:var(--silver);margin:4px 0 0}
-  footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
-  footer a{color:var(--silver)}
-</style>
+<link rel="stylesheet" href="/brand/q.css?v=20261224c">
 </head>
 <body>
-<header>
-  <a href="/" aria-label="QISCP home"><img src="/brand/qiscp-white.svg" alt="QISCP" width="110" height="33"></a>
-  <nav aria-label="Primary">
-    <a href="/how">How it works</a>
-    <a href="/pilot/">Pilot</a>
-    <a href="/quote/">Request a quote</a>
-    <a href="https://qisct.com/research">Research</a>
-    <a href="/login/">Seat login</a>
-  </nav>
-</header>
-<main>
-  <p class="eyebrow">Houston Founding Pilot · Unified Offer</p>
-  <h1>Can you take that rush job and still deliver on Friday?</h1>
-  <p class="lede">Built for <strong>Houston creative, video, and social agencies (5–25 staff)</strong> and <strong>local multi-location businesses</strong>. Delivery scheduling plus local content and operations workflow — owner approves every release, with a weekly measured proof report.</p>
+<a class="skip" href="#top">Skip to content</a>
+<header class="bar"><a class="logo" href="/" aria-label="QISCP home"><img src="/brand/qiscp-white.svg" alt="" width="116" height="35"></a>
+<nav aria-label="Main"><a href="/#how">How it works</a><a href="/#parts">Take it apart</a><a href="/#proof">Proof</a><a href="/pilot/" aria-current=page>Pilot</a><a href="https://qisct.com/research">Research</a><a href="/login/">Seat login</a></nav><a class="btn" href="/quote/">Request a quote</a><button class="menu" type="button" aria-expanded="false" aria-controls="sheet">Menu</button></header>
+<div class="sheet" id="sheet"><a href="/#how">How it works</a><a href="/#parts">Take it apart</a><a href="/#proof">Proof</a><a href="/pilot/" aria-current=page>Pilot</a><a href="https://qisct.com/research">Research</a><a href="/login/">Seat login</a><a href="/how" class="sub">Architecture and limits</a><a href="/#faq" class="sub">Questions</a><a href="https://qisct.com" class="sub">QISCT, our parent company</a></div>
+<main id="top" class="page">
+  <h1>Take the rush job. Still deliver Friday.</h1>
+  <p class="lede">For Houston creative, video and social agencies of 5 to 25 people, and local businesses with more than one location. QISCP shows what fits, what moves and which deadline needs a conversation. Your lead decides.</p>
+  <div class="acts"><a class="btn" href="/quote/">Request a quote</a><a class="btn line" href="#apply">Apply by email</a></div>
 
-  <div class="price-band">
-    <div class="price">Step 1: Free 15-min replay<small>One messy week · anonymous or redacted tasks · no logins · no client names · no account access</small></div>
-    <div class="price" style="border-left:1px solid var(--line);padding-left:20px">Step 2: Private quote<small>Quoted after scoping meeting · pick a time and tell us when you want it done · no guaranteed ROI</small></div>
-    <a class="btn" href="/quote/">Request a quote →</a>
+  <section class="fit" aria-labelledby="fit-h">
+    <div><h2 id="fit-h">Does it fit this week?</h2><p class="lede" style="margin-top:16px">Move the sliders. This is simple arithmetic to show the idea; the real check also looks at people, skills and due dates.</p>
+      <label>Hours your team has <output id="o1">32</output><input type="range" id="f1" min="8" max="80" value="32"></label>
+      <label>Hours already promised <output id="o2">29</output><input type="range" id="f2" min="0" max="80" value="29"></label>
+      <label>The rush job <output id="o3">6</output><input type="range" id="f3" min="0" max="30" value="6"></label></div>
+    <div class="gauge" role="img" aria-labelledby="fitmsg"><div class="cap"><i id="b2"></i><i id="b3"></i><b></b></div><p id="fitmsg" aria-live="polite"></p></div>
+  </section>
+
+  <div class="two-col" style="grid-template-columns:1fr 1fr">
+    <div class="rows"><h2 style="font-size:clamp(28px,3vw,42px);margin-bottom:22px">What you get</h2>
+      <div><b>A workspace on your computer</b><span>Set up with you, ready for a first verified task within seven days of a signed pilot.</span></div>
+      <div><b>The AI Marketing Agency preset</b><span>Python, FFmpeg and FFprobe, with Blender, Node and Ollama if you want them.</span></div>
+      <div><b>A review board</b><span>From raw files to edits to review. The owner approves before anything is released.</span></div>
+      <div><b>A weekly proof report</b><span>Prepared by hand during the pilot: verified tasks, interventions, cost, time and rejections.</span></div></div>
+    <div class="rows"><h2 style="font-size:clamp(28px,3vw,42px);margin-bottom:22px">What to expect</h2>
+      <div><b>First, a free 15-minute replay</b><span>One messy week, with names removed. No logins, client names or account access.</span></div>
+      <div><b>Then, a private quote</b><span>After a scoping meeting. We don't promise automatic renewal, discounts or a guaranteed return.</span></div>
+      <div><b>One number to judge it by</b><span>Verified tasks completed per week per dollar, with human interventions counted.</span></div>
+      <div><b>Not included yet</b><span>Auto-publishing to TikTok, Instagram, X or LetsNavi, automatic transcription, and paid trend-scanning feeds.</span></div></div>
   </div>
 
-  <p class="notice"><strong>Example rush-job check:</strong> 32h available · 29h committed · 6h rush = <strong>35h (3 hours short)</strong>. QISCP shows what fits, what moves, and which deadline needs a conversation. Your lead decides — always.</p>
-
-  <div class="grid">
-    <section class="card">
-      <h2>Who it is for</h2>
-      <ul>
-        <li>Houston creative, video, and social agencies with <strong>5–25 staff</strong> hit by rush jobs most weeks.</li>
-        <li>Local multi-location businesses needing repeatable delivery scheduling and content/ops turnaround.</li>
-        <li>Owners or leads reachable directly — no enterprise procurement cycles.</li>
-      </ul>
-    </section>
-    <section class="card">
-      <h2>The one job</h2>
-      <ul>
-        <li><strong>Rush job scheduling</strong> plus local content &amp; operations workflow (ingestion → editing/rendering → review board → owner release).</li>
-        <li>Proof metric: <strong>verified tasks completed per week per dollar</strong>, with human interventions counted.</li>
-        <li>Terms: <strong>no automatic renewal promise, no guaranteed ROI, no discount without Ammar.</strong></li>
-      </ul>
-    </section>
-    <section class="card">
-      <h2>Included</h2>
-      <ul>
-        <li>Setup of a workspace on your own computer.</li>
-        <li>AI Marketing Agency preset (Python, FFmpeg, FFprobe; optional Blender/Node/Ollama).</li>
-        <li>Review board workflow with mandatory owner approval before release.</li>
-        <li>Weekly proof report, prepared by hand during the pilot (verified tasks, interventions, cost, time taken, review rejections).</li>
-        <li>7-day onboarding from signed pilot to first verified task.</li>
-      </ul>
-    </section>
-    <section class="card">
-      <h2>Not included yet</h2>
-      <ul>
-        <li>No social media auto-publishing (TikTok, Instagram, X, or LetsNavi OAuth gated).</li>
-        <li>No automated audio transcription (pending local-model gate).</li>
-        <li>No paid trend-scanning feeds (requires API key and separate budget cap).</li>
-        <li>No guaranteed follower, revenue, or ROI outcomes.</li>
-      </ul>
-    </section>
-  </div>
-
-  <h2 id="apply">Apply for the Founding Pilot</h2>
-  <p class="notice" style="margin:8px 0 12px">Submit directly to our approved contact (<strong>team@qiscp.com</strong>) with zero third-party form brokers. Clicking <strong>Prepare email application</strong> opens a pre-filled draft to <code>team@qiscp.com</code> — or click <strong>Submit to local HQ</strong> when connected to our local HQ intake server.</p>
-  <form id="applyForm">
-    <div class="frow">
-      <label>Your name *<input name="name" required autocomplete="name"></label>
-      <label>Business name *<input name="business" required autocomplete="organization"></label>
-    </div>
-    <div class="frow">
-      <label>Business type *
-        <select name="business_type" required>
-          <option value="agency">Small marketing agency</option>
-          <option value="multi-location">Local multi-location business</option>
-          <option value="other">Other</option>
-        </select>
-      </label>
-      <label>Number of locations *<input name="locations_count" type="number" min="1" value="1" required></label>
-    </div>
-    <label>Current content workflow *<textarea name="current_content_workflow" rows="3" required placeholder="How do you cut, review, and approve content today?"></textarea></label>
-    <div class="frow">
-      <label>Owner contact email *<input name="email" type="email" required autocomplete="email"></label>
+  <section id="apply" style="margin-top:clamp(80px,10vw,150px);max-width:860px"><h2>Apply for the pilot</h2>
+    <p class="lede" style="margin:18px 0 34px">This writes an email to team@qiscp.com for you to check and send. Nothing is submitted until you send it.</p>
+    <form id="applyForm" class="form">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Business name<input name="business" required autocomplete="organization"></label>
+      <label>Business type<select name="business_type" required><option value="agency">Small marketing agency</option><option value="multi-location">Local multi-location business</option><option value="other">Other</option></select></label>
+      <label>Number of locations<input name="locations_count" type="number" min="1" value="1" required></label>
+      <label class="wide">How do you cut, review and approve content today?<textarea name="current_content_workflow" rows="4" required></textarea></label>
+      <label>Owner's email<input name="email" type="email" required autocomplete="email"></label>
       <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
-    </div>
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-      <button type="submit" class="btn">Prepare email application →</button>
-      <button type="button" class="btn alt" id="copyBtn">Copy summary</button>
-      <button type="button" class="btn alt" id="hqBtn">Submit to local HQ</button>
-    </div>
-    <p class="fstatus" id="fStatus">Ready. Zero third-party form brokers — nothing is ever faked as submitted.</p>
-  </form>
-
-  <footer>
-    <p>Operator: Ammar Mosleh · Operating name: QISCT · Houston, Texas · <a href="/">qiscp.com</a> · <a href="/quote/">Request a quote</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · Contact: <a href="mailto:team@qiscp.com">team@qiscp.com</a></p>
-  </footer>
+      <div class="acts wide"><button type="submit" class="btn">Write the email</button><button type="button" class="btn line" id="copyBtn">Copy instead</button><button type="button" class="btn line" id="hqBtn" hidden>Send to local HQ</button></div>
+      <p class="small wide" id="fStatus" role="status"></p>
+    </form>
+  </section>
 </main>
+<style>
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,104px);align-items:center;margin-top:clamp(80px,10vw,150px)}
+.fit h2{font-size:clamp(32px,4.4vw,64px)}.fit label{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:22px;color:var(--soft)}.fit output{color:#fff;font:600 20px "Chakra Petch",sans-serif;font-variant-numeric:tabular-nums}
+.fit input{grid-column:1/-1;width:100%;height:28px;accent-color:#fff;cursor:pointer}
+.gauge .cap{position:relative;height:clamp(240px,34vw,420px);border:1px solid #3a3d44;border-radius:22px;overflow:hidden;background:#08090a}
+.gauge i{position:absolute;left:0;right:0;bottom:0;height:0;transition:height .5s var(--out),bottom .5s var(--out)}#b2{background:linear-gradient(100deg,#6f747d,#c9cdd4 40%,#83888f)}#b3{background:#fff;border-top:4px solid #000}
+.gauge .cap b{position:absolute;left:0;right:0;bottom:var(--cap,60%);height:0;border-top:2px dashed #fff;mix-blend-mode:difference;transition:bottom .5s var(--out)}
+.gauge p{margin-top:20px;font:600 clamp(20px,2vw,28px)/1.25 "Chakra Petch",sans-serif;min-height:2.5em}
+@media(max-width:800px){.fit{grid-template-columns:minmax(0,1fr)}.two-col{grid-template-columns:minmax(0,1fr)!important}}
+</style>
 <script>
-function buildSummary(form) {
-  const fd = new FormData(form);
-  const d = Object.fromEntries(fd.entries());
-  d.locations_count = Number(d.locations_count || 1);
-  const body = [
-    'QISCP Houston Founding Pilot Application — private quote after scoping',
-    'Name: ' + (d.name || ''),
-    'Business: ' + (d.business || ''),
-    'Type: ' + (d.business_type || ''),
-    'Locations: ' + d.locations_count,
-    'Email: ' + (d.email || ''),
-    'Phone: ' + (d.phone || '—'),
-    'Workflow: ' + (d.current_content_workflow || ''),
-    'Source: qiscp.com/pilot/#apply'
-  ].join('\n');
-  return { payload: d, subject: 'QISCP Pilot Application — ' + (d.business || d.name || 'Houston'), body };
-}
-document.getElementById('applyForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const st = document.getElementById('fStatus');
-  const s = buildSummary(e.target);
-  const href = 'mailto:team@qiscp.com?subject=' + encodeURIComponent(s.subject) + '&body=' + encodeURIComponent(s.body);
-  window.location.href = href;
-  st.textContent = 'Email draft opened for team@qiscp.com. Hit Send in your mail app (or use Copy summary if no mail app is configured).';
-});
-document.getElementById('copyBtn').addEventListener('click', async () => {
-  const form = document.getElementById('applyForm');
-  const st = document.getElementById('fStatus');
-  if (!form.reportValidity()) return;
-  try {
-    await navigator.clipboard.writeText(buildSummary(form).body);
-    st.textContent = 'Application summary copied — paste and send to team@qiscp.com.';
-  } catch (err) {
-    st.textContent = 'Clipboard blocked by browser. Select and copy manually after opening draft.';
-  }
-});
-document.getElementById('hqBtn').addEventListener('click', async () => {
-  const form = document.getElementById('applyForm');
-  const st = document.getElementById('fStatus');
-  if (!form.reportValidity()) return;
-  const { payload } = buildSummary(form);
-  st.textContent = 'Sending to local HQ intake…';
-  try {
-    const r = await fetch('http://127.0.0.1:8788/api/pilot-apply', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    const j = await r.json().catch(() => ({}));
-    if (r.ok && j.ok) {
-      st.textContent = 'Application recorded locally at ' + (j.received_at || 'now') + '.';
-      form.reset();
-    } else {
-      st.textContent = 'Not submitted (' + (j.error || ('HTTP ' + r.status)) + '). Nothing was recorded.';
-    }
-  } catch (err) {
-    st.textContent = 'Local HQ intake server is unreachable from this browser. Use "Prepare email application" to send to team@qiscp.com.';
-  }
-});
+const $=id=>document.getElementById(id),F=[1,2,3].map(i=>$('f'+i));
+function fit(){const [a,c,r]=F.map((f,i)=>{$('o'+(i+1)).textContent=f.value;return +f.value}),top=Math.max(a,c+r,1)*1.12,d=a-c-r,h=n=>n+(n===1?' hour':' hours');
+$('b2').style.height=c/top*100+'%';$('b3').style.height=r/top*100+'%';$('b3').style.bottom=c/top*100+'%';document.querySelector('.cap').style.setProperty('--cap',a/top*100+'%');
+$('fitmsg').textContent=d>=0?'It fits, with '+h(d)+' to spare.':h(-d)+' short. Something has to move, or a deadline needs a conversation.'}
+F.forEach(f=>f.addEventListener('input',fit));fit();
+const form=$('applyForm'),st=$('fStatus');
+function summary(){const d=Object.fromEntries(new FormData(form).entries());d.locations_count=Number(d.locations_count||1);
+return{payload:d,subject:'QISCP pilot application: '+(d.business||d.name||'Houston'),body:['QISCP founding pilot application','Name: '+d.name,'Business: '+d.business,'Type: '+d.business_type,'Locations: '+d.locations_count,'Email: '+d.email,'Phone: '+(d.phone||'not given'),'Workflow: '+d.current_content_workflow,'Source: qiscp.com/pilot/#apply'].join('\n')}}
+form.addEventListener('submit',e=>{e.preventDefault();const s=summary();location.href='mailto:team@qiscp.com?subject='+encodeURIComponent(s.subject)+'&body='+encodeURIComponent(s.body);st.textContent='Your email app should open with the application ready. Press send there. If nothing opened, use Copy instead.'});
+$('copyBtn').onclick=async()=>{if(!form.reportValidity())return;try{await navigator.clipboard.writeText(summary().body);st.textContent='Copied. Paste it into an email to team@qiscp.com.'}catch{st.textContent='Your browser blocked copying. Use Write the email.'}};
+// For our own machine only: /pilot/?hq=1 shows the button that posts to the local intake server.
+if(new URLSearchParams(location.search).has('hq'))$('hqBtn').hidden=false;
+$('hqBtn').onclick=async()=>{if(!form.reportValidity())return;st.textContent='Sending to local HQ.';try{const r=await fetch('http://127.0.0.1:8788/api/pilot-apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(summary().payload)}),j=await r.json().catch(()=>({}));if(r.ok&&j.ok){st.textContent='Recorded in local HQ at '+(j.received_at||'now')+'.';form.reset()}else st.textContent='Not recorded: '+(j.error||'HTTP '+r.status)+'.'}catch{st.textContent='The local HQ intake isn\'t running on this computer. Nothing was recorded.'}};
 </script>
+<footer class="foot"><div><img src="/brand/qiscp-white.svg" alt="QISCP" width="116" height="35"><p style="margin-top:12px;max-width:24em">Built in Houston, Texas. Part of <a href="https://qisct.com">QISCT</a>, alongside LetsNavi and NAVAURIC.</p></div>
+<div><h3>Product</h3><ul><li><a href="/#how">How it works</a></li><li><a href="/how">Architecture and limits</a></li><li><a href="/pilot/">Founding pilot</a></li><li><a href="/quote/">Request a quote</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="https://qisct.com">QISCT</a></li><li><a href="https://qisct.com/research">Research</a></li><li><a href="/login/">Seat login</a></li></ul></div>
+<div><h3>Legal</h3><ul><li><a href="/terms">Terms (draft)</a></li><li><a href="/privacy">Privacy (draft)</a></li><li><a href="mailto:team@qiscp.com">team@qiscp.com</a></li></ul></div>
+<p class="end">© 2026 QISCT / QISCP, Houston, Texas</p></footer>
+<script type="module" src="/brand/nav.js?v=20261224c"></script>
 </body>
 </html>
