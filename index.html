@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>QISCP · Local intelligence that checks its work</title>
-<meta name="description" content="QISCP runs a local content and operations workflow for Houston marketing agencies and multi-location businesses. Verified work, review board control, owner approval before every release. Founding pilot: pricing private, quoted after a scoping meeting.">
+<title>QISCP · Your local data center. Your autonomous army. One seat.</title>
+<meta name="description" content="QISCP is a local-first workforce for Houston marketing agencies and multi-location businesses. You give it a job, software agents draft the work, checks reject bad output, and nothing ships without owner approval. Free 15-minute replay; pricing private, quoted after scoping.">
 <link rel="canonical" href="https://qiscp.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="QISCP">
 <meta property="og:url" content="https://qiscp.com/">
-<meta property="og:title" content="QISCP · Intelligence that plans with you. On your own computer.">
-<meta property="og:description" content="Local agent workflow for Houston agencies and multi-location businesses. Work proposed, checked, approved by you, then released. Founding pilot: pricing private, quoted after a scoping meeting.">
+<meta property="og:title" content="QISCP · Your local data center. Your autonomous army. One seat controls everything.">
+<meta property="og:description" content="You give it a job. It drafts the work, checks it against your rules, and waits for your approval. Founding pilot: free 15-minute replay, pricing private and quoted after a scoping meeting.">
 <meta property="og:image" content="https://qiscp.com/media/hero-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/brand/mark.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
 <link rel="icon" href="/brand/mark-white.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700&display=swap">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -28,587 +28,498 @@
   "logo": "https://qiscp.com/brand/qiscp-white.svg",
   "email": "team@qiscp.com",
   "areaServed": "Houston, TX",
-  "description": "Local-first content and operations workflow platform with mandatory verification and owner approval before release."
+  "description": "Local-first content and operations workflow with verification and owner approval before release."
 }
 </script>
 <style>
-:root {
-  --bg: #000000;
-  --panel: #0e0f12;
-  --panel-2: #15171c;
-  --ink: #f5f5f5;
-  --silver: #c9cdd4;
-  --mute: #a3a8b2;
-  --line: #272a31;
-  --line-strong: #3e434e;
-  --red: #ff3b5c;
-  --red-bg: rgba(255, 59, 92, 0.12);
-  --ok: #e5e7eb;
-  color-scheme: dark;
+:root{
+  --bg:#07090D; --panel:#0E1117; --panel2:#11151D; --paper:#F5F5F2;
+  --silver:#AEB4C0; --silver2:#C9CED8; --line:#262B35; --line2:#3A414F;
+  --red:#E6334F; --red-soft:rgba(230,51,79,.12); --ok:#35D49A; --ok-soft:rgba(53,212,154,.12);
+  color-scheme:dark;
 }
-* { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 16.5px/1.6 Archivo, -apple-system, BlinkMacSystemFont, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
-}
-h1, h2, h3, h4 {
-  font-family: "Chakra Petch", Archivo, sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.04;
-  margin: 0;
-  text-wrap: balance;
-}
-p { margin: 0; }
-a { color: inherit; }
-img { max-width: 100%; display: block; }
-:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
-section, [id] { scroll-margin-top: 84px; }
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--paper);font:16.5px/1.6 Archivo,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",Archivo,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.04;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100%);margin:0 auto;padding-inline:clamp(18px,4vw,40px)}
+.skip{position:absolute;left:12px;top:-64px;z-index:100;padding:10px 14px;background:var(--paper);color:#000;font-weight:700;text-decoration:none;border-radius:999px}
+.skip:focus{top:12px}
+section,[id]{scroll-margin-top:88px}
 
-.skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 14px; background: #fff; color: #000; font-weight: 600; text-decoration: none; }
-.skip:focus { top: 12px; }
+/* Nav */
+header.top{position:sticky;top:0;z-index:40;background:rgba(7,9,13,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-inner{width:min(1120px,100%);margin:0 auto;padding:12px clamp(18px,4vw,40px);display:flex;align-items:center;gap:20px}
+.brand{display:inline-flex;align-items:center;text-decoration:none;flex:none}
+nav.primary{display:flex;align-items:center;gap:22px;margin-left:auto;font-size:14.5px}
+nav.primary a{color:var(--silver);text-decoration:none;padding:6px 0}
+nav.primary a:hover{color:var(--paper)}
+.menu-btn{display:none;margin-left:auto;background:transparent;color:var(--paper);border:1px solid var(--line2);border-radius:999px;padding:8px 14px;font:600 13.5px Archivo,sans-serif;cursor:pointer}
+.mobile-drawer{display:none;border-top:1px solid var(--line);background:var(--panel);padding:14px clamp(18px,4vw,40px) 20px}
+.mobile-drawer.open{display:grid;gap:4px}
+.mobile-drawer a{padding:11px 0;color:var(--silver2);text-decoration:none;border-bottom:1px solid var(--line);font-size:15.5px}
+.mobile-drawer .btn{margin-top:12px;width:100%}
 
-.wrap { width: min(1160px, 100%); margin: 0 auto; padding-inline: clamp(18px, 4vw, 40px); }
-
-/* Header & mobile menu */
-header.top {
-  position: sticky; top: 0; z-index: 40;
-  background: rgba(0, 0, 0, 0.92);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line);
-}
-.top-inner {
-  width: min(1160px, 100%); margin: 0 auto;
-  padding: 13px clamp(18px, 4vw, 40px);
-  display: flex; align-items: center; gap: 20px;
-}
-.brand { display: inline-flex; align-items: center; text-decoration: none; flex: none; }
-nav.primary { display: flex; align-items: center; gap: 22px; margin-left: auto; font-size: 14.5px; }
-nav.primary a { color: var(--silver); text-decoration: none; padding: 6px 0; }
-nav.primary a:hover { color: var(--ink); }
-.top-cta { margin-left: 8px; }
-.menu-btn {
-  display: none; margin-left: auto; background: transparent; color: var(--ink);
-  border: 1px solid var(--line-strong); padding: 8px 12px;
-  font: 600 13.5px Archivo, sans-serif; cursor: pointer; align-items: center; gap: 8px;
-}
-.mobile-drawer {
-  display: none; border-top: 1px solid var(--line); background: #07080a;
-  padding: 14px clamp(18px, 4vw, 40px) 20px;
-}
-.mobile-drawer.open { display: grid; gap: 4px; }
-.mobile-drawer a {
-  padding: 11px 0; color: var(--silver); text-decoration: none;
-  border-bottom: 1px solid #181a20; font-size: 15.5px;
-}
-.mobile-drawer a:last-of-type { border-bottom: 0; }
-.mobile-drawer .btn { margin-top: 12px; width: 100%; justify-content: center; }
-
-/* Buttons */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 48px; padding: 0 22px;
-  background: var(--red); color: #ffffff; border: 1.5px solid var(--red);
-  font: 600 15px Archivo, sans-serif; text-decoration: none; cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
-}
-.btn:hover { background: #e32d4c; border-color: #e32d4c; }
-.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
-.btn.ghost:hover { border-color: var(--ink); background: rgba(255,255,255,0.05); }
-.btn.small { min-height: 38px; padding: 0 15px; font-size: 13.5px; }
-.btn.white { background: var(--ink); color: #000; border-color: var(--ink); }
-.btn.white:hover { background: transparent; color: var(--ink); }
-
-/* Stamps */
-.stamp {
-  display: inline-flex; align-items: center; gap: 6px;
-  font: 600 11px/1 Archivo, sans-serif; letter-spacing: 0.1em; text-transform: uppercase;
-  padding: 5px 8px; border: 1px solid var(--line-strong); color: var(--silver);
-  white-space: nowrap;
-}
-.stamp.red { border-color: var(--red); color: #ff8599; background: var(--red-bg); }
-.stamp.solid { background: var(--ink); color: #000; border-color: var(--ink); }
-.stamp.dot::before { content: ""; width: 6px; height: 6px; background: currentColor; }
+/* Buttons + labels: one red CTA per section */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;background:var(--red);color:#fff;border:1.5px solid var(--red);border-radius:999px;font:700 15px Archivo,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.btn:hover{background:#C92440;border-color:#C92440}
+.btn.ghost{background:transparent;color:var(--paper);border-color:var(--line2)}
+.btn.ghost:hover{border-color:var(--paper);background:rgba(245,245,242,.05)}
+.btn.small{min-height:40px;padding:0 17px;font-size:13.5px}
+.stamp{display:inline-flex;align-items:center;gap:6px;font:700 11px/1 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border:1px solid var(--line2);border-radius:999px;color:var(--silver2);white-space:nowrap}
+.stamp.red{border-color:var(--red);color:#FF8CA0;background:var(--red-soft)}
+.stamp.ok{border-color:rgba(53,212,154,.55);color:var(--ok);background:var(--ok-soft)}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:700 12px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--silver2);margin-bottom:16px}
+.kicker::before{content:"";width:20px;height:2px;background:var(--red)}
 
 /* Hero */
-.hero {
-  padding: clamp(44px, 7vw, 88px) 0 clamp(44px, 6vw, 72px);
-  border-bottom: 1px solid var(--line);
-  background: radial-gradient(900px 420px at 85% 15%, rgba(255,59,92,0.09), transparent 60%), var(--bg);
-}
-.hero-grid {
-  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: clamp(28px, 4vw, 52px); align-items: center;
-}
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 10px;
-  font: 600 12px Archivo, sans-serif; letter-spacing: 0.13em; text-transform: uppercase;
-  color: var(--silver); margin-bottom: 16px;
-}
-.eyebrow .bar { width: 18px; height: 2px; background: var(--red); display: inline-block; }
-.hero h1 { font-size: clamp(38px, 5.4vw, 68px); line-height: 1.01; }
-.hero .lede { margin-top: 20px; font-size: clamp(17px, 1.5vw, 19.5px); color: var(--silver); max-width: 52ch; }
-.hero-acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.hero-meta { margin-top: 18px; font-size: 13.5px; color: var(--mute); }
-.hero-meta strong { color: var(--ink); }
+.hero{padding:clamp(44px,7vw,88px) 0 clamp(44px,6vw,72px);border-bottom:1px solid var(--line);background:radial-gradient(900px 460px at 88% 8%,rgba(230,51,79,.14),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(53,212,154,.05),transparent 55%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,52px);align-items:start}
+.hero h1{font-size:clamp(38px,5.2vw,64px);line-height:1.0}
+.hero h1 .red{color:var(--red)}
+.lede{margin-top:20px;font-size:clamp(17px,1.5vw,19.5px);color:var(--silver2);max-width:56ch}
+.lede strong{color:var(--paper)}
+.techline{margin-top:12px;font-size:13.5px;color:var(--silver);max-width:58ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-meta{margin-top:18px;font-size:13.5px;color:var(--silver)}
+.hero-meta strong{color:var(--paper)}
 
-/* Live workflow board (static-first, zero blank void) */
-.board {
-  background: var(--panel); border: 1px solid var(--line-strong);
-  overflow: hidden;
-}
-.board-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 12px 16px; border-bottom: 1px solid var(--line); background: #0a0b0e;
-  font-size: 12.5px; color: var(--silver);
-}
-.board-head b { font: 700 13.5px "Chakra Petch", sans-serif; color: var(--ink); letter-spacing: 0.02em; }
-.board-steps { display: grid; gap: 0; }
-.bstep {
-  display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 12px; align-items: start;
-  padding: 15px 16px; border-bottom: 1px solid var(--line);
-  transition: background 0.25s, border-color 0.25s;
-}
-.bstep:last-child { border-bottom: 0; }
-.bstep .num {
-  width: 26px; height: 26px; display: grid; place-items: center;
-  border: 1px solid var(--line-strong); color: var(--silver);
-  font: 700 13px "Chakra Petch", sans-serif;
-}
-.bstep h3 { font-size: 16px; line-height: 1.25; }
-.bstep p { font-size: 13.5px; color: var(--mute); margin-top: 3px; line-height: 1.45; }
-.bstep.active { background: var(--panel-2); box-shadow: inset 3px 0 0 var(--ink); }
-.bstep.active .num { background: var(--ink); color: #000; border-color: var(--ink); }
-.bstep.reject.active { box-shadow: inset 3px 0 0 var(--red); background: rgba(255, 59, 92, 0.06); }
-.bstep.reject.active .num { background: var(--red); color: #fff; border-color: var(--red); }
-.board-foot {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 12px 16px; border-top: 1px solid var(--line); background: #0a0b0e;
-  font-size: 12.5px; color: var(--mute);
-}
-.replay-btn {
-  background: transparent; color: var(--silver); border: 1px solid var(--line-strong);
-  padding: 5px 10px; font: 600 12px Archivo, sans-serif; cursor: pointer;
-}
-.replay-btn:hover { color: var(--ink); border-color: var(--ink); }
+/* Animated review board (kept from previous homepage, restyled + explained) */
+.board{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:16px;overflow:hidden}
+.board-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--silver)}
+.board-head b{font:700 13.5px "Chakra Petch",sans-serif;color:var(--paper);letter-spacing:.02em}
+.board-steps{display:grid}
+.bstep{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:start;width:100%;text-align:left;background:transparent;color:inherit;border:0;border-bottom:1px solid var(--line);padding:16px;font:inherit;cursor:pointer;transition:background .25s,box-shadow .25s}
+.bstep:last-child{border-bottom:0}
+.bstep .num{width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line2);border-radius:999px;color:var(--silver2);font:700 13px "Chakra Petch",sans-serif}
+.bstep h3{font-size:16px;line-height:1.25}
+.bstep p{font-size:13.5px;color:var(--silver);margin-top:3px;line-height:1.45}
+.bstep.active{background:rgba(245,245,242,.045);box-shadow:inset 3px 0 0 var(--paper)}
+.bstep.active .num{background:var(--paper);color:#000;border-color:var(--paper)}
+.bstep.reject.active{box-shadow:inset 3px 0 0 var(--red);background:var(--red-soft)}
+.bstep.reject.active .num{background:var(--red);color:#fff;border-color:var(--red)}
+.bstep.approve.active{box-shadow:inset 3px 0 0 var(--ok);background:var(--ok-soft)}
+.bstep.approve.active .num{background:var(--ok);color:#04150E;border-color:var(--ok)}
+.board-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--silver)}
+.board-tools{display:flex;gap:8px}
+.tool-btn{background:transparent;color:var(--silver2);border:1px solid var(--line2);border-radius:999px;padding:6px 12px;font:600 12px Archivo,sans-serif;cursor:pointer}
+.tool-btn:hover{color:var(--paper);border-color:var(--paper)}
+.explainer{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:8px}
+.explainer p{font-size:13.5px;line-height:1.55;color:var(--silver)}
+.explainer b{color:var(--paper)}
 
-/* Proof strip */
-.proof-strip { padding: 36px 0; border-bottom: 1px solid var(--line); background: #07080a; }
-.proof-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.pcard {
-  background: var(--panel); border: 1px solid var(--line); padding: 20px;
-  display: grid; gap: 10px; align-content: start;
-}
-.pcard-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.pcard .val { font: 700 clamp(28px, 3vw, 38px)/1 "Chakra Petch", sans-serif; color: var(--ink); }
-.pcard .val small { display: block; font: 500 13.5px/1.35 Archivo, sans-serif; color: var(--silver); margin-top: 6px; }
-.pcard .caveat { font-size: 12.5px; line-height: 1.5; color: var(--mute); }
-.pcard a.plink { font-size: 13px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-strong); justify-self: start; padding-bottom: 2px; }
-.pcard a.plink:hover { border-color: var(--red); }
+/* Sections + cards */
+.sec{padding:clamp(56px,7vw,96px) 0;border-bottom:1px solid var(--line)}
+.sec.alt{background:#090C11}
+.sec-head{max-width:72ch;margin-bottom:36px}
+.sec-head h2{font-size:clamp(30px,4.2vw,50px)}
+.sec-head p{margin-top:14px;font-size:17px;color:var(--silver2)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:10px;align-content:start}
+.card h3{font-size:21px;line-height:1.15}
+.card p,.card li{color:var(--silver);font-size:15px;line-height:1.55}
+.card ul{margin:0;padding-left:18px;display:grid;gap:8px}
+.card .plain{color:var(--silver2);font-size:16px}
+.card .tech{font-size:13px;color:var(--silver);border-top:1px solid var(--line);padding-top:10px}
+.card .tech b{color:var(--silver2)}
+.big{font:700 clamp(30px,3.4vw,42px)/1 "Chakra Petch",sans-serif;color:var(--paper)}
+.big small{display:block;font:500 13.5px/1.4 Archivo,sans-serif;color:var(--silver2);margin-top:8px}
+.caveat{font-size:12.5px!important;line-height:1.55!important;color:var(--silver)!important}
+.plink{font-size:13.5px;font-weight:600;color:var(--paper);text-decoration:none;border-bottom:1px solid var(--line2);justify-self:start;padding-bottom:2px}
+.plink:hover{border-color:var(--red)}
+.stepno{font:700 12px "Chakra Petch",sans-serif;letter-spacing:.14em;color:#FF8CA0}
 
-/* Standard sections */
-.sec { padding: clamp(56px, 7vw, 96px) 0; border-bottom: 1px solid var(--line); }
-.sec-head { max-width: 68ch; margin-bottom: 36px; }
-.sec-head h2 { font-size: clamp(30px, 4.2vw, 50px); }
-.sec-head p { margin-top: 14px; font-size: 17px; color: var(--silver); }
-
-/* 4-step How it works */
-.steps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.step-card { background: var(--panel); border: 1px solid var(--line); padding: 22px; display: grid; gap: 10px; align-content: start; }
-.step-card .snum { font: 700 13px "Chakra Petch", sans-serif; color: var(--red); letter-spacing: 0.08em; }
-.step-card h3 { font-size: 20px; }
-.step-card p { font-size: 14.5px; color: var(--mute); }
-
-/* Local vs Cloud boundary */
-.boundary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.bpanel { background: var(--panel); border: 1px solid var(--line); padding: 24px; display: grid; gap: 12px; align-content: start; }
-.bpanel.local { border-color: var(--ink); }
-.bpanel h3 { font-size: 22px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.bpanel ul { margin: 0; padding-left: 18px; color: var(--silver); font-size: 14.5px; display: grid; gap: 7px; }
-.bpanel.cloud ul { color: var(--mute); }
-.bdiagram {
-  margin-top: 16px; padding: 14px; background: #07080a; border: 1px dashed var(--line-strong);
-  font: 600 12.5px/1.5 "Chakra Petch", monospace; color: var(--silver);
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-}
-.bdiagram .wall { border: 1.5px solid var(--red); color: #ff8599; padding: 3px 8px; }
-
-/* Live vs Gated */
-.status-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.scard { background: var(--panel); border: 1px solid var(--line); padding: 22px; }
-.scard h3 { font-size: 20px; margin-bottom: 12px; }
-.scard ul { margin: 0; padding-left: 18px; font-size: 14.5px; color: var(--silver); display: grid; gap: 7px; }
-.scard.gaps ul { color: var(--mute); }
-
-/* Pilot offer */
-.pilot-box {
-  background: var(--panel); border: 1px solid var(--line-strong);
-  padding: clamp(24px, 4vw, 40px);
-  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 32px; align-items: start;
-}
-.pilot-price { font: 700 clamp(34px, 4.4vw, 54px)/1.02 "Chakra Petch", sans-serif; margin: 12px 0 10px; }
-.pilot-price small { display: block; font: 500 14.5px/1.45 Archivo, sans-serif; color: var(--silver); margin-top: 8px; }
-.pilot-list { margin: 0; padding-left: 18px; color: var(--silver); font-size: 15px; display: grid; gap: 8px; }
+/* Animated control pipeline (illustration, explained below it) */
+.pipeline{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
+.pipe{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 16px;overflow:hidden}
+.pipe::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--red),transparent);transform:translateX(-100%);animation:flowline 3.2s linear infinite}
+.pipe:nth-child(2)::after{animation-delay:.8s}.pipe:nth-child(3)::after{animation-delay:1.6s}
+.pipe.gate{border-color:rgba(53,212,154,.5)}
+.pipe.gate::after{background:linear-gradient(90deg,transparent,var(--ok),transparent);animation-delay:2.4s}
+@keyframes flowline{to{transform:translateX(100%)}}
+.pipe b{display:block;font-family:"Chakra Petch",sans-serif;font-size:16px;margin-bottom:6px}
+.pipe span{font-size:13.5px;color:var(--silver);line-height:1.5}
+.arrow{align-self:center;text-align:center;color:var(--silver);font-weight:700}
 
 /* FAQ */
-.faq-list { display: grid; gap: 10px; max-width: 820px; }
-details.faq {
-  background: var(--panel); border: 1px solid var(--line); padding: 16px 20px;
-}
-details.faq summary {
-  cursor: pointer; font: 600 16.5px/1.35 Archivo, sans-serif; color: var(--ink);
-  list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
-}
-details.faq summary::-webkit-details-marker { display: none; }
-details.faq summary::after { content: "+"; font: 700 20px "Chakra Petch", sans-serif; color: var(--red); flex: none; }
-details.faq[open] summary::after { content: "−"; }
-details.faq p { margin-top: 12px; font-size: 15px; color: var(--silver); }
+.faq{display:grid;gap:12px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+summary{cursor:pointer;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:17px}
+details p{margin-top:10px;color:var(--silver);font-size:15px;line-height:1.6;max-width:78ch}
+details a{color:var(--paper)}
 
-/* Final CTA */
-.final-cta { padding: clamp(56px, 7vw, 96px) 0; text-align: left; background: radial-gradient(700px 280px at 15% 80%, rgba(255,59,92,0.1), transparent 65%), #060709; }
-.final-inner { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
-.final-inner h2 { font-size: clamp(32px, 4.4vw, 52px); max-width: 18ch; }
-.final-inner p { margin-top: 12px; color: var(--silver); max-width: 54ch; }
+/* Final CTA + footer */
+.final{text-align:left;background:radial-gradient(800px 420px at 85% 0%,rgba(230,51,79,.16),transparent 60%),var(--panel);border:1px solid var(--line2);border-radius:16px;padding:clamp(26px,4vw,44px)}
+.final h2{font-size:clamp(30px,4.4vw,52px);max-width:18ch}
+.final p{margin-top:14px;color:var(--silver2);font-size:17px;max-width:68ch}
+footer{padding:44px 0 56px;color:var(--silver);font-size:14px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+.foot-grid h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--silver2);margin-bottom:12px;font-family:Archivo,sans-serif}
+.foot-grid a{display:block;color:var(--silver);text-decoration:none;padding:4px 0}
+.foot-grid a:hover{color:var(--paper)}
+.foot-base{border-top:1px solid var(--line);margin-top:32px;padding-top:18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 
-/* Footer */
-footer {
-  border-top: 1px solid var(--line); padding: 40px 0 48px; background: #000;
-  font-size: 13.5px; color: var(--mute);
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-.foot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 28px; }
-.foot-grid h4 { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--silver); margin-bottom: 10px; }
-.foot-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
-.foot-grid a { color: var(--mute); text-decoration: none; }
-.foot-grid a:hover { color: var(--ink); }
-.foot-bottom { margin-top: 32px; padding-top: 18px; border-top: 1px solid #181a20; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12.5px; }
-
-@media (max-width: 960px) {
-  .hero-grid, .pilot-box { grid-template-columns: minmax(0, 1fr); }
-  .proof-grid { grid-template-columns: minmax(0, 1fr); }
-  .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .boundary-grid, .status-grid, .foot-grid { grid-template-columns: minmax(0, 1fr); }
+@media(max-width:860px){
+  nav.primary{display:none}
+  .menu-btn{display:inline-flex}
+  .grid3,.grid2{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
 }
-@media (max-width: 860px) {
-  nav.primary, .top-cta { display: none; }
-  .menu-btn { display: inline-flex; }
+@media(max-width:560px){
+  .grid4,.pipeline{grid-template-columns:1fr}
+  .bstep{grid-template-columns:32px minmax(0,1fr)}
+  .bstep .stamp{display:none}
+  .acts .btn{width:100%}
 }
-@media (max-width: 560px) {
-  .steps-grid { grid-template-columns: minmax(0, 1fr); }
-  .hero-acts .btn { width: 100%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * { transition: none !important; }
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
 }
 </style>
 </head>
-<body>
-<a class="skip" href="#top">Skip to content</a>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
   <div class="top-inner">
-    <a class="brand" href="#top" aria-label="QISCP home"><img src="/brand/qiscp-white.svg" alt="QISCP" width="114" height="34"></a>
-    <nav class="primary" aria-label="Primary">
+    <a class="brand" href="/" aria-label="QISCP home"><img src="/brand/qiscp-white.svg" alt="QISCP" width="114" height="34"></a>
+    <nav class="primary" aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#proof">Proof</a>
       <a href="/pilot/">Pilot</a>
-      <a href="/quote/">Request a quote</a>
-      <a href="https://qisct.com/research">Research</a>
+      <a href="https://qisct.com/">QISCT</a>
       <a href="/login/">Seat login</a>
-      <a href="https://qisct.com">QISCT</a>
+      <a class="btn small" href="/quote/">Claim your seat</a>
     </nav>
-    <a class="btn small top-cta" href="/pilot/#apply">Apply for pilot</a>
-    <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
   </div>
-  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile menu">
+  <div class="mobile-drawer" id="mobileDrawer">
     <a href="#how">How it works</a>
     <a href="#proof">Proof &amp; caveats</a>
-    <a href="/pilot/">Founding pilot — request a quote</a>
-    <a href="/quote/">Request a quote</a>
-    <a href="/how">Architecture &amp; limits</a>
-    <a href="https://qisct.com/research">QISCT Research</a>
-    <a href="/login/">Employee seat login</a>
-    <a href="https://qisct.com">QISCT (parent lab)</a>
-    <a class="btn" href="/pilot/#apply">Apply for founding pilot</a>
-  </nav>
+    <a href="/pilot/">Founding pilot</a>
+    <a href="https://qisct.com/">QISCT — the research lab</a>
+    <a href="/login/">Seat login</a>
+    <a class="btn" href="/quote/">Claim your seat</a>
+  </div>
 </header>
 
-<main id="top">
-  <!-- 1. WEDGE HERO -->
+<main id="main">
+  <!-- HERO: local data center + autonomous army + one seat -->
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow"><span class="bar" aria-hidden="true"></span>Houston Founding Pilot · Local-First Software</div>
-        <h1>Intelligence that plans with you. On your own computer.</h1>
-        <p class="lede">QISCP runs a local agent workforce for Houston marketing agencies and multi-location businesses. It turns raw assets into ready-to-review deliverables, checks every output in code, and releases nothing without owner approval.</p>
-        <div class="hero-acts">
-          <a class="btn" href="/quote/">Request a quote</a>
-          <a class="btn ghost" href="#how">See how it works</a>
+        <p class="kicker">Houston founding pilot · Local-first software</p>
+        <h1>Your local data center. Your autonomous army. <span class="red">One seat controls everything.</span></h1>
+        <p class="lede"><strong>You give it a job. It drafts the work, checks it against your rules, and waits for your approval.</strong> QISCP runs a workforce of software agents inside your boundary for Houston marketing agencies and multi-location businesses — content and operations turnaround without handing your files to scattered cloud tools.</p>
+        <p class="techline">For developers, engineers, professors, and students: local workspace, seat-scoped permissions, deterministic verification in code, audit trail on every task. Classical solvers run live work; quantum research is offline simulation only.</p>
+        <div class="acts">
+          <a class="btn" href="/quote/">Start with a free replay</a>
+          <a class="btn ghost" href="#flow">Watch the workflow</a>
         </div>
-        <p class="hero-meta"><strong>Pricing private</strong> · quoted after a scoping meeting · limited Houston slots · proof metric: verified tasks completed per week per dollar, human interventions counted.</p>
+        <p class="hero-meta"><strong>Free 15-minute replay</strong> · pricing private, quoted after a short scoping meeting · pick a meeting time Mon–Fri 9–5 CT · limited Houston pilot slots</p>
       </div>
 
-      <!-- Static-first workflow board (replaces blank 3D cube) -->
-      <div class="board" id="flow" aria-label="Illustrative task flow: proposed, checked, rejected, approved">
-        <div class="board-head">
-          <b>Review Board · Sample Task</b>
-          <span class="stamp">Illustration</span>
-        </div>
-        <div class="board-steps" id="flowSteps">
-          <div class="bstep active" data-step="0">
-            <span class="num">1</span>
-            <div>
-              <h3>Work proposed</h3>
-              <p>Raw clip &amp; brief ingested into the business-isolated local workspace. Local tools prepare draft cuts and copy.</p>
-            </div>
-            <span class="stamp">Queued</span>
+      <div>
+        <!-- Kept animation: auto-advancing review board. Sample task, explained below. -->
+        <div class="board" id="flow" aria-label="Animated sample task flow: proposed, checked, rejected, approved">
+          <div class="board-head"><b>Review board · sample task</b><span class="stamp red">Illustration</span></div>
+          <div class="board-steps" id="flowSteps">
+            <button class="bstep active" type="button" data-step="0" aria-current="true">
+              <span class="num">1</span>
+              <span><h3>Work proposed</h3><p>Your brief and raw files enter the local workspace. Agents — software workers, each with one job — prepare the first draft.</p></span>
+              <span class="stamp">Queued</span>
+            </button>
+            <button class="bstep reject" type="button" data-step="1">
+              <span class="num">2</span>
+              <span><h3>Bad output rejected in red</h3><p>A hard check in code flags a missing citation or wrong format. Blocked automatically, before it reaches you.</p></span>
+              <span class="stamp red">Blocked</span>
+            </button>
+            <button class="bstep" type="button" data-step="2">
+              <span class="num">3</span>
+              <span><h3>Fixed and sent to your seat</h3><p>The corrected draft lands on your review board with source, timestamp, runtime, and interventions logged.</p></span>
+              <span class="stamp">Review</span>
+            </button>
+            <button class="bstep approve" type="button" data-step="3">
+              <span class="num">4</span>
+              <span><h3>You approve release</h3><p>Nothing ships or leaves your boundary without your sign-off. The weekly proof report records every verified task.</p></span>
+              <span class="stamp ok">Approved</span>
+            </button>
           </div>
-          <div class="bstep reject" data-step="1">
-            <span class="num">2</span>
-            <div>
-              <h3>Bad output rejected in red</h3>
-              <p>Deterministic check flags missing citation or aspect-ratio error. Blocked automatically before reaching you.</p>
-            </div>
-            <span class="stamp red">Blocked</span>
-          </div>
-          <div class="bstep" data-step="2">
-            <span class="num">3</span>
-            <div>
-              <h3>Re-run &amp; owner review</h3>
-              <p>Fixed output lands on your review board with source, timestamp, runtime, and cost logged. Interventions counted.</p>
-            </div>
-            <span class="stamp">Review</span>
-          </div>
-          <div class="bstep" data-step="3">
-            <span class="num">4</span>
-            <div>
-              <h3>Owner approves release</h3>
-              <p>Nothing ships or leaves your machine without explicit sign-off. Weekly proof report records every verified task.</p>
-            </div>
-            <span class="stamp solid">Approved</span>
+          <div class="board-foot">
+            <span id="flowCaption" aria-live="polite">Step 1 of 4 · Work proposed inside your local workspace</span>
+            <span class="board-tools">
+              <button class="tool-btn" id="flowPause" type="button" aria-pressed="false">Pause</button>
+              <button class="tool-btn" id="flowNext" type="button">Next step</button>
+            </span>
           </div>
         </div>
-        <div class="board-foot">
-          <span id="flowCaption">Step 1 of 4 · Static-first workflow loop (classical local tools)</span>
-          <button type="button" class="replay-btn" id="flowNext">Next step</button>
+        <div class="explainer" aria-label="How to read this animation">
+          <p><b>What this shows:</b> one sample job moving through QISCP — draft, check, fix, your approval. The highlight advances on its own; click any step to jump there.</p>
+          <p><b>What to watch for:</b> step 2. The red block is the point — bad output is stopped by rules in code, not by hoping the AI behaved.</p>
+          <p><b>What it does not prove:</b> this is an illustration with a sample task, not a recording of a client job and not a speed or quality guarantee.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. PROOF STRIP (with explicit claim types & caveats) -->
-  <section class="proof-strip" id="proof" aria-label="Measured evidence and caveats">
+  <!-- THE TRIAD, DEFINED PLAINLY -->
+  <section class="sec" aria-label="What the three phrases mean">
     <div class="wrap">
-      <div class="proof-grid">
-        <article class="pcard">
-          <div class="pcard-top">
-            <strong>LetsNavi · Live deployment</strong>
-            <span class="stamp dot">Measured</span>
-          </div>
-          <div class="val">61 / 100<small>correct on sealed blind HTX Set C · 33 abstain · 6 partial · 0 wrong · 0 hard violations · p95 1,646 ms · 0 LLM calls</small></div>
-          <p class="caveat">Dec 22, 2026 (<code>SHA-256 d5a7f7e13c9237c0</code>, one run). Nov baseline was 18–22/100. Caveat: impossible-ask class &amp; Set C authored in the same turn; independent Set D pending before external 0-wrong claims.</p>
-          <a class="plink" href="https://qisct.com/research">Read methods &amp; caveats →</a>
+      <div class="sec-head">
+        <p class="kicker">Plain English first</p>
+        <h2>Three phrases. Here is exactly what each one means.</h2>
+        <p>No jargon wall. Each card starts with the owner version, then the technical version underneath.</p>
+      </div>
+      <div class="grid3">
+        <article class="card">
+          <span class="stamp">Local data center</span>
+          <h3>Your intelligence HQ, inside your walls</h3>
+          <p class="plain">Your files, drafts, memory, and task history live in one local workspace on your computer and inside your boundary — not scattered across cloud tools you do not control.</p>
+          <p class="tech"><b>Technical:</b> company-isolated local workspace, least-privilege seats, external calls gated behind your configuration. This is a local HQ/workspace today, not a physical data-center build or shipping hardware.</p>
         </article>
+        <article class="card">
+          <span class="stamp">Autonomous army</span>
+          <h3>A workforce of agents, each with a job</h3>
+          <p class="plain">An <b>agent</b> is a software worker with one job — research, scheduling, content, checks. Several work in parallel on your goal, like a small team that never sleeps on the boring parts.</p>
+          <p class="tech"><b>Technical:</b> role-scoped agents plus classical solvers — a <b>solver</b> is a program that finds the best option under your rules — with deterministic checks between draft and release. Autonomous means they do the legwork, never that they publish without you.</p>
+        </article>
+        <article class="card">
+          <span class="stamp ok">One seat</span>
+          <h3>The command chair is yours</h3>
+          <p class="plain">One owner seat sets the goal, sees every draft, approves or rejects release, and controls who and what has permission. If you did not approve it, it does not ship.</p>
+          <p class="tech"><b>Technical:</b> owner approval gate, seat-scoped permissions, and an audit trail per task. Control covers QISCP work and connected tools you authorize — not magic control of external systems without connections and permissions.</p>
+        </article>
+      </div>
+      <div class="acts"><a class="btn" href="/quote/">Build your local HQ</a><a class="btn ghost" href="#how">See how it works</a></div>
+    </div>
+  </section>
 
-        <article class="pcard">
-          <div class="pcard-top">
-            <strong>Houston routing · QISC run</strong>
-            <span class="stamp dot">Simulation</span>
-          </div>
-          <div class="val">−25.9% miles<small>1,148.3 → 850.6 miles · 16 → 0 late stops · 12 → 11 vans (1,000 stops, 1 day)</small></div>
-          <p class="caveat">Dec 7, 2026, checked by a separate checker. Post-hoc simulation using OR-Tools (classical). Quantum hardware was not run. Not yet reproduced outside.</p>
+  <!-- PROOF, WITH CONTEXT -->
+  <section class="sec alt" id="proof">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Proof, labeled honestly</p>
+        <h2>Measured, simulated, internal — we label which is which.</h2>
+        <p>A <b>replay</b> means we rerun one of your real workflows so you can judge the output yourself. Until then, here is the evidence that exists today, with its limits attached.</p>
+      </div>
+      <div class="grid3">
+        <article class="card">
+          <div><span class="stamp">Simulation</span></div>
+          <p class="big">−25.9% miles<small>1,148.3 → 850.6 miles · 16 → 0 late stops · 12 → 11 vans<br>1,000 stops, 1 day, Houston routing run</small></p>
+          <p class="caveat">Dec 7, 2026 post-hoc simulation using OR-Tools (classical solver), checked by a separate checker. Quantum hardware was not run. Not yet reproduced outside, and not a promise for your routes.</p>
           <a class="plink" href="https://qisct.com/research">Full Houston disclosure →</a>
         </article>
-
-        <article class="pcard">
-          <div class="pcard-top">
-            <strong>QISCP local platform suite</strong>
-            <span class="stamp dot">Measured</span>
-          </div>
-          <div class="val">31 / 31 pass<small>local bus, guardrails, canary, quantum Phase A &amp; agency preset · −58.8% core doc tokens</small></div>
-          <p class="caveat">Dec 22, 2026 (<code>quant-intelligence-systems</code>). Quantum Phase A is offline simulation only ($0.00 credits spent). No external client proof report published yet.</p>
-          <a class="plink" href="/how">See architecture &amp; limits →</a>
+        <article class="card">
+          <div><span class="stamp">Internal tests</span></div>
+          <p class="big">31 / 31 internal tests<small>Local bus, guardrails, canary checks, quantum Phase A, and the agency workflow preset</small></p>
+          <p class="caveat">Dec 22, 2026 internal test suite. “Internal” matters: this shows our own checks pass, not customer results or a reliability guarantee. Quantum Phase A is offline simulation only.</p>
+          <a class="plink" href="/how">Architecture &amp; limits →</a>
+        </article>
+        <article class="card">
+          <div><span class="stamp red">Not yet</span></div>
+          <p class="big">No client case studies yet<small>Zero external paying-client proof reports published today — we say it plainly instead of dressing it up.</small></p>
+          <p class="caveat">That is why the pilot starts with a free replay on your workflow and a weekly proof report: verified tasks completed, human interventions counted, rejections shown.</p>
+          <a class="plink" href="/pilot/">How the founding pilot works →</a>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 3. HOW IT WORKS -->
+  <!-- HOW IT WORKS -->
   <section class="sec" id="how">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow"><span class="bar" aria-hidden="true"></span>One Clear Job</div>
+        <p class="kicker">One clear job</p>
         <h2>From raw assets to owner-approved deliverables.</h2>
-        <p>No sprawling "AI operating system" pitch. During our founding pilot, QISCP focuses on one repeatable workflow: local content and operations turnaround with hard checks and human sign-off.</p>
+        <p>No sprawling “AI operating system” pitch. The founding pilot focuses on one repeatable workflow: local content and operations turnaround — including rush-job scheduling — with hard checks and human sign-off.</p>
       </div>
-      <div class="steps-grid">
-        <article class="step-card">
-          <span class="snum">STEP 01</span>
-          <h3>Local ingestion</h3>
-          <p>Drop raw video, photos, briefs, and assets into a company-isolated workspace on your machine. No client files uploaded to shared clouds by default.</p>
-        </article>
-        <article class="step-card">
-          <span class="snum">STEP 02</span>
-          <h3>Edit, render &amp; check</h3>
-          <p>Python, FFmpeg, and FFprobe (plus optional local Blender/Node/Ollama) assemble drafts and run hard deterministic checks before anything reaches review.</p>
-        </article>
-        <article class="step-card">
-          <span class="snum">STEP 03</span>
-          <h3>Review board</h3>
-          <p>Failed checks stop red. Valid drafts land on a clean review board for your team seats (marketing, sales, operations) with timestamps and edit notes.</p>
-        </article>
-        <article class="step-card">
-          <span class="snum">STEP 04</span>
-          <h3>Owner release &amp; proof</h3>
-          <p>You approve every release. Each week you receive a plain proof report: verified tasks completed, human interventions, cost, latency, and review rejections.</p>
-        </article>
+      <div class="grid4">
+        <article class="card"><span class="stepno">STEP 01</span><h3>Your files come in</h3><p>Drop raw video, photos, briefs, schedules, and assets into your isolated local workspace. <b>Local-first</b> means files stay on your computer/boundary by default.</p></article>
+        <article class="card"><span class="stepno">STEP 02</span><h3>Agents draft, solvers plan</h3><p>Content agents assemble drafts with local tools (Python, FFmpeg, FFprobe; optional Blender/Node/Ollama). Scheduling work uses classical solvers that respect your rules and deadlines.</p></article>
+        <article class="card"><span class="stepno">STEP 03</span><h3>Checks reject bad work</h3><p>Deterministic checkers enforce format, citations, timing, and your hard rules in code. Failed work stops red and gets fixed or escalated — it does not quietly ship.</p></article>
+        <article class="card"><span class="stepno">STEP 04</span><h3>You release, proof logs it</h3><p>You approve every release from your seat. Each week: a plain proof report — verified tasks, interventions, latency, and review rejections.</p></article>
       </div>
-      <p style="margin-top:22px"><a class="btn ghost small" href="/how">Deep architecture &amp; verification details →</a></p>
+      <div class="acts"><a class="btn" href="/quote/">Command your workforce</a><a class="btn ghost" href="/how">Deep architecture &amp; verification details</a></div>
     </div>
   </section>
 
-  <!-- 4. LOCAL VS CLOUD BOUNDARY -->
+  <!-- CONTROL PIPELINE ANIMATION, EXPLAINED -->
+  <section class="sec alt" aria-label="Control and privacy">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Control you can see</p>
+        <h2>Your files stay inside your boundary. Your seat stays in charge.</h2>
+        <p>Seat permissions are least-privilege, workspaces are isolated per business, and external calls are gated behind your explicit configuration. No absolute security or compliance guarantees — just a boundary you can inspect.</p>
+      </div>
+      <div class="pipeline" aria-label="Illustrated pipeline: your assets, local workers, checker, owner gate">
+        <div class="pipe"><b>Your assets</b><span>Briefs, footage, schedules, and rules start inside your local workspace.</span></div>
+        <div class="pipe"><b>Local workers</b><span>Agents draft and solvers plan in parallel, each limited to its job and permissions.</span></div>
+        <div class="pipe"><b>Checker</b><span>Hard rules in code pass or block the work. Red means stopped, with the reason logged.</span></div>
+        <div class="pipe gate"><b>Owner gate ✓</b><span>Your seat approves or rejects. Nothing exits without explicit sign-off.</span></div>
+      </div>
+      <div class="explainer" aria-label="How to read this animation">
+        <p><b>What this shows:</b> the path every job takes, left to right. The moving line under each box is just a visual pulse showing direction of flow.</p>
+        <p><b>What to watch for:</b> the green owner gate at the end. Work cannot skip it — approval is a required step in the pipeline, not a setting you hope stays on.</p>
+        <p><b>What it does not prove:</b> this is a diagram, not a live system monitor. It shows the design and the control points; your replay is where you see it run on real work.</p>
+      </div>
+      <div class="grid2" style="margin-top:16px">
+        <article class="card">
+          <h3>On your computer <span class="stamp ok">Default</span></h3>
+          <ul>
+            <li>Raw footage, photos, drafts, and outputs stay on local disk.</li>
+            <li>Review boards, task logs, and company memory isolated per business.</li>
+            <li>Checkers enforce hard rules in code — not AI promises.</li>
+            <li>Zero auto-publishing: nothing exits without owner sign-off.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Typical cloud AI tools <span class="stamp">Contrast</span></h3>
+          <ul>
+            <li>Source assets uploaded to third-party servers on every round trip.</li>
+            <li>Per-token bills that scale with team retries.</li>
+            <li>One prompt, one output, no enforced verification gate before posting.</li>
+            <li>Workflow state locked inside a vendor tool you cannot run offline.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IT FITS -->
   <section class="sec">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow"><span class="bar" aria-hidden="true"></span>Privacy You Can See</div>
-        <h2>Your files stay inside your boundary.</h2>
-        <p>QISCP is built as a local-first system. Seat permissions are least-privilege, company workspaces are isolated, and external calls are gated behind your explicit configuration.</p>
+        <p class="kicker">Who it fits</p>
+        <h2>Built for owners who still approve the work.</h2>
+        <p>If a reachable owner reviews output today and the same workflow repeats every week, QISCP has something concrete to prove on.</p>
       </div>
-      <div class="boundary-grid">
-        <div class="bpanel local">
-          <h3>On your computer <span class="stamp solid">Default</span></h3>
-          <ul>
-            <li>Raw client footage, photos, drafts, and rendered outputs stay on local disk.</li>
-            <li>Review boards, task logs, and company memory remain isolated per business.</li>
-            <li>Deterministic checkers enforce hard rules in code — not LLM promises.</li>
-            <li>Zero auto-publishing: nothing exits without explicit owner sign-off.</li>
-          </ul>
-          <div class="bdiagram">
-            <span>[Assets]</span> → <span>[Local Workers]</span> → <span>[Checker]</span> → <span class="wall">OWNER GATE</span>
-          </div>
-        </div>
-        <div class="bpanel cloud">
-          <h3>Typical cloud AI tools <span class="stamp">Contrast</span></h3>
-          <ul>
-            <li>Source assets uploaded to third-party servers on every prompt round trip.</li>
-            <li>Per-token cloud bills that scale unpredictably with team retries.</li>
-            <li>Single prompt output with no enforced verification gate before posting.</li>
-            <li>Workflow state locked inside a vendor SaaS you cannot run offline.</li>
-          </ul>
-          <div class="bdiagram">
-            <span>[Assets]</span> → <span>[External Cloud API]</span> → <span>[Unverified Output]</span>
-          </div>
-        </div>
+      <div class="grid2">
+        <article class="card">
+          <h3>Houston marketing agencies</h3>
+          <p>Recurring client content: raw clips and briefs in, checked drafts out, owner or account lead approves before anything reaches the client. Rush jobs get scheduled against real deadlines instead of group-chat chaos.</p>
+          <p class="tech"><b>First replay idea:</b> last week’s hardest turnaround, rerun end to end.</p>
+        </article>
+        <article class="card">
+          <h3>Multi-location local businesses</h3>
+          <p>Content, offers, schedules, and operations updates across locations, prepared centrally and approved from one seat — so every location ships the checked version, not five improvised ones.</p>
+          <p class="tech"><b>First replay idea:</b> one location’s weekly content + scheduling cycle.</p>
+        </article>
       </div>
+      <div class="acts"><a class="btn" href="/quote/">Claim your seat</a><a class="btn ghost" href="/pilot/">Founding pilot details</a></div>
     </div>
   </section>
 
-  <!-- 5. WHAT IS LIVE VS HONESTLY GATED -->
-  <section class="sec" id="new">
+  <!-- HONEST SCOPE -->
+  <section class="sec alt">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow"><span class="bar" aria-hidden="true"></span>Honest Scope</div>
+        <p class="kicker">Honest scope</p>
         <h2>What works today — and what is not built yet.</h2>
         <p>We separate working software from roadmap items so pilot buyers never pay for vaporware.</p>
       </div>
-      <div class="status-grid">
-        <div class="scard">
+      <div class="grid2">
+        <article class="card">
           <h3>Available in the founding pilot</h3>
           <ul>
             <li>Company-isolated local workspace and seat-scoped onboarding briefs.</li>
-            <li>AI Marketing Agency workflow preset (Python, FFmpeg, FFprobe; optional Blender/Node/Ollama).</li>
+            <li>Agency content/operations workflow preset (Python, FFmpeg, FFprobe; optional local Blender/Node/Ollama).</li>
+            <li>Rush-job scheduling support with classical solvers and deadline checks.</li>
             <li>Review board with mandatory owner approval before any release.</li>
-            <li>Weekly measured proof report (verified tasks, interventions, cost, latency, rejections).</li>
-            <li>Employee seat login portal (<a href="/login/">qiscp.com/login/</a>).</li>
+            <li>Weekly proof report: verified tasks, interventions, latency, rejections.</li>
+            <li>Employee seat login portal.</li>
           </ul>
-        </div>
-        <div class="scard gaps">
-          <h3>Not included yet (honestly gated)</h3>
+        </article>
+        <article class="card">
+          <h3>Not included yet — honestly gated</h3>
           <ul>
-            <li>Social media auto-publishing (TikTok, Instagram, X, and LetsNavi OAuth gated).</li>
-            <li>Automated audio transcription (pending local-model verification gate).</li>
-            <li>Paid trend-scanning feeds (requires API key and separate budget cap).</li>
-            <li>Live quantum execution (Phase A simulation only; classical solvers run live work).</li>
-            <li>SOC 2 Type II or enterprise procurement guarantees.</li>
+            <li>Social auto-publishing (platform connections gated off).</li>
+            <li>Automated audio transcription (pending local-model verification).</li>
+            <li>Paid trend-scanning feeds (needs API key and separate budget cap).</li>
+            <li>Live quantum execution — Phase A offline simulation only; classical solvers run live work.</li>
+            <li>QISCP CORE hardware — a hardware direction, not a shipping product today.</li>
+            <li>SOC 2 or enterprise procurement guarantees.</li>
           </ul>
-        </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- 6. FOUNDING PILOT OFFER -->
+  <!-- PILOT STEPS -->
   <section class="sec" id="pilot">
     <div class="wrap">
-      <div class="pilot-box">
-        <div>
-          <span class="stamp red">Founding Pilot · Limited Houston Slots</span>
-          <div class="pilot-price">Private quote<small>Quoted after a short scoping meeting · pick a time and tell us when you want it done · Houston small marketing agencies &amp; local multi-location businesses</small></div>
-          <div class="hero-acts" style="margin-top:20px">
-            <a class="btn" href="/quote/">Request a quote</a>
-            <a class="btn ghost" href="/quote/">Request a quote</a>
-          </div>
-        </div>
-        <div>
-          <h3 style="font-size:22px;margin-bottom:12px">7 days from signed pilot to first verified task</h3>
-          <ul class="pilot-list">
-            <li><strong>Who it fits:</strong> Houston agencies running recurring client content, and local multi-location businesses with reachable owners.</li>
-            <li><strong>Proof metric:</strong> Verified tasks completed per week per dollar, with human interventions counted honestly.</li>
-            <li><strong>No hype:</strong> No promised followers, revenue, or ROI. Keep it only if the weekly proof report earns its cost.</li>
-            <li><strong>Local intake:</strong> Applications submit to local HQ storage (zero third-party form brokers).</li>
-          </ul>
-        </div>
+      <div class="sec-head">
+        <p class="kicker">Founding pilot · Limited Houston slots</p>
+        <h2>Start with proof on your workflow, not a sales deck.</h2>
+        <p>Pricing is private and quoted after a short scoping meeting, based on workflow, timeline, locations, and support. Tell us when you want it done.</p>
       </div>
+      <div class="grid4">
+        <article class="card"><span class="stepno">STEP 01</span><h3>Free 15-minute replay</h3><p>Pick a meeting time and bring one real workflow. We scope how QISCP would run it and what “checked” means for your rules.</p></article>
+        <article class="card"><span class="stepno">STEP 02</span><h3>Private quote</h3><p>After scoping, you get a private quote in writing. No public tier table, no price guessing, no promised ROI.</p></article>
+        <article class="card"><span class="stepno">STEP 03</span><h3>First verified task</h3><p>Target: first verified task within 7 days of a signed pilot, inside your local workspace, approved from your seat.</p></article>
+        <article class="card"><span class="stepno">STEP 04</span><h3>Weekly proof report</h3><p>Verified tasks completed, human interventions counted honestly, rejections shown. Keep it only if the report earns its cost.</p></article>
+      </div>
+      <div class="acts"><a class="btn" href="/quote/">Start with a free replay</a><a class="btn ghost" href="mailto:team@qiscp.com">Email team@qiscp.com</a></div>
+      <p class="hero-meta">Sales meetings run through the shared <strong>team@qiscp.com</strong> calendar, Mon–Fri 9–5 CT. The QISCP team triages every request.</p>
     </div>
   </section>
 
-  <!-- 7. FAQ -->
-  <section class="sec" id="faq">
+  <!-- FAQ -->
+  <section class="sec alt" id="faq">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow"><span class="bar" aria-hidden="true"></span>Straight Answers</div>
+        <p class="kicker">Straight answers</p>
         <h2>Questions worth asking before a pilot.</h2>
       </div>
-      <div class="faq-list">
-        <details class="faq">
+      <div class="faq">
+        <details>
+          <summary>What does “local data center” actually mean? Are you installing hardware?</summary>
+          <p>No hardware install today. It means your intelligence HQ — files, memory, agents, checks, and logs — runs in a local workspace on your computer and inside your boundary, instead of scattered cloud tools. QISCP CORE is our hardware direction for dedicated local machines; it is not shipping today and we will not sell it as if it were.</p>
+        </details>
+        <details>
+          <summary>Does “autonomous army” mean it publishes without me?</summary>
+          <p>Never. Agents do the legwork in parallel — drafting, scheduling, checking — and every release waits at your owner gate. Auto-publishing to social platforms is gated off. Autonomous describes the workforce, not the approval.</p>
+        </details>
+        <details>
           <summary>Why is pricing private?</summary>
-          <p>Pricing depends on the workflow, timeline, locations, and support you need, so we quote privately after a short scoping meeting. Pick a meeting time and tell us when you want it done; no public price guessing, and the weekly proof report still has to earn its cost.</p>
+          <p>Pricing depends on the workflow, timeline, locations, and support you need, so we quote privately after a short scoping meeting. Start with the free 15-minute replay, pick a meeting time, and tell us when you want it done. The weekly proof report still has to earn its cost.</p>
         </details>
-        <details class="faq">
+        <details>
           <summary>Does QISCP use quantum computers on my daily work?</summary>
-          <p>No. All live pilot workflows run on classical local software (Python, FFmpeg, OR-Tools, local checks). Quantum optimization is strictly offline Phase A simulation research and is never claimed as live product speed or advantage.</p>
+          <p>No. Live pilot workflows run on classical local software — Python, FFmpeg, OR-Tools-class solvers, and deterministic checks. Quantum optimization is offline Phase A simulation research at <a href="https://qisct.com/">QISCT</a>, never claimed as live product speed or advantage.</p>
         </details>
-        <details class="faq">
-          <summary>Who approves what gets published?</summary>
-          <p>You do. Team seats prepare drafts and run checks, and every release requires explicit owner approval on the review board. Auto-publishing to social platforms is currently gated off.</p>
+        <details>
+          <summary>I am a developer / engineer / professor / student. Where is the technical depth?</summary>
+          <p>Start with <a href="/how">architecture &amp; limits</a> for the local workspace, seat permissions, verification design, and audit trail, then <a href="https://qisct.com/research">QISCT research</a> for methods, simulations, and caveats. Claims are labeled measured, simulation, internal, pilot, or gated — check our work the same way QISCP checks output.</p>
         </details>
-        <details class="faq">
-          <summary>What if I have zero external proof reports to read yet?</summary>
-          <p>That is true today and we say it plainly: we have no external paying client case studies published yet. Our closest live proof is LetsNavi (parent-group product) and the disclosed Houston routing simulation, both linked on <a href="https://qisct.com/research">qisct.com/research</a>.</p>
-        </details>
-        <details class="faq">
-          <summary>Where do my pilot application and files go?</summary>
-          <p>Pilot files live inside your isolated local workspace. Pilot applications submit directly to our local HQ intake server without third-party form brokers. Legal contact: <a href="mailto:team@qiscp.com">team@qiscp.com</a>.</p>
+        <details>
+          <summary>What proof exists today?</summary>
+          <p>Plainly: a disclosed Houston routing simulation (−25.9% miles with the baseline and caveats shown above), a 31/31 internal test suite, and no published external client case studies yet. That gap is exactly why the pilot opens with a free replay on your workflow instead of borrowed logos.</p>
         </details>
       </div>
     </div>
   </section>
 
-  <!-- 8. FINAL CTA -->
-  <section class="final-cta">
-    <div class="wrap final-inner">
-      <div>
+  <!-- FINAL CTA -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="final">
+        <p class="kicker">One seat. Your call.</p>
         <h2>Test it on one real workflow.</h2>
-        <p>Start with a free replay, then a private quote after scoping: owner approval on every release and a measured weekly proof report.</p>
-      </div>
-      <div class="hero-acts" style="margin-top:0">
-        <a class="btn" href="/quote/">Request a quote</a>
-        <a class="btn white" href="/login/">Seat login</a>
+        <p>Build your local HQ, command your workforce, and approve every release from one seat. Start with a free 15-minute replay, then a private quote after scoping.</p>
+        <div class="acts">
+          <a class="btn" href="/quote/">Request a quote — pick your meeting time</a>
+          <a class="btn ghost" href="#flow">Watch the workflow again</a>
+        </div>
+        <p class="hero-meta">Mon–Fri 9–5 CT · shared team@qiscp.com calendar · pricing private, quoted after scoping</p>
       </div>
     </div>
   </section>
@@ -619,32 +530,28 @@ footer {
     <div class="foot-grid">
       <div>
         <img src="/brand/qiscp-white.svg" alt="QISCP" width="110" height="33">
-        <p style="margin-top:12px;max-width:44ch">Local-first intelligence workflows built in Houston, Texas. Part of <a href="https://qisct.com" style="color:var(--ink)">QISCT</a> (alongside LetsNavi and NAVAURIC).</p>
+        <p style="margin-top:14px;max-width:42ch">Local-first intelligence workflows built in Houston, Texas. Part of <a href="https://qisct.com/" style="display:inline;color:var(--paper)">QISCT</a>, alongside LetsNavi and NAVAURIC.</p>
       </div>
-      <div>
-        <h4>Product</h4>
-        <ul>
-          <li><a href="#how">How it works</a></li>
-          <li><a href="/how">Architecture &amp; limits</a></li>
-          <li><a href="/pilot/">Founding pilot</a></li>
-          <li><a href="/quote/">Request a quote</a></li>
-          <li><a href="/login/">Seat login</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Evidence &amp; Legal</h4>
-        <ul>
-          <li><a href="https://qisct.com/research">QISCT Research</a></li>
-          <li><a href="https://qisct.com">QISCT Home</a></li>
-          <li><a href="/terms">Terms (draft)</a></li>
-          <li><a href="/privacy">Privacy (draft)</a></li>
-          <li>Legal contact: <a href="mailto:team@qiscp.com">team@qiscp.com</a></li>
-        </ul>
-      </div>
+      <nav aria-label="Product">
+        <h3>Product</h3>
+        <a href="#how">How it works</a>
+        <a href="/how">Architecture &amp; limits</a>
+        <a href="/pilot/">Founding pilot</a>
+        <a href="/quote/">Request a quote</a>
+        <a href="/login/">Seat login</a>
+      </nav>
+      <nav aria-label="Evidence and legal">
+        <h3>Evidence &amp; legal</h3>
+        <a href="https://qisct.com/research">QISCT Research</a>
+        <a href="https://qisct.com/">QISCT Home</a>
+        <a href="/terms">Terms (draft)</a>
+        <a href="/privacy">Privacy (draft)</a>
+        <a href="mailto:team@qiscp.com">team@qiscp.com</a>
+      </nav>
     </div>
-    <div class="foot-bottom">
+    <div class="foot-base">
       <span>© 2026 QISCT / QISCP · Houston, Texas</span>
-      <span>Claims labeled: measured · simulation · pilot · gated</span>
+      <span>Claims labeled: measured · simulation · internal · pilot · gated</span>
     </div>
   </div>
 </footer>
@@ -668,33 +575,55 @@ footer {
     });
   }
 
+  // Kept animation: review-board sample task. Auto-advances, click to jump,
+  // pauses on hover/focus or via Pause button, respects reduced motion.
   var steps = Array.prototype.slice.call(document.querySelectorAll('#flowSteps .bstep'));
   var cap = document.getElementById('flowCaption');
   var next = document.getElementById('flowNext');
+  var pauseBtn = document.getElementById('flowPause');
+  var board = document.getElementById('flow');
   var labels = [
-    'Step 1 of 4 · Work proposed inside local workspace',
+    'Step 1 of 4 · Work proposed inside your local workspace',
     'Step 2 of 4 · Hard check rejects bad output in red',
-    'Step 3 of 4 · Fixed output lands on review board',
-    'Step 4 of 4 · Owner approves release; proof logged'
+    'Step 3 of 4 · Fixed output lands on your review board',
+    'Step 4 of 4 · You approve release; proof logged'
   ];
-  var idx = 0;
+  var idx = 0, timer = null, userPaused = false;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function show(i) {
     idx = (i + steps.length) % steps.length;
-    steps.forEach(function (el, k) { el.classList.toggle('active', k === idx); });
+    steps.forEach(function (el, k) {
+      el.classList.toggle('active', k === idx);
+      if (k === idx) { el.setAttribute('aria-current', 'true'); } else { el.removeAttribute('aria-current'); }
+    });
     if (cap) cap.textContent = labels[idx];
   }
+  function start() {
+    if (reduce || userPaused || timer) return;
+    timer = setInterval(function () { if (!document.hidden) show(idx + 1); }, 3200);
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
   if (steps.length) {
     steps.forEach(function (el, k) {
-      el.style.cursor = 'pointer';
       el.addEventListener('click', function () { show(k); });
     });
     if (next) next.addEventListener('click', function () { show(idx + 1); });
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduce) {
-      setInterval(function () {
-        if (!document.hidden) show(idx + 1);
-      }, 3200);
+    if (pauseBtn) {
+      if (reduce) { pauseBtn.textContent = 'Play'; pauseBtn.setAttribute('aria-pressed', 'true'); userPaused = true; }
+      pauseBtn.addEventListener('click', function () {
+        userPaused = !userPaused;
+        pauseBtn.textContent = userPaused ? 'Play' : 'Pause';
+        pauseBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+        if (userPaused) { stop(); } else { show(idx + 1); start(); }
+      });
     }
+    if (board) {
+      board.addEventListener('mouseenter', stop);
+      board.addEventListener('mouseleave', start);
+      board.addEventListener('focusin', stop);
+      board.addEventListener('focusout', start);
+    }
+    start();
   }
 })();
 </script>
