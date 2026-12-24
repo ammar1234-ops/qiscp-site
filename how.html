@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/brand/q.css?v=20261224c">
 <link rel="stylesheet" href="/brand/site.css?v=20261212f">
 <link rel="stylesheet" href="/brand/pitch.css?v=20261212d">
 <link rel="stylesheet" href="/brand/caps.css?v=20261212d">
@@ -29,7 +30,7 @@
 /* qiscp.com, chapter two, in black (Ammar, 3 Dec 2026): QISCP puts the future into people's hands.
    Obsidian, white, metallic silver; red only where a person is needed. The metal is rendered in Blender: the lattice
    that opens the page, and the four platform layers that separate and rejoin on their own, on a loop. */
-:root { --bg: #000000; --ink: #f5f5f5; --mute: #9c9fa5; --silver: #b9bcc2; --line: #2a2b30; --panel: #111214; --red: #ff3b5c; color-scheme: dark; }
+:root { --bg: #000000; --ink: #f5f5f5; --mute: #9c9fa5; --silver: #b9bcc2; --line: #2a2b30; --panel: #111214; --red: #d51e29; color-scheme: dark; }
 .eyebrow { text-transform: none; letter-spacing: 0.01em; font-size: 15px; color: var(--silver); }
 h2 { font-size: clamp(42px, 5.8vw, 92px); }
 
@@ -230,14 +231,14 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
 .skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 14px; background: #fff; color: #0b0b0c; font: 600 15px Archivo, sans-serif; border: 2px solid #0b0b0c; }
 .skip:focus { top: 12px; }
 </style>
+<style>.btn{border-radius:99px}.legend li.goal b::before,.stk-l li.goal b::before,.tc-vis::after{background:var(--ink)!important}</style>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
-<header class="top">
-  <a class="mark" href="/" aria-label="QISCP home"><img src="/brand/qiscp-white.svg" alt="QISCP" width="120" height="36"></a>
-  <nav aria-label="Sections"><a href="/how" aria-current="page">How it works</a><a href="/#platform">Platform</a><a href="/#hq">HQ</a><a href="/quote/">Request a quote</a><a href="https://qisct.com">QISCT</a></nav>
-  <a class="btn small" href="/quote/">Request a quote<i class="arr" aria-hidden="true"></i></a>
-</header>
+<header class="bar"><a class="logo" href="/" aria-label="QISCP home"><img src="/brand/qiscp-white.svg" alt="" width="116" height="35"></a>
+<nav aria-label="Main"><a href="/#how">How it works</a><a href="/#parts">Take it apart</a><a href="/#proof">Proof</a><a href="/pilot/">Pilot</a><a href="https://qisct.com/research">Research</a><a href="/login/">Seat login</a></nav><a class="btn" href="/quote/">Request a quote</a><button class="menu" type="button" aria-expanded="false" aria-controls="sheet">Menu</button></header>
+<div class="sheet" id="sheet"><a href="/#how">How it works</a><a href="/#parts">Take it apart</a><a href="/#proof">Proof</a><a href="/pilot/">Pilot</a><a href="https://qisct.com/research">Research</a><a href="/login/">Seat login</a><a href="/how" class="sub" aria-current=page>Architecture and limits</a><a href="/#faq" class="sub">Questions</a><a href="https://qisct.com" class="sub">QISCT, our parent company</a></div>
+
 
 <main id="top">
   <section class="center" id="how-top" style="min-height: 60svh">
@@ -390,18 +391,13 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
     </div>
   </section>
 </main>
-<footer class="foot">
-  <div>
-    <img src="/brand/qiscp-white.svg" alt="QISCP" width="200" height="60">
-    <p>Powered by QISC.</p>
-    <p class="fine">A QISCT company. © 2026 QISCP. <a href="/quote/">Request a quote</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
-  </div>
-  <div>
-    <p class="eyebrow">Chapter one</p>
-    <a class="btn ghost" href="https://qisct.com">Discover the next era at QISCT<i class="arr" aria-hidden="true"></i></a>
-    <p class="fine"><button class="btn ghost small hap-toggle" type="button" aria-pressed="true" hidden>Vibration on</button></p>
-  </div>
-</footer>
+<footer class="foot"><div><img src="/brand/qiscp-white.svg" alt="QISCP" width="116" height="35"><p style="margin-top:12px;max-width:24em">Built in Houston, Texas. Part of <a href="https://qisct.com">QISCT</a>, alongside LetsNavi and NAVAURIC.</p></div>
+<div><h3>Product</h3><ul><li><a href="/#how">How it works</a></li><li><a href="/how">Architecture and limits</a></li><li><a href="/pilot/">Founding pilot</a></li><li><a href="/quote/">Request a quote</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="https://qisct.com">QISCT</a></li><li><a href="https://qisct.com/research">Research</a></li><li><a href="/login/">Seat login</a></li></ul></div>
+<div><h3>Legal</h3><ul><li><a href="/terms">Terms (draft)</a></li><li><a href="/privacy">Privacy (draft)</a></li><li><a href="mailto:team@qiscp.com">team@qiscp.com</a></li></ul></div>
+<p class="end">© 2026 QISCT / QISCP, Houston, Texas</p></footer>
+<script type="module" src="/brand/nav.js?v=20261224c"></script>
+
 <script type="module" src="/brand/pitch.js?v=20261212e"></script>
 <script type="module" src="/brand/flow.js?v=20261212d"></script>
 <script type="module" src="/brand/caps.js?v=20261212e"></script>

@@ -45,7 +45,7 @@ function partial(cx, pts, q, color, w) {
   for (let i = 1; i < pts.length && left > 0; i++) { const f = Math.min(1, left / L[i - 1]); head = [lerp(pts[i - 1][0], pts[i][0], f), lerp(pts[i - 1][1], pts[i][1], f)]; cx.lineTo(head[0], head[1]); left -= L[i - 1]; }
   cx.strokeStyle = color; cx.lineWidth = w; cx.stroke(); return head;
 }
-const RED = "rgba(213,30,41,0.95)";
+const RED = "rgba(228,230,234,0.95)";
 
 const V = [
   // 01 Personal Data Center: a computer; models, a database, agents and jobs move in; a private boundary closes round it.

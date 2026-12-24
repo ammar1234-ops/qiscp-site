@@ -3,7 +3,7 @@
 // white and metal for things, graphite for structure, red only for an active pathway and for the verified moment.
 export const C = {
   bg: "#0b0b0c", panel: "#141518", line: "#2a2c31", line2: "#3a3c42", metal: "#8d9097", mute: "#a3a5aa",
-  text: "#c9cbd3", white: "#f4f4f4", red: "#d51e29", redHi: "#ff4a54",
+  text: "#c9cbd3", white: "#f4f4f4", red: "#d51e29", redHi: "#e4e6ea",
 };
 export const FONT = "Archivo, system-ui, sans-serif";
 export const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
@@ -56,10 +56,10 @@ export function cross(cx, x, y, s, color, w = 2) {
   cx.beginPath(); cx.moveTo(x - s * 0.45, y - s * 0.45); cx.lineTo(x + s * 0.45, y + s * 0.45); cx.moveTo(x + s * 0.45, y - s * 0.45); cx.lineTo(x - s * 0.45, y + s * 0.45);
   cx.strokeStyle = color; cx.lineWidth = w; cx.lineCap = "square"; cx.stroke();
 }
-// The red verified badge: a filled red disc with a white check.
+// The checked badge: a white disc with a black check. Red is kept for things that wait for the owner.
 export function verifiedBadge(cx, x, y, r, a = 1) {
-  cx.globalAlpha = a; cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fillStyle = C.red; cx.fill();
-  check(cx, x, y, r * 1.05, C.white, Math.max(1.5, r * 0.22)); cx.globalAlpha = 1;
+  cx.globalAlpha = a; cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fillStyle = C.white; cx.fill();
+  check(cx, x, y, r * 1.05, "#000000", Math.max(1.5, r * 0.22)); cx.globalAlpha = 1;
 }
 
 // The QISC mark (the Living Core's cube with its red dot), centred at x,y, half-width hw.

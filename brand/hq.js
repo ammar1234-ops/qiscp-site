@@ -109,7 +109,7 @@ function start(chart) {
       cx.beginPath(); cx.arc(x - s * 0.31 + i * g, y - s * 0.31 + j * g, Math.max(1, s * 0.022), 0, Math.PI * 2);
       cx.fillStyle = lit ? C.white : "#5d6067"; cx.fill();
     }
-    if (ring > 0) { rrect(x - s / 2 - 4, y - s / 2 - 4, s + 8, s + 8, s * 0.16); cx.strokeStyle = `rgba(213,30,41,${ring})`; cx.lineWidth = 2; cx.stroke(); }
+    if (ring > 0) { rrect(x - s / 2 - 4, y - s / 2 - 4, s + 8, s + 8, s * 0.16); cx.strokeStyle = `rgba(228,230,234,${ring})`; cx.lineWidth = 2; cx.stroke(); }
   }
   // Stage header: number and title at top left, MEASURED or ILLUSTRATION at top right.
   function header(R, i) {
@@ -281,7 +281,7 @@ function start(chart) {
     const running = t >= LS && done < N;
     if (running) { // the lit arc from the last node to the packet
       const a0 = -Math.PI / 2, a1 = a0 + u * Math.PI * 2;
-      cx.beginPath(); cx.arc(c.x, c.y, r, a0, a1); cx.strokeStyle = "rgba(213,30,41,0.85)"; cx.lineWidth = 2; cx.stroke();
+      cx.beginPath(); cx.arc(c.x, c.y, r, a0, a1); cx.strokeStyle = "rgba(228,230,234,0.85)"; cx.lineWidth = 2; cx.stroke();
       cx.beginPath(); cx.arc(c.x + Math.cos(a1) * r, c.y + Math.sin(a1) * r, 4.5, 0, Math.PI * 2); cx.fillStyle = C.redHi; cx.fill();
     }
     ANG.forEach((a, i) => {
@@ -321,7 +321,7 @@ function start(chart) {
     if (pts.length > 1 || t > LS) { cx.strokeStyle = C.white; cx.lineWidth = 2; cx.lineJoin = "round"; cx.stroke(); }
     pts.forEach((p) => {
       if (p.i === 0) { cx.beginPath(); cx.arc(X(0), Y(p.y), 3.5, 0, Math.PI * 2); cx.fillStyle = C.white; cx.fill(); txt("v1", X(0) + 8, Y(p.y) + 12, { size: fs - 1, color: C.mute }); return; }
-      if (p.ok) { cx.beginPath(); cx.arc(X(p.i), Y(p.y), 4, 0, Math.PI * 2); cx.fillStyle = p.prom ? C.red : C.white; cx.fill();
+      if (p.ok) { cx.beginPath(); cx.arc(X(p.i), Y(p.y), 4, 0, Math.PI * 2); cx.fillStyle = C.white; cx.fill();
         if (p.prom) txt(`v${p.v}`, X(p.i) - 4, Y(p.y) - 13, { size: fs - 1, weight: 600, color: C.white, align: "center" }); }
       else { line(X(p.i), Y(p.base), X(p.i), Y(p.y), C.line2, 1, [2, 3]); cx.beginPath(); cx.arc(X(p.i), Y(p.y), 4, 0, Math.PI * 2); cx.fillStyle = C.bg; cx.fill(); cx.strokeStyle = C.metal; cx.lineWidth = 1.2; cx.stroke(); cross(cx, X(p.i), Y(p.y), 5, C.metal, 1); }
     });
@@ -396,7 +396,7 @@ function start(chart) {
         const ex = c2.x + cw - 38, ey = c2.y + 30, p = clamp((t - TS - i * 0.08) / 1.2);
         const mx = (sx + ex) / 2, my = Math.min(sy, ey) - 26;
         cx.beginPath(); cx.moveTo(sx, sy); cx.quadraticCurveTo(mx, my, ex, ey); cx.setLineDash([3, 6]); cx.lineDashOffset = -now * 30;
-        cx.strokeStyle = "rgba(213,30,41,0.5)"; cx.lineWidth = 1; cx.stroke(); cx.setLineDash([]);
+        cx.strokeStyle = "rgba(228,230,234,0.5)"; cx.lineWidth = 1; cx.stroke(); cx.setLineDash([]);
         if (p > 0 && p < 1) { const e = ease(p), v1 = 1 - e; const px = v1 * v1 * sx + 2 * v1 * e * mx + e * e * ex, py = v1 * v1 * sy + 2 * v1 * e * my + e * e * ey; cx.beginPath(); cx.arc(px, py, 3.5, 0, Math.PI * 2); cx.fillStyle = C.redHi; cx.fill(); }
       });
       cx.globalAlpha = 1;

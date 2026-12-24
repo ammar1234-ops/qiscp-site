@@ -44,14 +44,14 @@ function start(fig) {
 
   function line(cx, a, b, on, used, now) {
     cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y);
-    cx.strokeStyle = on ? "rgba(213,30,41,0.85)" : used ? "rgba(141,144,151,0.45)" : C.line; cx.lineWidth = on ? 1.6 : 1; cx.stroke();
+    cx.strokeStyle = on ? "rgba(228,230,234,0.85)" : used ? "rgba(141,144,151,0.45)" : C.line; cx.lineWidth = on ? 1.6 : 1; cx.stroke();
     if (on) { cx.setLineDash([3, 11]); cx.lineDashOffset = -now * 34; cx.strokeStyle = C.redHi; cx.lineWidth = 2; cx.stroke(); cx.setLineDash([]); }
   }
   function dot(cx, a, b, u, back, big = false) {
     for (let s = 4; s >= 0; s--) {
       const uu = clamp(u - s * 0.04), x = lerp(a.x, b.x, uu), y = lerp(a.y, b.y, uu);
       cx.beginPath(); cx.arc(x, y, (big ? 4.5 : 3) * (1 - s * 0.15), 0, Math.PI * 2);
-      cx.fillStyle = back ? `rgba(244,244,244,${1 - s * 0.2})` : `rgba(255,74,84,${1 - s * 0.2})`; cx.fill();
+      cx.fillStyle = back ? `rgba(244,244,244,${1 - s * 0.2})` : `rgba(228,230,234,${1 - s * 0.2})`; cx.fill();
     }
   }
 
@@ -88,8 +88,8 @@ function start(fig) {
 
     // Objective.
     const got = t >= tAns + TRAVEL * 1.2;
-    cx.beginPath(); cx.arc(obj.x, obj.y, 7, 0, Math.PI * 2); cx.fillStyle = C.red; cx.fill();
-    if (k === 0) { const r = (now * 0.9) % 1; cx.beginPath(); cx.arc(obj.x, obj.y, 9 + r * 14, 0, Math.PI * 2); cx.strokeStyle = `rgba(213,30,41,${0.7 * (1 - r)})`; cx.lineWidth = 1.2; cx.stroke(); }
+    cx.beginPath(); cx.arc(obj.x, obj.y, 7, 0, Math.PI * 2); cx.fillStyle = C.white; cx.fill();
+    if (k === 0) { const r = (now * 0.9) % 1; cx.beginPath(); cx.arc(obj.x, obj.y, 9 + r * 14, 0, Math.PI * 2); cx.strokeStyle = `rgba(228,230,234,${0.7 * (1 - r)})`; cx.lineWidth = 1.2; cx.stroke(); }
     cx.font = `${got ? 600 : 400} ${fs}px ${FONT}`; cx.textBaseline = "middle";
     // On a phone the words sit above the dot, centred, so they never run off the edge.
     const tx = narrow ? W / 2 : obj.x + 16, ty = narrow ? obj.y - 22 : obj.y;
@@ -111,7 +111,7 @@ function start(fig) {
     mark(cx, q.x - 1, q.y - 1, rv * 0.48, thinking, narrow ? 1.5 : 1.8);
     const checked = t >= P[4] + 1.1;
     cx.beginPath(); cx.setLineDash([2, 5]); cx.arc(q.x, q.y, rv, 0, Math.PI * 2);
-    cx.strokeStyle = checked ? "rgba(213,30,41,0.9)" : "rgba(163,165,170,0.6)"; cx.lineWidth = checked ? 1.6 : 1; cx.stroke(); cx.setLineDash([]);
+    cx.strokeStyle = checked ? "rgba(228,230,234,0.9)" : "rgba(163,165,170,0.6)"; cx.lineWidth = checked ? 1.6 : 1; cx.stroke(); cx.setLineDash([]);
     used.forEach((i, j) => {
       const tb = P[4] + j * 0.25 + TRAVEL; if (t < tb) return;
       const c = chips[i], p = { x: q.x + (c.x - q.x) * 0.3, y: q.y + rv }, fresh = clamp(1 - (t - tb) / 0.9);
