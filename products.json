@@ -1,24 +1,31 @@
 {
   "schema": "qiscp-products/0.3",
-  "updated": "2026-12-22",
-  "rule": "Unified pilot offer locked Dec 22, 2026. All prior tiered plans (Starter, Professional, Team, Business, API, Solutions) are superseded. No automatic renewal promise, no guaranteed ROI, no discount without founder approval.",
+  "updated": "2026-12-24",
+  "rule": "Pricing is private and quoted after a short scoping meeting. Request a quote and pick a meeting time at https://qiscp.com/quote/. No public prices. No automatic renewal promise, no guaranteed ROI.",
   "products": [
     {
       "id": "replay-step-1",
-      "name": "Step 1 — Free 15-Minute Replay",
+      "name": "Step 1 \u2014 Free 15-Minute Replay",
       "status": "open",
-      "price": { "amount": 0, "currency": "USD", "period": "one-time" },
-      "for": "Houston creative, video, and social agencies (5–25 staff) and local multi-location businesses",
+      "price": {
+        "amount": 0,
+        "currency": "USD",
+        "period": "one-time"
+      },
+      "for": "Houston creative, video, and social agencies (5\u201325 staff) and local multi-location businesses",
       "summary": "Replay one messy week with anonymous or redacted tasks. No logins, no client names, no account access.",
       "cta": "Request free replay",
       "url": "https://qiscp.com/pilot/#apply"
     },
     {
       "id": "founding-pilot-step-2",
-      "name": "Step 2 — Founding Pilot",
+      "name": "Step 2 \u2014 Founding Pilot",
       "status": "open",
-      "price": { "setup": 499, "monthly": 199, "currency": "USD", "period": "month" },
-      "for": "Houston creative, video, and social agencies (5–25 staff) and local multi-location businesses",
+      "price": {
+        "display": "Private quote",
+        "period": "quoted after scoping meeting"
+      },
+      "for": "Houston creative, video, and social agencies (5\u201325 staff) and local multi-location businesses",
       "lead_problem": "Rush job scheduling plus local content and operations workflow",
       "proof_metric": "Verified tasks completed per week per dollar, human interventions counted",
       "terms": [
@@ -29,8 +36,8 @@
         "No discount without Ammar approval"
       ],
       "quantum": "Offline simulation / Phase A research only; live work runs on classical software.",
-      "cta": "Apply after free replay",
-      "url": "https://qiscp.com/pilot/#apply"
+      "cta": "Request a quote",
+      "url": "https://qiscp.com/quote/"
     }
   ]
 }
