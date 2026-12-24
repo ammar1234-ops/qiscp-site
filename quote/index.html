@@ -2,77 +2,80 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Request a quote — QISCP</title>
-<meta name="description" content="Request a QISCP quote and pick a meeting time. Pricing is quoted privately after a short scoping meeting.">
+<meta name="description" content="Request a QISCP quote and pick a real meeting time. Free 15-minute replay available. Pricing is private and quoted after a short scoping meeting.">
+<link rel="canonical" href="https://qiscp.com/quote/">
+<link rel="icon" href="/brand/mark-white.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:#0b0d12;--card:#141824;--text:#f4f6fb;--muted:#aab3c5;--line:#2a3042;--accent:#7c5cff}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
-main{max-width:760px;margin:0 auto;padding:48px 20px 72px}h1{font-size:clamp(34px,6vw,56px);line-height:1.02;margin:0 0 14px}p{color:var(--muted);font-size:18px;line-height:1.55}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:28px}label{display:block;font-weight:650;margin:18px 0 8px}input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#0f1320;color:var(--text);font:inherit}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
-button{width:100%;margin-top:24px;padding:15px 18px;border:0;border-radius:999px;background:var(--accent);color:white;font:inherit;font-weight:750;cursor:pointer}
-.small{font-size:14px}.error{color:#ff8a8a;min-height:22px}.ok{color:#8affc1}
+:root{color-scheme:dark;--bg:#07090d;--panel:#0e1117;--panel2:#11151d;--ink:#f5f5f2;--silver:#c9cdd4;--mute:#aeb4c0;--line:#262b35;--line2:#3a414f;--red:#e6334f;--red2:#ff526d;--ok:#35d49a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 520px at 85% -10%,rgba(230,51,79,.16),transparent 60%),var(--bg);color:var(--ink);font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 72px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 34px}.brand{font-family:"Chakra Petch",Archivo,sans-serif;font-weight:700;letter-spacing:.14em;text-decoration:none}.brand span{color:var(--red2)}
+.navlinks{display:flex;gap:18px;align-items:center;color:var(--mute);font-size:14px}.navlinks a{text-decoration:none}.navlinks a:hover{color:var(--ink)}
+.kicker{font-family:"Chakra Petch",Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red2);font-size:12px;font-weight:700}
+h1{font-family:"Chakra Petch",Archivo,sans-serif;font-size:clamp(38px,6vw,68px);line-height:.98;margin:12px 0 16px;max-width:12ch}
+.lede{color:var(--mute);font-size:19px;line-height:1.55;max-width:68ch;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.35fr);gap:18px;align-items:start;margin-top:34px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.navlinks a:not(.cta){display:none}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h2{font-family:"Chakra Petch",Archivo,sans-serif;font-size:24px;margin:0 0 10px}.card p{color:var(--mute);line-height:1.55;margin:0}
+.steps{display:grid;gap:12px;margin-top:18px}.step{display:flex;gap:12px;border-top:1px solid var(--line);padding-top:12px}.num{flex:0 0 auto;width:28px;height:28px;border:1px solid var(--line2);border-radius:999px;display:grid;place-items:center;font-family:"Chakra Petch",Archivo,sans-serif;font-weight:700;color:var(--red2)}
+.step b{display:block;margin-bottom:2px}.step span{color:var(--mute);line-height:1.45;font-size:14px}
+.check{color:var(--ok);font-weight:700}.small{font-size:14px;color:var(--mute);line-height:1.55}
+.cta{display:inline-block;background:var(--red);color:#fff!important;text-decoration:none;font-weight:700;border-radius:999px;padding:11px 17px}
+.cta:hover{background:var(--red2)}.ghost{display:inline-block;border:1px solid var(--line2);border-radius:999px;padding:10px 16px;text-decoration:none;font-weight:700}
+.embed{padding:8px;overflow:hidden}.embed iframe{width:100%;height:760px;border:0;border-radius:12px;background:#0b0e13}
+@media(max-width:640px){.embed iframe{height:860px}.wrap{padding-inline:14px}}
+.fallback{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 14px 8px}
+footer{border-top:1px solid var(--line);margin-top:38px;padding-top:20px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 </style>
 </head>
 <body>
-<main>
-<h1>Request a quote</h1>
-<p>Pricing is private and quoted after a short scoping meeting, based on the workflow, timeline, and support you need. Pick a meeting time and tell us when you want it done.</p>
-<form class="card" id="quoteForm">
+<div class="wrap">
+<nav aria-label="Main">
+  <a class="brand" href="/">QISC<span>P</span></a>
+  <div class="navlinks">
+    <a href="/#how">How it works</a>
+    <a href="/pilot/">Founding pilot</a>
+    <a href="https://qisct.com/">QISCT</a>
+    <a class="cta" href="https://cal.com/qiscp/quote-meeting">Pick a time</a>
+  </div>
+</nav>
+
+<p class="kicker">Free 15-minute replay · Private quote</p>
+<h1>Your workflow, checked before it ships.</h1>
+<p class="lede">Pick a real meeting time with the QISCP team. Tell us what workflow you want handled and when you want it done. Pricing stays private and is quoted after we understand your setup — no public price list, no guessing from a tier table.</p>
+
 <div class="grid">
-<div><label for="name">Name</label><input id="name" required autocomplete="name"></div>
-<div><label for="email">Work email</label><input id="email" required type="email" autocomplete="email"></div>
+  <section class="card" aria-label="What happens next">
+    <h2>What happens next</h2>
+    <p>One shared sales calendar: <b style="color:var(--ink)">team@qiscp.com</b>. Monday–Friday, 9–5 CT. Syed leads triage, and the right person from the team joins.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><div><b>Pick a 30-minute slot</b><span>Real availability, confirmed instantly by email and calendar invite.</span></div></div>
+      <div class="step"><div class="num">2</div><div><b>Show us one workflow</b><span>Company, workflow, and your target done-by date are collected in the booking form.</span></div></div>
+      <div class="step"><div class="num">3</div><div><b>See the replay</b><span>We scope a free 15-minute replay first, so you judge checked work — not a pitch deck.</span></div></div>
+      <div class="step"><div class="num">✓</div><div><b><span class="check">Owner approves release</span></b><span>Nothing ships without your approval. Your files stay inside your boundary.</span></div></div>
+    </div>
+    <p class="small" style="margin-top:18px">Prefer email? Write <a href="mailto:team@qiscp.com">team@qiscp.com</a> with the workflow and when you want it done.</p>
+  </section>
+
+  <section class="card embed" aria-label="Book a QISCP quote meeting">
+    <iframe title="Book a QISCP quote meeting" src="https://cal.com/qiscp/quote-meeting?embed=true&amp;theme=dark" loading="lazy"></iframe>
+    <div class="fallback">
+      <span class="small">Calendar not loading?</span>
+      <a class="cta" href="https://cal.com/qiscp/quote-meeting">Open booking page</a>
+    </div>
+  </section>
 </div>
-<div class="grid">
-<div><label for="company">Company</label><input id="company" autocomplete="organization"></div>
-<div><label for="phone">Phone (optional)</label><input id="phone" type="tel" autocomplete="tel"></div>
+
+<footer>
+  <span>QISCP · Local intelligence that checks its work</span>
+  <span><a href="/">Home</a> · <a href="/pilot/">Pilot</a> · <a href="https://qisct.com/">QISCT</a> · <a href="mailto:team@qiscp.com">team@qiscp.com</a></span>
+</footer>
 </div>
-<label for="workflow">What workflow do you want handled?</label>
-<textarea id="workflow" rows="4" required placeholder="Example: rush-job scheduling, follow-ups, content/ops approvals..."></textarea>
-<div class="grid">
-<div><label for="meeting">Pick a meeting time</label><input id="meeting" required type="datetime-local"></div>
-<div><label for="doneBy">When do you want it done?</label><input id="doneBy" required type="date"></div>
-</div>
-<label for="timezone">Timezone</label>
-<input id="timezone" readonly>
-<p class="small">Meeting length: 30 minutes. Submitting opens an email to team@qiscp.com with your requested time and downloads a calendar invite file you can add. We confirm the meeting by email; the time is not locked until confirmed.</p>
-<p class="error" id="error" role="alert"></p>
-<button type="submit">Request quote meeting</button>
-<p class="small ok" id="ok"></p>
-</form>
-</main>
-<script>
-const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'Local time';
-document.getElementById('timezone').value=tz;
-const pad=n=>String(n).padStart(2,'0');
-function icsDate(d){return d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+'T'+pad(d.getUTCHours())+pad(d.getUTCMinutes())+'00Z'}
-document.getElementById('quoteForm').addEventListener('submit',e=>{
- e.preventDefault();
- const v=id=>document.getElementById(id).value.trim();
- const meeting=new Date(v('meeting')), doneBy=new Date(v('doneBy')+'T23:59:59');
- const err=document.getElementById('error'); err.textContent='';
- if(!meeting||isNaN(meeting)||meeting<=new Date()){err.textContent='Pick a future meeting time.';return}
- if(!doneBy||isNaN(doneBy)||doneBy<=meeting){err.textContent='Pick a done-by date after the meeting.';return}
- const end=new Date(meeting.getTime()+30*60000);
- const subject='QISCP quote meeting request — '+(v('company')||v('name'));
- const body=[
-  'Name: '+v('name'),'Email: '+v('email'),'Company: '+v('company'),'Phone: '+v('phone'),'',
-  'Requested meeting: '+meeting.toLocaleString()+' ('+tz+')',
-  'Want it done by: '+v('doneBy'),'',
-  'Workflow:',v('workflow'),'',
-  'Pricing: please quote privately after scoping.'
- ].join('\n');
- const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//QISCP//Quote Meeting//EN','BEGIN:VEVENT',
-  'UID:'+Date.now()+'@qiscp.com','DTSTAMP:'+icsDate(new Date()),'DTSTART:'+icsDate(meeting),'DTEND:'+icsDate(end),
-  'SUMMARY:QISCP quote meeting','DESCRIPTION:Requested QISCP quote meeting. Confirmation pending by email from team@qiscp.com.',
-  'END:VEVENT','END:VCALENDAR'].join('\r\n');
- const a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
- a.download='qiscp-quote-meeting.ics'; a.click(); URL.revokeObjectURL(a.href);
- document.getElementById('ok').textContent='Calendar file downloaded. Your email app should open next; press send to request confirmation.';
- location.href='mailto:team@qiscp.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-});
-</script>
 </body>
 </html>
