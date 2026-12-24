@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>QISCP · Your local data center. Your autonomous army. One seat.</title>
-<meta name="description" content="QISCP is a local-first workforce for Houston marketing agencies and multi-location businesses. You give it a job, software agents draft the work, checks reject bad output, and nothing ships without owner approval. Free 15-minute replay; pricing private, quoted after scoping.">
+<meta name="description" content="Own everything: local data, local memory, local workflows. QISCP is a persistent agent workforce inside your boundary — replace repetitive seat work or onboard your team into employee seats, with checker/critic review and owner approval. Free 15-minute replay; pricing private.">
 <link rel="canonical" href="https://qiscp.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="QISCP">
 <meta property="og:url" content="https://qiscp.com/">
 <meta property="og:title" content="QISCP · Your local data center. Your autonomous army. One seat controls everything.">
-<meta property="og:description" content="You give it a job. It drafts the work, checks it against your rules, and waits for your approval. Founding pilot: free 15-minute replay, pricing private and quoted after a scoping meeting.">
+<meta property="og:description" content="Stop renting your company brain from the cloud. One persistent brain, an autonomous workforce, and one owner seat. Free 15-minute replay; pricing private, quoted after scoping.">
 <meta property="og:image" content="https://qiscp.com/media/hero-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/brand/mark.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
@@ -145,6 +145,15 @@ nav.primary a:hover{color:var(--paper)}
 .pipe span{font-size:13.5px;color:var(--silver);line-height:1.5}
 .arrow{align-self:center;text-align:center;color:var(--silver);font-weight:700}
 
+.taglist{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.taglist span{font-size:12.5px;color:var(--silver2);border:1px solid var(--line2);border-radius:999px;padding:5px 10px}
+.card .human{font-size:13.5px;color:var(--silver2);border-left:3px solid var(--ok);padding-left:10px}
+.card .human b{color:var(--ok)}
+.brainline{margin-top:16px;background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:20px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.brainline .big{font-size:clamp(24px,3vw,34px)}
+.brainline p{color:var(--silver);font-size:15px;line-height:1.6}
+@media(max-width:640px){.brainline{grid-template-columns:1fr}}
+
 /* FAQ */
 .faq{display:grid;gap:12px}
 details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
@@ -193,22 +202,26 @@ footer{padding:44px 0 56px;color:var(--silver);font-size:14px}
   <div class="top-inner">
     <a class="brand" href="/" aria-label="QISCP home"><img src="/brand/qiscp-white.svg" alt="QISCP" width="114" height="34"></a>
     <nav class="primary" aria-label="Main">
+      <a href="#roles">Roles</a>
+      <a href="#brain">The brain</a>
       <a href="#how">How it works</a>
       <a href="#proof">Proof</a>
       <a href="/pilot/">Pilot</a>
       <a href="https://qisct.com/">QISCT</a>
       <a href="/login/">Seat login</a>
-      <a class="btn small" href="/quote/">Claim your seat</a>
+      <a class="btn small" href="/quote/">Claim the owner seat</a>
     </nav>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
   </div>
   <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#roles">Roles it can carry</a>
+    <a href="#brain">One brain that remembers</a>
     <a href="#how">How it works</a>
     <a href="#proof">Proof &amp; caveats</a>
     <a href="/pilot/">Founding pilot</a>
     <a href="https://qisct.com/">QISCT — the research lab</a>
     <a href="/login/">Seat login</a>
-    <a class="btn" href="/quote/">Claim your seat</a>
+    <a class="btn" href="/quote/">Claim the owner seat</a>
   </div>
 </header>
 
@@ -219,13 +232,13 @@ footer{padding:44px 0 56px;color:var(--silver);font-size:14px}
       <div>
         <p class="kicker">Houston founding pilot · Local-first software</p>
         <h1>Your local data center. Your autonomous army. <span class="red">One seat controls everything.</span></h1>
-        <p class="lede"><strong>You give it a job. It drafts the work, checks it against your rules, and waits for your approval.</strong> QISCP runs a workforce of software agents inside your boundary for Houston marketing agencies and multi-location businesses — content and operations turnaround without handing your files to scattered cloud tools.</p>
-        <p class="techline">For developers, engineers, professors, and students: local workspace, seat-scoped permissions, deterministic verification in code, audit trail on every task. Classical solvers run live work; quantum research is offline simulation only.</p>
+        <p class="lede"><strong>Own everything. Stop renting your company’s brain from the cloud.</strong> Local data, local memory, local workflows. You give it a job; a persistent workforce of software agents drafts the work, a checker and critic try to prove it wrong, and your seat approves what ships.</p>
+        <p class="techline">For developers, engineers, professors, and students: continuous local memory, seat-scoped permissions, deterministic verification, adversarial review, and an audit trail on every task. Classical solvers run live work; quantum research is offline simulation only.</p>
         <div class="acts">
-          <a class="btn" href="/quote/">Start with a free replay</a>
+          <a class="btn" href="/quote/">Own your brain</a>
           <a class="btn ghost" href="#flow">Watch the workflow</a>
         </div>
-        <p class="hero-meta"><strong>Free 15-minute replay</strong> · pricing private, quoted after a short scoping meeting · pick a meeting time Mon–Fri 9–5 CT · limited Houston pilot slots</p>
+        <p class="hero-meta"><strong>Free 15-minute replay</strong> · replace busywork or onboard your team · pricing private after scoping · Mon–Fri 9–5 CT</p>
       </div>
 
       <div>
@@ -303,8 +316,146 @@ footer{padding:44px 0 56px;color:var(--silver);font-size:14px}
     </div>
   </section>
 
+
+  <!-- OWN EVERYTHING / STOP RENTING THE CLOUD -->
+  <section class="sec alt" id="own">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Own everything</p>
+        <h2>Stop renting your company’s brain from the cloud.</h2>
+        <p>Every month you rent the same thing back: your files in someone else’s storage, your workflow in someone else’s app, your team’s memory trapped in chat threads that reset. QISCP flips it — <b>local data, local memory, local workflows</b>, inside your boundary, under your seat.</p>
+      </div>
+      <div class="grid3">
+        <article class="card">
+          <span class="stamp">Local data</span>
+          <h3>Your data stays yours</h3>
+          <p class="plain">Files, drafts, customer context, task history, and company memory live in your local workspace. You decide what connects, what leaves, and who can see it.</p>
+          <p class="tech"><b>Technical:</b> company-isolated workspace, least-privilege seats, external calls gated by your configuration, exportable logs and memory you back up on your terms.</p>
+        </article>
+        <article class="card">
+          <span class="stamp">Cut the sprawl</span>
+          <h3>Save money on tool and seat sprawl</h3>
+          <p class="plain">One workforce and one review board can carry work now scattered across subscriptions, inboxes, spreadsheets, and repetitive paid seats. The pilot measures it before anyone promises it.</p>
+          <p class="tech"><b>Measured, not promised:</b> weekly proof report counts verified tasks, human interventions, rejections, and time touched by people. No guaranteed savings or ROI claim.</p>
+        </article>
+        <article class="card">
+          <span class="stamp ok">Employee seats</span>
+          <h3>Replace busywork — or onboard your people</h3>
+          <p class="plain">A <b>seat</b> is one controlled place in QISCP with a job and permissions. Agent seats carry repetitive work. <b>Employee seats</b> onboard your people into the same system, where they keep judgment, relationships, and approval.</p>
+          <p class="tech"><b>Owner choice:</b> replace the repetitive work of a seat, redeploy the person to judgment work, or give them an employee seat with scoped access and an audit trail.</p>
+        </article>
+      </div>
+      <div class="acts"><a class="btn" href="/quote/">Stop renting the cloud</a><a class="btn ghost" href="#roles">See the roles it can carry</a></div>
+    </div>
+  </section>
+
+  <!-- ROLE MAP -->
+  <section class="sec" id="roles">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Replace the busywork</p>
+        <h2>One workforce. Every repetitive seat in the building.</h2>
+        <p>Plain version first: QISCP agents prepare, calculate, draft, check, and chase the repeatable work. Humans keep the calls that need a license, a relationship, capital at risk, or real judgment. Start with one workflow in the founding pilot; expand seat by seat only where the proof report earns it.</p>
+      </div>
+      <div class="grid2">
+        <article class="card">
+          <span class="stamp">Finance &amp; reporting</span>
+          <h3>Accountants and reporting, without the month-end scramble</h3>
+          <p class="plain">Reconcile transactions, categorize expenses, chase missing receipts, draft reports, and flag numbers that do not belong — before a human ever opens the spreadsheet.</p>
+          <div class="taglist"><span>Reconciliation</span><span>Categorization</span><span>Report drafts</span><span>Anomaly flags</span></div>
+          <p class="human"><b>Human seat:</b> approves money movement, tax positions, filings, and final numbers.</p>
+        </article>
+        <article class="card">
+          <span class="stamp">Management &amp; operations</span>
+          <h3>Managers stop being human reminder systems</h3>
+          <p class="plain">Turn goals into plans, assign the work, follow up, collect status, spot blocked jobs, and escalate only the exceptions that need a decision.</p>
+          <div class="taglist"><span>Planning</span><span>Assignments</span><span>Follow-ups</span><span>Status</span><span>Exceptions</span></div>
+          <p class="human"><b>Human seat:</b> sets priorities, handles people, approves commitments.</p>
+        </article>
+        <article class="card">
+          <span class="stamp">Growth</span>
+          <h3>Marketing, graphic design, and outreach at workforce speed</h3>
+          <p class="plain">Research the audience, draft campaigns, generate creative variants, build lists, personalize outreach, and check every claim and asset before anything is sent.</p>
+          <div class="taglist"><span>Campaigns</span><span>Creative variants</span><span>Lead lists</span><span>Outreach drafts</span></div>
+          <p class="human"><b>Human seat:</b> owns brand, taste, relationships, and send approval.</p>
+        </article>
+        <article class="card">
+          <span class="stamp">Build</span>
+          <h3>Research, engineering, testing, and reviewing</h3>
+          <p class="plain">Agents gather evidence, write research briefs, draft code, generate tests, run checks, and review each other’s work like a team that is allowed to disagree.</p>
+          <div class="taglist"><span>Research briefs</span><span>Code drafts</span><span>Test generation</span><span>Adversarial review</span></div>
+          <p class="human"><b>Human seat:</b> architecture, security, merge, and release decisions.</p>
+        </article>
+        <article class="card">
+          <span class="stamp">Fulfillment</span>
+          <h3>Shipping and fulfilling without the clipboard</h3>
+          <p class="plain">Prepare orders, packing lists, labels, tracking updates, and exception queues; flag stock, address, and deadline problems before customers feel them.</p>
+          <div class="taglist"><span>Orders</span><span>Packing lists</span><span>Tracking</span><span>Exception queues</span></div>
+          <p class="human"><b>Human seat:</b> physical handling, carrier/account decisions, refunds.</p>
+        </article>
+        <article class="card">
+          <span class="stamp">Intelligence &amp; research</span>
+          <h3>Medicine, science, math, and physics support</h3>
+          <p class="plain">Search literature, clean and analyze data, run calculations, draft methods and summaries, and prepare simulation inputs — with sources and uncertainty shown.</p>
+          <div class="taglist"><span>Literature</span><span>Data analysis</span><span>Calculations</span><span>Simulation support</span></div>
+          <p class="human"><b>Human seat:</b> licensed, clinical, and scientific judgment always stays human.</p>
+        </article>
+        <article class="card">
+          <span class="stamp">Markets &amp; quantum</span>
+          <h3>Simulations, market data, and quant research</h3>
+          <p class="plain">Run quantum simulations and market simulations offline, monitor and clean market data, backtest quant algorithm ideas, and stress-test risk before real capital is touched.</p>
+          <div class="taglist"><span>Quantum simulation</span><span>Market simulation</span><span>Backtesting</span><span>Risk checks</span></div>
+          <p class="human"><b>Human seat:</b> approves capital, risk, and any live trading. No return is promised; quantum today is Phase A offline simulation.</p>
+        </article>
+        <article class="card">
+          <span class="stamp ok">Your call</span>
+          <h3>Replace a seat, or upgrade the human in it</h3>
+          <p class="plain">Some seats are pure repetition — let agents carry them. Some people are too valuable to waste on copy-paste — onboard them into an employee seat and let the workforce bring them checked work and decisions.</p>
+          <p class="tech"><b>Technical:</b> same permissions, memory, checker/critic review, and audit trail for agent seats and employee seats. The owner seat controls both.</p>
+        </article>
+      </div>
+      <div class="acts"><a class="btn" href="/quote/">Replace the busywork</a><a class="btn ghost" href="#brain">Meet the brain behind it</a></div>
+    </div>
+  </section>
+
+  <!-- PERSISTENT BRAIN + ANTI-YES-MAN TEAM -->
+  <section class="sec alt" id="brain">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Agents with an actual brain</p>
+        <h2>One brain. It remembers. It does not reset when the chat ends.</h2>
+        <p>Most AI tools forget you every session, so your team starts over forever. QISCP is built around a <b>brain</b>: the company’s continuous local memory — goals, rules, files, corrections, decisions, and what worked — carried by the same agent team from job to job.</p>
+      </div>
+      <div class="grid3">
+        <article class="card">
+          <span class="stamp">Continuous memory</span>
+          <h3>The same brain stays with your company</h3>
+          <p class="plain">No new agent every morning. No re-explaining your business in every chat. The brain keeps context across sessions and gets sharper from your corrections.</p>
+          <p class="tech"><b>Owner-controlled:</b> memory and files live locally and are backed up on your terms. “Built to stay” is the design — not a literal forever guarantee if hardware or backups are neglected.</p>
+        </article>
+        <article class="card">
+          <span class="stamp red">No yes-men</span>
+          <h3>Builder, checker, critic — built to disagree</h3>
+          <p class="plain">A <b>builder</b> makes the work. A <b>checker</b> tests it against hard rules and can reject it. A <b>critic</b> attacks the assumptions. Teammates can finally tell each other: “this is wrong,” with evidence attached.</p>
+          <p class="tech"><b>Technical:</b> separate roles and incentives, deterministic checks where rules can be coded, disagreement shown on the review board instead of smoothed over.</p>
+        </article>
+        <article class="card">
+          <span class="stamp ok">Self-governing</span>
+          <h3>Solutions come back. Problems get worked first.</h3>
+          <p class="plain">Inside your rules, budget, and permissions, the team assigns, checks, fixes, and retries on its own. When it escalates, it brings options and a recommended solution — not just a problem for you to solve.</p>
+          <p class="tech"><b>Human interaction, much less:</b> people touch approvals, exceptions, relationships, and judgment. The workforce carries the chasing, drafting, checking, and reporting.</p>
+        </article>
+      </div>
+      <div class="brainline">
+        <p class="big">It only gets smarter — <span style="color:var(--red)">safely.</span></p>
+        <p><b>Recursive self-improvement with an owner gate:</b> agents review failures, propose better prompts, workflows, and checks, test the change, and show the result. Nothing becomes the new standard until your seat approves it. Smarter every week, never silently rewriting itself.</p>
+      </div>
+      <div class="acts"><a class="btn" href="/quote/">Onboard your team</a><a class="btn ghost" href="#proof">See the labeled proof</a></div>
+    </div>
+  </section>
+
   <!-- PROOF, WITH CONTEXT -->
-  <section class="sec alt" id="proof">
+  <section class="sec" id="proof">
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">Proof, labeled honestly</p>
@@ -335,7 +486,7 @@ footer{padding:44px 0 56px;color:var(--silver);font-size:14px}
   </section>
 
   <!-- HOW IT WORKS -->
-  <section class="sec" id="how">
+  <section class="sec alt" id="how">
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">One clear job</p>
@@ -353,7 +504,7 @@ footer{padding:44px 0 56px;color:var(--silver);font-size:14px}
   </section>
 
   <!-- CONTROL PIPELINE ANIMATION, EXPLAINED -->
-  <section class="sec alt" aria-label="Control and privacy">
+  <section class="sec" aria-label="Control and privacy">
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">Control you can see</p>
@@ -414,7 +565,7 @@ footer{padding:44px 0 56px;color:var(--silver);font-size:14px}
           <p class="tech"><b>First replay idea:</b> one location’s weekly content + scheduling cycle.</p>
         </article>
       </div>
-      <div class="acts"><a class="btn" href="/quote/">Claim your seat</a><a class="btn ghost" href="/pilot/">Founding pilot details</a></div>
+      <div class="acts"><a class="btn" href="/quote/">Claim the owner seat</a><a class="btn ghost" href="/pilot/">Founding pilot details</a></div>
     </div>
   </section>
 
@@ -489,6 +640,22 @@ footer{padding:44px 0 56px;color:var(--silver);font-size:14px}
           <p>Never. Agents do the legwork in parallel — drafting, scheduling, checking — and every release waits at your owner gate. Auto-publishing to social platforms is gated off. Autonomous describes the workforce, not the approval.</p>
         </details>
         <details>
+          <summary>Can QISCP replace my employees?</summary>
+          <p>It can replace the repetitive work inside many seats — reconciling, reporting, chasing status, drafting, checking, scheduling, outreach prep, test and review legwork. Whether that means fewer paid seats, redeploying people to judgment work, or onboarding them into QISCP employee seats is your call as owner. We do not guarantee layoffs, savings, or that every role can be replaced today; the founding pilot proves one workflow first and reports human interventions honestly.</p>
+        </details>
+        <details>
+          <summary>What does “the brain never resets” mean in practice?</summary>
+          <p>Your company memory — goals, rules, files, corrections, and decisions — persists locally across sessions, so the same agent team keeps context instead of starting a new chat from zero. It is built to stay with your company and improve from corrections. Like any company asset, it still needs owner-controlled backups; we will not sell you a literal “forever” guarantee.</p>
+        </details>
+        <details>
+          <summary>How is this different from a team of AI agents that just agree with each other?</summary>
+          <p>Roles are separated on purpose. The builder produces, the checker enforces hard rules and can reject, and the critic red-teams assumptions. Disagreements surface with evidence on your review board. Inside your permissions the team self-governs and fixes what it can; when it escalates, it brings options and a recommendation.</p>
+        </details>
+        <details>
+          <summary>Medicine, trading, quantum — are agents making those calls?</summary>
+          <p>No. Agents support literature, data, calculations, simulations, backtests, and risk checks. Licensed/clinical/scientific judgment, capital allocation, and any live trading decision stay with qualified humans. Quantum work today is offline Phase A simulation, and no market return is promised.</p>
+        </details>
+        <details>
           <summary>Why is pricing private?</summary>
           <p>Pricing depends on the workflow, timeline, locations, and support you need, so we quote privately after a short scoping meeting. Start with the free 15-minute replay, pick a meeting time, and tell us when you want it done. The weekly proof report still has to earn its cost.</p>
         </details>
@@ -513,11 +680,11 @@ footer{padding:44px 0 56px;color:var(--silver);font-size:14px}
     <div class="wrap">
       <div class="final">
         <p class="kicker">One seat. Your call.</p>
-        <h2>Test it on one real workflow.</h2>
-        <p>Build your local HQ, command your workforce, and approve every release from one seat. Start with a free 15-minute replay, then a private quote after scoping.</p>
+        <h2>Own your brain. Test it on one real workflow.</h2>
+        <p>Stop renting the cloud. Replace the busywork or onboard your team into employee seats, let builder/checker/critic fight it out before work reaches you, and approve every release from one seat. Start with a free 15-minute replay, then a private quote after scoping.</p>
         <div class="acts">
           <a class="btn" href="/quote/">Request a quote — pick your meeting time</a>
-          <a class="btn ghost" href="#flow">Watch the workflow again</a>
+          <a class="btn ghost" href="#roles">Replace the busywork</a>
         </div>
         <p class="hero-meta">Mon–Fri 9–5 CT · shared team@qiscp.com calendar · pricing private, quoted after scoping</p>
       </div>
