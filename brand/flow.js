@@ -25,7 +25,7 @@ function start(fig) {
     () => `Your objective: ${OBJECTIVE.toLowerCase()}, within your limits.`,
     () => "The agents suited to it pick it up and plan the tasks.",
     () => "QISC turns each task into maths and picks the method.",
-    () => (quantum() ? "This problem needs quantum hardware, so it runs on the QPU, within a monthly quantum allowance." : "This time CPU and GPU are enough."),
+    () => (quantum() ? "Quantum circuits are planned and simulated here too. Today that is research, and CPU and GPU do the work." : "This time CPU and GPU are enough."),
     () => "The answer is re-checked against your rules, then comes back with its record.",
   ];
 
