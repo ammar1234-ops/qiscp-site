@@ -10,11 +10,12 @@
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website"><meta property="og:site_name" content="QISCP"><meta property="og:url" content="https://qiscp.com/">
 <meta property="og:title" content="QISCP · Your own intelligence"><meta property="og:description" content="AI agents that work on a computer you own. Every result is checked in code, and nothing leaves without your approval. Founding pilot in Houston.">
-<meta property="og:image" content="https://qiscp.com/media/v2/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The QISCP machine, with one red light."><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://qiscp.com/media/assistant/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The QISCP assistant, half person and half machine, with one red light."><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/brand/mark.svg" type="image/svg+xml" media="(prefers-color-scheme: light)"><link rel="icon" href="/brand/mark-white.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="/brand/q.css?v=20261224c">
+<link rel="stylesheet" href="/brand/q.css?v=20261224a">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,16 +33,16 @@
 <body>
 <a class="skip" href="#top">Skip to content</a>
 <header class="bar"><a class="logo" href="/" aria-label="QISCP home"><img src="/brand/qiscp-white.svg" alt="" width="116" height="35"></a>
-<nav aria-label="Main"><a href="/#how">How it works</a><a href="/#parts">Take it apart</a><a href="/#proof">Proof</a><a href="/pilot/">Pilot</a><a href="https://qisct.com/research">Research</a><a href="/login/">Seat login</a></nav><a class="btn" href="/quote/">Request a quote</a><button class="menu" type="button" aria-expanded="false" aria-controls="sheet">Menu</button></header>
-<div class="sheet" id="sheet"><a href="/#how">How it works</a><a href="/#parts">Take it apart</a><a href="/#proof">Proof</a><a href="/pilot/">Pilot</a><a href="https://qisct.com/research">Research</a><a href="/login/">Seat login</a><a href="/how" class="sub">Architecture and limits</a><a href="/#faq" class="sub">Questions</a><a href="https://qisct.com" class="sub">QISCT, our parent company</a></div>
+<nav aria-label="Main"><a href="/#how">How it works</a><a href="/#parts">Take it apart</a><a href="/#app">The app</a><a href="/#proof">Proof</a><a href="/pilot/">Pilot</a><a href="https://qisct.com/research">Research</a><a href="/login/">Seat login</a></nav><a class="btn" href="/quote/">Request a quote</a><button class="menu" type="button" aria-expanded="false" aria-controls="sheet">Menu</button></header>
+<div class="sheet" id="sheet"><a href="/#how">How it works</a><a href="/#parts">Take it apart</a><a href="/#app">The app</a><a href="/#proof">Proof</a><a href="/pilot/">Pilot</a><a href="https://qisct.com/research">Research</a><a href="/login/">Seat login</a><a href="/how" class="sub">Architecture and limits</a><a href="/#faq" class="sub">Questions</a><a href="https://qisct.com" class="sub">QISCT, our parent company</a></div>
 <main id="top">
 <div class="film">
-<canvas id="stage" aria-hidden="true"></canvas>
+<canvas id="stage" aria-hidden="true"></canvas><p id="line" aria-hidden="true"></p>
 <section class="scene hero" data-s="top" style="height:150vh"><div class="pin">
   <h1 class="up">Your own intelligence.</h1>
   <p class="lede up" style="--d:.12s">AI agents that work on a computer you own. Every result is checked in code, and nothing leaves without your approval.</p>
   <div class="acts up" style="--d:.24s"><a class="btn" href="/quote/">Request a quote</a><a class="btn line" href="#parts">Take it apart</a></div>
-  <p class="small up" style="--d:.36s">Founding pilot for Houston marketing agencies and multi-location businesses. Pricing is private and quoted after a short meeting. The machine is an illustration: QISCP is software for your own computer.</p>
+  <p class="small up" style="--d:.36s">Founding pilot for Houston marketing agencies and multi-location businesses. Pricing is private and quoted after a short meeting. The assistant is an illustration. The screens are the real QISCP app, filled with sample data.</p>
 </div></section>
 
 <section class="scene" id="how" data-s="how" aria-label="How it works"><span id="flow"></span><span id="platform"></span><div class="pin">
@@ -60,7 +61,7 @@
 </div></section>
 
 <section class="scene" id="parts" data-s="parts"><div class="pin"><div class="drag" aria-hidden="true"></div>
-  <div class="head"><h2>Take it apart.</h2><p class="lede" style="margin-top:14px">Drag to turn it. Open a part to see what it does.</p></div>
+  <div class="head"><h2>Take it apart.</h2><p class="lede" style="margin-top:14px">Every part of the assistant stands for a part of QISCP. Drag to turn, or open one.</p></div>
   <ul class="plist">
     <li><button type="button">Approval</button><div class="pbody"><div><p>The one red light. It comes on when something is waiting for you.</p><dl><dt>Who can approve</dt><dd>The owner</dd><dt>Auto-publishing</dt><dd>Off</dd></dl></div></div></li>
     <li><button type="button">Checks</button><div class="pbody"><div><p>Rules written in code, so passing doesn't depend on an AI's opinion.</p><dl><dt>Catches</dt><dd>Missing citations, wrong frame sizes</dd><dt>If it fails</dt><dd>Blocked before it reaches you</dd></dl></div></div></li>
@@ -69,11 +70,24 @@
     <li><button type="button">Files</button><div class="pbody"><div><p>Your footage, drafts and renders stay on your own disk.</p><dl><dt>Stored</dt><dd>On your computer</dd><dt>Sign-ins</dt><dd>Separate staff sign-ins aren't built yet, so anyone using that computer account can see the workspace</dd></dl></div></div></li>
     <li><button type="button">Record</button><div class="pbody"><div><p>What was done, when, how long it took and what it cost.</p><dl><dt>Logged</dt><dd>Source, time, runtime, cost, human interventions</dd><dt>Weekly report</dt><dd>Prepared by hand during the pilot</dd></dl></div></div></li>
   </ul>
-  <div class="views" role="group" aria-label="How to show the machine"><button type="button" aria-pressed="true">Real</button><button type="button" aria-pressed="false">X-ray</button><button type="button" aria-pressed="false">Blueprint</button></div>
+  <div class="views" role="group" aria-label="How to show the assistant"><button type="button" aria-pressed="true">Real</button><button type="button" aria-pressed="false">X-ray</button><button type="button" aria-pressed="false">Blueprint</button></div>
 </div></section>
 </div>
 
 <div class="solid">
+<section class="sec app" id="app"><div class="in">
+  <h2>This is the app.</h2>
+  <p class="lede">Real screens, captured from QISCP running on a sample business we made up. No customer's data is shown.</p>
+  <div class="tabs" role="tablist" aria-label="Screens of the app">
+    <button type="button" role="tab" id="t1" aria-controls="shot" aria-selected="true" data-s="approvals" data-alt="The QISCP home screen: ten agents, each with its own 3D model, around an assistant you name yourself. Three agents are marked as needing your yes." data-c="Name your agent, open anyone's report, and see what is waiting for your yes.">Home</button>
+    <button type="button" role="tab" id="t2" aria-controls="shot" aria-selected="false" tabindex="-1" data-s="goals" data-alt="The start-with-a-goal screen: plan my day, choose within a budget, schedule my tasks." data-c="Pick a goal and paste your own list. Every answer is checked again before you see it.">Goals</button>
+    <button type="button" role="tab" id="t3" aria-controls="shot" aria-selected="false" tabindex="-1" data-s="projects" data-alt="A project board with to do, doing and done columns, and a timeline below." data-c="Tasks, what each one waits for, and what is late or at risk.">Projects</button>
+    <button type="button" role="tab" id="t4" aria-controls="shot" aria-selected="false" tabindex="-1" data-s="tasks" data-alt="The tasks screen: accepted work is counted separately from work marked done." data-c="An agent saying it's finished isn't a result. Work counts once it is reviewed and you accept it.">Tasks</button>
+    <button type="button" role="tab" id="t5" aria-controls="shot" aria-selected="false" tabindex="-1" data-s="memory" data-alt="The memory screen: each remembered fact with its source, marked verified or unverified." data-c="What it knows and where it learned it. Unconfirmed facts are marked, and you can make it forget.">Memory</button>
+  </div>
+  <figure id="shot" role="tabpanel" aria-labelledby="t1"><img src="/media/assistant/approvals.webp" width="1440" height="1012" loading="lazy" alt="The QISCP home screen: ten agents, each with its own 3D model, around an assistant you name yourself. Three agents are marked as needing your yes."><figcaption>Name your agent, open anyone's report, and see what is waiting for your yes.</figcaption></figure>
+</div></section>
+
 <section class="sec" id="proof"><div class="in">
   <h2>Numbers, with the caveats.</h2>
   <p class="lede">Each figure says what was measured, when, and what it doesn't prove.</p>
@@ -118,7 +132,7 @@
 </div>
 <section class="scene film" id="end" data-s="end"><div class="pin"><h2>Test it on one real workflow.</h2><div class="acts"><a class="btn" href="/quote/">Request a quote</a><a class="btn line" href="/pilot/#apply">Apply for the pilot</a></div></div></section>
 </main>
-<script type="module" src="/brand/story.js?v=20261224c"></script>
+<script type="module" src="/brand/assistant-story.js?v=20261224a"></script>
 <footer class="foot"><div><img src="/brand/qiscp-white.svg" alt="QISCP" width="116" height="35"><p style="margin-top:12px;max-width:24em">Built in Houston, Texas. Part of <a href="https://qisct.com">QISCT</a>, alongside LetsNavi and NAVAURIC.</p></div>
 <div><h3>Product</h3><ul><li><a href="/#how">How it works</a></li><li><a href="/how">Architecture and limits</a></li><li><a href="/pilot/">Founding pilot</a></li><li><a href="/quote/">Request a quote</a></li></ul></div>
 <div><h3>Company</h3><ul><li><a href="https://qisct.com">QISCT</a></li><li><a href="https://qisct.com/research">Research</a></li><li><a href="/login/">Seat login</a></li></ul></div>
