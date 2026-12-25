@@ -45,7 +45,7 @@ img, iframe { max-width: 100%; }
 /* The stage behind the story */
 #stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
 .still #stage { display: none; }
-.still .film { background: #000 url("/media/v2/machine.webp") right center / auto 92vh no-repeat fixed; }
+.still .film { background: #000 url("/media/assistant/still.webp") right center / auto 92vh no-repeat fixed; }
 @media (max-width: 700px) { .still .film { background-size: auto 60vh; background-position: 78% top; } .still .pin { background: linear-gradient(0deg, #000 48%, rgba(0,0,0,.2)); } }
 .film { position: relative; z-index: 1; }
 .scene { position: relative; }
@@ -200,3 +200,20 @@ img, iframe { max-width: 100%; }
 @media (max-width: 1500px) and (min-width: 801px) { .hero .small { max-width: 32em; } .hero .lede { max-width: 23em; } .step { max-width: 400px; } }
 @media (max-aspect-ratio: 86/100) { #parts .pin::before { inset: 34% 0 0; background: linear-gradient(0deg, #000 66%, rgba(0,0,0,0)); } }
 @media (max-width: 700px) { .prose h1 { margin-bottom: 18px; } .prose h1 + p { margin-bottom: 18px; } }
+
+/* The assistant: the line being said, and the app's real screens */
+#line { position: fixed; z-index: 3; left: 50%; bottom: 84px; translate: -50% 0; margin: 0; padding: 9px 18px; border-radius: 99px; background: rgba(0, 0, 0, .72); color: #fff; font-size: 17px; line-height: 1.35; text-align: center; text-wrap: balance; opacity: 0; transition: opacity .35s; pointer-events: none; }
+#line.on { opacity: 1; } .still #line { display: none; }
+@media (min-aspect-ratio: 86/100) { #line { left: 72%; max-width: 40vw; } }
+@media (max-aspect-ratio: 86/100) { #line { top: 74px; bottom: auto; width: max-content; max-width: calc(100% - 32px); font-size: 15px; border-radius: 16px; } }
+[hidden] { display: none !important; }
+@media (min-aspect-ratio: 86/100) { #how .pin::before { width: 34%; background: linear-gradient(90deg, #000 72%, rgba(0,0,0,0)); } .step { max-width: 27vw; } }
+@media (max-width: 480px) { .hero .acts { flex-wrap: nowrap; } .hero .acts .btn { flex: 1 1 0; padding: 0 10px; } .hero .lede { margin: 16px 0 20px; } .hero .small { margin-top: 16px; font-size: 13.5px; } .hero .pin { padding-bottom: 24px; } }
+@media (max-aspect-ratio: 86/100) { #how .pin::before { inset: 60% 0 0; background: linear-gradient(0deg, #000 72%, rgba(0,0,0,0)); } }
+#end .pin::before { content: ""; position: absolute; inset: 45% 0 0; z-index: -1; background: linear-gradient(0deg, #000 35%, rgba(0,0,0,0)); pointer-events: none; }
+[data-scene="end"] #line { left: 50%; bottom: 44%; }
+.app .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: clamp(30px, 4vw, 52px) 0 18px; }
+.app .tabs button { min-height: 44px; padding: 0 18px; border: 1px solid #33363d; border-radius: 99px; background: none; color: var(--soft); font: 500 15.5px Archivo, sans-serif; cursor: pointer; transition: background-color .25s, color .25s; }
+.app .tabs button:hover { color: #fff; } .app .tabs button[aria-selected="true"] { background: #fff; color: #000; border-color: #fff; }
+.app figure { margin: 0; } .app img { display: block; width: 100%; height: auto; border: 1px solid #2b2d33; border-radius: 14px; } .app figcaption { margin-top: 16px; color: var(--soft); max-width: 46em; }
+@media (max-width: 700px) { .app figure { overflow: hidden; } .app .tabs button { padding: 0 14px; } }
