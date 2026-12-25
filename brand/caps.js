@@ -16,7 +16,7 @@ export const CAPS = [
   ["Local AI", "Install and execute compatible open-weight models with intelligent hardware allocation."],
   ["Permanent Knowledge", "Ingest documents, repositories and datasets into persistent, searchable, source-backed memory."],
   ["Mathematical Optimization", "Solve supported scheduling, allocation, selection and routing problems."],
-  ["Quantum Computing", "Design, simulate and submit compatible workloads to supported external quantum providers.",
+  ["Quantum Computing", "Research only: quantum workloads are designed and simulated. Not part of the product today.",
     "Each run on quantum hardware needs your approval first."],
   ["Simulation Laboratory", "Compare scenarios and proposed decisions before implementing them."],
   ["Autonomous Engineering", "Develop, test, repair and maintain software through coordinated agents."],
@@ -27,7 +27,7 @@ export const CAPS = [
 // One short typed line per box while it is lit (said within each box's own text, nothing added).
 const SAYS = ["Your computer becomes a private environment.", "Create and supervise a specialized workforce.", "Objectives and schedules, managed continuously.",
   "Open-weight models, run on your own hardware.", "Documents become searchable, source-backed memory.", "Supported scheduling and routing problems, solved.",
-  "Workloads designed, simulated, sent when needed.", "Scenarios compared before you decide.", "Agents develop, test and repair software.",
+  "Research: circuits designed and simulated.", "Scenarios compared before you decide.", "Agents develop, test and repair software.",
   "Reproducible experiments, verified where supported.", "Workspaces with agents, models and tools.", "Your apps, connected to QISC."];
 const CYCLE = 20, SLOT = CYCLE / CAPS.length;   // about 1.67 s a box
 const seg = (p, a, b) => clamp((p - a) / (b - a));
@@ -141,7 +141,7 @@ const V = [
     const sub = seg(p, 0.62, 0.85); box(cx, 160, 16, 32, 26, sub >= 1 ? C.white : C.line2, 1.3 * u, C.bg);
     if (sub >= 1) { [0, 1].forEach((r) => [0, 1, 2].forEach((c) => dot(cx, 168 + c * 8, 24 + r * 10, 2, C.white))); }
     if (sub > 0 && sub < 1) { line(cx, [[124, 34], [158, 29]], RED, 1.4 * u); dot(cx, lerp(124, 158, sub), lerp(34, 29, sub), 3, C.redHi); }
-    tag(cx, "WHEN NEEDED", 174, 52, C.mute, "center", 6.5);
+    tag(cx, "RESEARCH", 174, 52, C.mute, "center", 6.5);
   },
   // 08 Simulation Laboratory: one decision, three scenarios played forward, the best one chosen before acting.
   (cx, p, now, u) => {
