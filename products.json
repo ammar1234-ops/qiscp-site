@@ -30,12 +30,12 @@
       "proof_metric": "Verified tasks completed per week per dollar, human interventions counted",
       "terms": [
         "Owner approves every release",
-        "Weekly measured proof report",
+        "Weekly proof report, prepared by hand during the pilot",
         "No automatic renewal promise",
         "No guaranteed ROI or savings",
         "No discount without Ammar approval"
       ],
-      "quantum": "Offline simulation / Phase A research only; live work runs on classical software.",
+      "quantum": "Research only, not in the product; live work runs on classical software.",
       "cta": "Request a quote",
       "url": "https://qiscp.com/quote/"
     }
