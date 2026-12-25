@@ -1,5 +1,5 @@
-// What QISC can do: eleven capabilities in a 4 x 3 grid, the last one two wide (6 Dec 2026; final 12 Dec 2026). Autoplay is always running: each box is
-// lit in turn for about 1.8 s with a quick vignette of what QISC does there, one full cycle in about 20 s. Clicking a box
+// What QISC can do: twelve capabilities in a 4 x 3 grid (6 Dec 2026; final 12 Dec 2026). Autoplay is always running: each box is
+// lit in turn for about 1.7 s with a quick vignette of what QISC does there, one full cycle in about 20 s. Clicking a box
 // opens it: a larger, looping vignette and the plain explanation. The cycle never pauses (Ammar, 7 Dec 2026,
 // "Make all animations always running and can not be paused"): no Pause button, and opening or focusing a
 // box only moves the cycle to that box. Reduced motion (the visitor's own OS setting) still shows every box finished.
@@ -16,6 +16,8 @@ export const CAPS = [
   ["Local AI", "Install and execute compatible open-weight models with intelligent hardware allocation."],
   ["Permanent Knowledge", "Ingest documents, repositories and datasets into persistent, searchable, source-backed memory."],
   ["Mathematical Optimization", "Solve supported scheduling, allocation, selection and routing problems."],
+  ["Quantum Computing", "Design, simulate and submit compatible workloads to supported external quantum providers.",
+    "Each run on quantum hardware needs your approval first."],
   ["Simulation Laboratory", "Compare scenarios and proposed decisions before implementing them."],
   ["Autonomous Engineering", "Develop, test, repair and maintain software through coordinated agents."],
   ["Scientific Research", "Reproducible experiments, symbolic mathematics and supported formal verification."],
@@ -25,12 +27,12 @@ export const CAPS = [
 // One short typed line per box while it is lit (said within each box's own text, nothing added).
 const SAYS = ["Your computer becomes a private environment.", "Create and supervise a specialized workforce.", "Objectives and schedules, managed continuously.",
   "Open-weight models, run on your own hardware.", "Documents become searchable, source-backed memory.", "Supported scheduling and routing problems, solved.",
-  "Scenarios compared before you decide.", "Agents develop, test and repair software.",
+  "Workloads designed, simulated, sent when needed.", "Scenarios compared before you decide.", "Agents develop, test and repair software.",
   "Reproducible experiments, verified where supported.", "Workspaces with agents, models and tools.", "Your apps, connected to QISC."];
-const CYCLE = 20, SLOT = CYCLE / CAPS.length;   // about 1.8 s a box
+const CYCLE = 20, SLOT = CYCLE / CAPS.length;   // about 1.67 s a box
 const seg = (p, a, b) => clamp((p - a) / (b - a));
 
-// ---- the eleven vignettes, each drawn in a 200 x 120 design box ------------------------------------------------------
+// ---- the twelve vignettes, each drawn in a 200 x 120 design box ------------------------------------------------------
 // p: 0..1 progress of the motion (1 = finished frame, also the still frame); now: seconds, for ambient motion.
 function line(cx, pts, color, w) { cx.beginPath(); pts.forEach(([x, y], i) => (i ? cx.lineTo(x, y) : cx.moveTo(x, y))); cx.strokeStyle = color; cx.lineWidth = w; cx.stroke(); }
 function dot(cx, x, y, r, color) { cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fillStyle = color; cx.fill(); }
@@ -128,7 +130,20 @@ const V = [
     cx.fillStyle = C.white; cx.fillRect(26, 26, 8, 8);
     if (p >= 0.88) verifiedBadge(cx, 100, 60, 8);
   },
-  // 07 Simulation Laboratory: one decision, three scenarios played forward, the best one chosen before acting.
+  // 07 Quantum Computing: a circuit is designed, simulated, then submitted to an external provider only when needed.
+  (cx, p, now, u) => {
+    [34, 60, 86].forEach((y) => line(cx, [[14, y], [120, y]], C.metal, 1.1 * u));
+    const gates = [[30, 34], [30, 60], [58, 86], [86, 34], [86, 60]];
+    gates.forEach(([x, y], i) => { const q = seg(p, i * 0.06, i * 0.06 + 0.12); if (!q) return; cx.globalAlpha = q; box(cx, x - 7, y - 7, 14, 14, C.white, 1.3 * u, C.bg); cx.globalAlpha = 1; });
+    if (p > 0.3) { line(cx, [[58, 34], [58, 60]], C.white, 1.3 * u); dot(cx, 58, 34, 3, C.white); ring(cx, 58, 60, 5, C.white, 1.3 * u); }
+    const s = seg(p, 0.4, 0.6); for (let k = 0; k < 6; k++) { const h = s * (8 + 22 * Math.abs(Math.sin(k * 1.7 + 0.6))); cx.fillStyle = C.white; cx.fillRect(128 + k * 8, 100 - h, 5, h); }
+    line(cx, [[124, 102], [176, 102]], C.line2, 1 * u);
+    const sub = seg(p, 0.62, 0.85); box(cx, 160, 16, 32, 26, sub >= 1 ? C.white : C.line2, 1.3 * u, C.bg);
+    if (sub >= 1) { [0, 1].forEach((r) => [0, 1, 2].forEach((c) => dot(cx, 168 + c * 8, 24 + r * 10, 2, C.white))); }
+    if (sub > 0 && sub < 1) { line(cx, [[124, 34], [158, 29]], RED, 1.4 * u); dot(cx, lerp(124, 158, sub), lerp(34, 29, sub), 3, C.redHi); }
+    tag(cx, "WHEN NEEDED", 174, 52, C.mute, "center", 6.5);
+  },
+  // 08 Simulation Laboratory: one decision, three scenarios played forward, the best one chosen before acting.
   (cx, p, now, u) => {
     const ends = [[184, 22], [184, 60], [184, 98]];
     const pts = ends.map(([x, y]) => Array.from({ length: 9 }, (_, i) => { const t = i / 8; return [lerp(18, x, t), lerp(60, y, t) + Math.sin(t * 6 + y) * 5 * t]; }));
@@ -138,7 +153,7 @@ const V = [
     if (p > 0.62) ends.forEach(([x, y], k) => { const w = seg(p, 0.62, 0.75) * [10, 18, 7][k]; cx.fillStyle = k === best ? C.white : C.metal; cx.fillRect(x - 26 - w, y - 3, w, 6); });
     if (p >= 0.85) verifiedBadge(cx, 172, 46, 6);
   },
-  // 08 Autonomous Engineering: code is written, tests run, one fails, an agent repairs it, all pass.
+  // 09 Autonomous Engineering: code is written, tests run, one fails, an agent repairs it, all pass.
   (cx, p, now, u) => {
     const widths = [60, 44, 70, 36, 56, 48];
     widths.forEach((w, k) => { const q = seg(p, k * 0.05, k * 0.05 + 0.1); const fix = k === 3 && p > 0.55 && p < 0.72; cx.fillStyle = fix ? C.redHi : k % 3 === 1 ? C.metal : C.white; cx.fillRect(14 + (k % 2) * 8, 16 + k * 15, w * q, 5); });
@@ -151,7 +166,7 @@ const V = [
     if (p > 0.55 && p < 0.74) { const q = seg(p, 0.55, 0.65); line(cx, [[154, 62], [lerp(154, 70, q), lerp(62, 63, q)]], RED, 1.4 * u); dot(cx, lerp(154, 70, q), lerp(62, 63, q), 3, C.redHi); }
     if (p >= 0.86) verifiedBadge(cx, 145, 100, 7);
   },
-  // 09 Scientific Research: an experiment's points, a fitted curve, a second run that lands on it, a checked proof.
+  // 10 Scientific Research: an experiment's points, a fitted curve, a second run that lands on it, a checked proof.
   (cx, p, now, u) => {
     line(cx, [[16, 12], [16, 104], [120, 104]], C.line2, 1.2 * u);
     const f = (x) => 96 - 70 * (1 - Math.exp(-(x - 16) / 34));
@@ -164,7 +179,7 @@ const V = [
     tree.forEach(([x, y], k) => { if (p > 0.6 + k * 0.03) { dot(cx, x, y, 4.5, C.bg); ring(cx, x, y, 4.5, C.white, 1.2 * u); } });
     if (p >= 0.88) verifiedBadge(cx, 150, 24, 7);
   },
-  // 10 Professional Environments: workspaces tile in, each with its agents, model and tools, joined by a workflow.
+  // 11 Professional Environments: workspaces tile in, each with its agents, model and tools, joined by a workflow.
   (cx, p, now, u) => {
     const W3 = [[10, 14, 58, 92], [74, 14, 58, 92], [138, 14, 54, 92]];
     W3.forEach(([x, y, w, h], k) => {
@@ -178,7 +193,7 @@ const V = [
     });
     const fl = seg(p, 0.5, 0.85); if (fl > 0) { const pts = [[39, 88], [103, 88], [165, 88]]; cx.setLineDash([3 * u, 5 * u]); cx.lineDashOffset = -now * 20; partial(cx, pts, fl, RED, 1.5 * u); cx.setLineDash([]); [0, 1, 2].forEach((k) => { if (fl * 2 >= k) dot(cx, pts[k][0], pts[k][1], 3, C.white); }); }
   },
-  // 11 Universal API: outside apps send requests to QISC and get answers back.
+  // 12 Universal API: outside apps send requests to QISC and get answers back.
   (cx, p, now, u) => {
     const apps = [[14, 18], [14, 50], [14, 82]];
     apps.forEach(([x, y]) => { box(cx, x, y, 34, 22, C.white, 1.3 * u, C.bg); line(cx, [[x + 5, y + 8], [x + 22, y + 8]], C.metal, 1 * u); line(cx, [[x + 5, y + 14], [x + 28, y + 14]], C.metal, 1 * u); });
