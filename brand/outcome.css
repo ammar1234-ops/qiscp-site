@@ -1,8 +1,7 @@
 /* restaurants.html and delivery.html. The room is black; the owner's own work is white paper. */
 .outcome { --strip: 34px; }
 .strip { position: fixed; inset: 0 0 auto; z-index: 31; height: calc(var(--strip) + env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); display: grid; place-items: center; background: #000; border-bottom: 1px solid var(--line); color: var(--soft); font-size: 14px; }
-.outcome .bar { top: var(--strip); } .outcome .bar nav { display: flex; }
-.outcome .bar nav a[aria-current] { text-decoration: underline; text-underline-offset: 7px; }
+.outcome .bar { top: var(--strip); } .outcome .sheet { padding-top: calc(var(--strip) + 96px); }
 .outcome h2 { font-size: clamp(34px, 4.4vw, 64px); max-width: 15ch; }
 .outcome .sec { padding-block: clamp(64px, 8vw, 120px); scroll-margin-top: 20px; } .outcome .sec.tight { padding-top: 0; } .outcome #finished { outline: 0; }
 .outcome .two-col { margin-top: 0; grid-template-columns: 1fr 1fr; }
@@ -42,9 +41,8 @@ figure figcaption { margin-top: 18px; color: var(--soft); font-size: 15px; }
 .two-col .know { margin-top: 14px; } .big + .lede { margin-top: 22px; }
 .send { padding: clamp(28px, 5vw, 72px); border: 1px solid #3a3d44; border-radius: 24px; display: grid; gap: 22px; } .outcome .send .lede { margin: 0; } .outcome .send h2 { font-size: clamp(30px, 3.6vw, 52px); max-width: 24ch; }
 .outcome .faq summary { font-size: 20px; } .outcome .faq dl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px; padding-bottom: 26px; } .faq dt { color: var(--mute); font-size: 15px; } .faq dd { max-width: 34em; }
-.outcome .foot { grid-template-columns: 2fr 1fr; }
 
 @media (max-width: 1080px) { .week-paper table { display: none; } .days { display: block; } .route-in { grid-template-columns: 1fr; } .one { max-width: 520px; margin: 0 auto; } }
 @media (max-width: 900px) { .first, .three, .outcome .two-col, .outcome .faq dl { grid-template-columns: minmax(0, 1fr); } .first { min-height: 0; padding-bottom: 24px; } .first h1 { max-width: none; } .paper header p { margin-left: 0; width: 100%; } }
-@media (max-width: 480px) { .outcome .bar nav { gap: 18px; } .first .acts .btn { flex: 1 1 100%; } .btw { display: none; } .paper .win { display: block; } .became li { display: block; } .week text { font-size: 17px; } .outcome .foot { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .first .acts .btn { flex: 1 1 100%; } .btw { display: none; } .paper .win { display: block; } .became li { display: block; } .week text { font-size: 17px; } }
 @media (prefers-reduced-motion: no-preference) { html:has(.outcome) { scroll-behavior: smooth; } }

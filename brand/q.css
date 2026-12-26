@@ -170,6 +170,7 @@ img, iframe { max-width: 100%; }
 .prose h2 { font-size: 28px; margin: 40px 0 12px; }
 .prose p, .prose li { color: var(--soft); }
 
+@media (max-width: 1240px) { .bar nav { gap: 16px; font-size: 14px; } }
 @media (max-width: 1080px) { .bar nav { display: none; } .bar .btn { margin-left: auto; } .menu { display: block; margin-left: 0; } }
 @media (max-width: 800px), (max-aspect-ratio: 86/100) {
   .pin { padding-bottom: 28px; }
