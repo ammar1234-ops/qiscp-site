@@ -25,7 +25,7 @@ function start(fig) {
     () => `Your objective: ${OBJECTIVE.toLowerCase()}, within your limits.`,
     () => "The agents suited to it pick it up and plan the tasks.",
     () => "QISC turns each task into maths and picks the method.",
-    () => (quantum() ? "This problem needs quantum hardware, so it runs on the QPU, within a monthly quantum allowance." : "This time CPU and GPU are enough."),
+    () => (quantum() ? "Quantum circuits are planned and simulated here too. Runs on a real quantum chip are research today." : "This time CPU and GPU are enough."),
     () => "The answer is re-checked against your rules, then comes back with its record.",
   ];
 
@@ -130,7 +130,7 @@ function start(fig) {
         const f = busy ? 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(now * 3.1 + a * 0.9 - b * 1.4)) : 0.5;
         cx.beginPath(); cx.arc(c.x + a * s * 0.45, c.y + b * s * 0.45, 2.2, 0, Math.PI * 2); cx.fillStyle = busy ? `rgba(11,11,12,${f})` : `rgba(244,244,244,${f})`; cx.fill();
       } else { cx.font = `600 ${narrow ? 9.5 : 10.5}px ${FONT}`; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillStyle = busy ? C.bg : C.mute; cx.fillText(c.n, c.x, c.y); }
-      if (i === 2) tag(cx, narrow ? "QPU" : "QPU · WHEN NEEDED", c.x, c.y + s + 14, on ? C.white : C.mute, "center", narrow ? 9 : 10);
+      if (i === 2) tag(cx, narrow ? "QPU" : "QPU · RESEARCH", c.x, c.y + s + 14, on ? C.white : C.mute, "center", narrow ? 9 : 10);
       cx.globalAlpha = 1;
     });
   }

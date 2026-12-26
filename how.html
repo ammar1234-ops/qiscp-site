@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>QISCP · How it works</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="How QISCP works, step by step: one objective moving through your workforce, QISC and the computing beneath it, QISC Optimize, what QISCP can do, and what we built this week.">
+<meta name="description" content="How QISCP works, step by step: one objective moving through your workforce, QISC and the computing beneath it, QISC Optimize, and what QISCP can do.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="QISCP">
 <meta property="og:url" content="https://qiscp.com/how">
 <meta property="og:title" content="QISCP · How it works">
-<meta property="og:description" content="How QISCP works, step by step: one objective moving through your workforce, QISC and the computing beneath it, QISC Optimize, what QISCP can do, and what we built this week.">
+<meta property="og:description" content="How QISCP works, step by step: one objective moving through your workforce, QISC and the computing beneath it, QISC Optimize, and what QISCP can do.">
 <meta property="og:image" content="https://qiscp.com/media/hero-poster.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/brand/q.css?v=20261224c">
 <link rel="stylesheet" href="/brand/site.css?v=20261212f">
 <link rel="stylesheet" href="/brand/pitch.css?v=20261212d">
-<link rel="stylesheet" href="/brand/caps.css?v=20261212d">
+<link rel="stylesheet" href="/brand/caps.css?v=20261225b">
 <link rel="stylesheet" href="/brand/cc.css?v=20261212d">
 <style>
 /* qiscp.com, chapter two, in black (Ammar, 3 Dec 2026): QISCP puts the future into people's hands.
@@ -201,11 +201,6 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
 }
 @media (prefers-reduced-motion: reduce) { .steps li, .gate-cues div { opacity: 1; } }
 
-/* New in the app (Ammar, 7 Dec 2026): this week's features, marked Available as the quote page marks
-   states (a text label plus a filled square, never colour alone), with the download status kept as it is. */
-.list .stt { display: flex; align-items: center; gap: 8px; margin-top: 8px; font: 600 12px Archivo, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
-.list .stt .mk { flex: none; width: 10px; height: 10px; background: var(--ink); }
-
 /* Live scenes (6 Dec 2026; final 12 Dec 2026): drawn in code with /brand/kit.js in the language of qisct.com's "How QISC thinks",
    labelled Illustration, with typed captions (real text for screen readers in .sr), always running and never paused. */
 .scene { margin: 0; display: grid; gap: 12px; min-width: 0; }
@@ -237,7 +232,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
 <a class="skip" href="#top">Skip to content</a>
 <header class="bar"><a class="logo" href="/" aria-label="QISCP home"><img src="/brand/qiscp-white.svg" alt="" width="116" height="35"></a>
 <nav aria-label="Main"><a href="/#how">How it works</a><a href="/#parts">Take it apart</a><a href="/#proof">Proof</a><a href="/pilot/">Pilot</a><a href="https://qisct.com/research">Research</a><a href="/login/">Seat login</a></nav><a class="btn" href="/quote/">Request a quote</a><button class="menu" type="button" aria-expanded="false" aria-controls="sheet">Menu</button></header>
-<div class="sheet" id="sheet"><a href="/#how">How it works</a><a href="/#parts">Take it apart</a><a href="/#proof">Proof</a><a href="/pilot/">Pilot</a><a href="https://qisct.com/research">Research</a><a href="/login/">Seat login</a><a href="/how" class="sub" aria-current=page>Architecture and limits</a><a href="/#faq" class="sub">Questions</a><a href="https://qisct.com" class="sub">QISCT, our parent company</a></div>
+<div class="sheet" id="sheet"><a href="/#how">How it works</a><a href="/#parts">Take it apart</a><a href="/#proof">Proof</a><a href="/pilot/">Pilot</a><a href="https://qisct.com/research">Research</a><a href="/login/">Seat login</a><a href="/how" class="sub" aria-current=page>Architecture and limits</a><a href="/#faq" class="sub">Questions</a><a href="https://qisct.com" class="sub">QISCT, the name behind QISCP</a></div>
 
 
 <main id="top">
@@ -245,7 +240,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
     <div class="col wide">
       <p class="eyebrow">How it works</p>
       <h1 style="font-size: clamp(48px, 7vw, 112px)">One objective, all the way down and back.</h1>
-      <p class="lede">The walkthrough behind the QISCP home page: how an objective moves through your workforce, QISC and the computing beneath it, how you set what matters more, what QISCP can do, and what we built this week.</p>
+      <p class="lede">The walkthrough behind the QISCP home page: how an objective moves through your workforce, QISC and the computing beneath it, how you set what matters more, and what QISCP can do.</p>
     </div>
   </section>
 
@@ -253,7 +248,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
     <div class="how">
       <figure class="scene fls" id="flowscene">
         <p class="ill">Illustration</p>
-        <canvas role="img" aria-label="Illustration: an objective drops into the workforce; QISC routes the work to CPU and GPU, or to the QPU when the problem needs it; a checked answer comes back to the objective"></canvas>
+        <canvas role="img" aria-label="Illustration: an objective drops into the workforce; QISC routes the work to CPU and GPU, with quantum circuits shown as research; a checked answer comes back to the objective"></canvas>
         <div class="scene-foot">
           <p class="tcap"><span class="tc-vis" aria-hidden="true"></span><span class="sr" aria-live="polite"></span></p>
         </div>
@@ -359,31 +354,6 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
     </div>
   </section>
 
-  <section id="new">
-    <div class="col wide" style="width: min(1240px, 100%)">
-      <p class="eyebrow">New in the app, 6 to 7 December 2026</p>
-      <h2 style="font-size: clamp(36px, 4.2vw, 64px)">What we built this week.</h2>
-      <p class="lede">These are built and working in the QISCP desktop app. Downloads are not open yet, so you can't install it
-        yet; we show it on our own machine.</p>
-      <ul class="list" aria-label="New in the app">
-        <li><b>Customer workspaces<span class="stt"><span class="mk" aria-hidden="true"></span>Preview</span></b><span>Each
-          workspace is kept apart, with its own store and its own secrets. Setting one up creates the workspace, then an agent
-          that is tested with a real call to a local model, then your first objective.</span></li>
-        <li><b>One health view<span class="stt"><span class="mk" aria-hidden="true"></span>Preview</span></b><span>One view
-          across the app shows the worker, the queue, approvals waiting and how fresh the usage figures are. Work you accepted
-          is shown apart from work marked done and from measured outcomes.</span></li>
-        <li><b>Approvals in the app<span class="stt"><span class="mk" aria-hidden="true"></span>Preview</span></b><span>Each
-          approval is tied to the request it answers. Many requests that can be shown done are closed with the
-          evidence. Only the owner decides.</span></li>
-        <li><b>Multi-agent projects<span class="stt"><span class="mk" aria-hidden="true"></span>Preview</span></b><span>A
-          planner, a tester, an implementer and an adversarial verifier work on a project, each on a different local model. A
-          separate oracle and a differential check test the work, and the owner approves the result. No result from it has
-          been accepted yet.</span></li>
-      </ul>
-      <p class="fine">Pricing is private and quoted after a scoping meeting. <a href="/quote/">Where it stands today</a>.</p>
-    </div>
-  </section>
-
   <section class="center" id="how-end" style="min-height: 60svh">
     <div class="col wide">
       <h2>Ready when you are.</h2>
@@ -399,7 +369,7 @@ h2 { font-size: clamp(42px, 5.8vw, 92px); }
 <script type="module" src="/brand/nav.js?v=20261224c"></script>
 
 <script type="module" src="/brand/pitch.js?v=20261212e"></script>
-<script type="module" src="/brand/flow.js?v=20261212d"></script>
-<script type="module" src="/brand/caps.js?v=20261212e"></script>
+<script type="module" src="/brand/flow.js?v=20261225a"></script>
+<script type="module" src="/brand/caps.js?v=20261225a"></script>
 </body>
 </html>
