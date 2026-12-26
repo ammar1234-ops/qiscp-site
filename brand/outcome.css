@@ -6,7 +6,7 @@
 .outcome .sec { padding-block: clamp(64px, 8vw, 120px); scroll-margin-top: 54px; } .outcome .sec.tight { padding-top: 0; } .outcome #finished { outline: 0; }
 .outcome .two-col { margin-top: 0; grid-template-columns: 1fr 1fr; }
 .first { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 88px); align-items: center; padding: calc(var(--strip) + 92px) var(--gut) 56px; max-width: 1464px; margin: 0 auto; }
-.first h1 { font-size: clamp(38px, 4.9vw, 74px); line-height: 1.04; max-width: 13ch; } .first .lede { margin: 14px 0 32px; max-width: 29em; } .first .sample { margin: 24px 0 0; color: #fff; font-weight: 500; }
+.first h1 { font-size: clamp(38px, 4.9vw, 74px); line-height: 1.04; max-width: 13ch; } .first .lede { margin: 14px 0 32px; max-width: 29em; } .first .sample { margin: 24px 0 0; color: #fff; font-weight: 500; } @media (min-width: 375px) { .first h1 span { white-space: nowrap; } }
 figure figcaption { margin-top: 18px; color: var(--soft); font-size: 15px; }
 .first svg { display: block; width: 100%; height: auto; max-height: 66svh; }
 .week text { fill: #b7bbc2; font: 500 13px Archivo, sans-serif; } .week .d { text-anchor: middle; }
